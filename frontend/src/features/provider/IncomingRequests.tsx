@@ -1,12 +1,11 @@
 import { AlertTriangle, Check, X } from 'lucide-react'
 import type { Order } from '@/types'
-import { currentProvider, getUser, orderUntuk } from '@/mocks'
 import { StatusBadge } from '@/components/ui/StatusBadge'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { formatRupiah, formatTanggal } from '@/lib/format'
 
 interface Props {
-  data?: Order[]
+  data: Order[]
 }
 
 const BATAS_KONFIRMASI_HARI = 3
@@ -16,8 +15,7 @@ const lewatBatas = (createdAt: string) =>
 
 /** Order yang menunggu tindakan penyedia: konfirmasi pembayaran atau penolakan. */
 export function IncomingRequests({ data }: Props) {
-  const sumber = data ?? orderUntuk(currentProvider.id)
-  const daftar = sumber.filter(
+  const daftar = data.filter(
     (o) => o.status === 'menunggu_pembayaran' || o.status === 'menunggu_konfirmasi',
   )
 
@@ -33,7 +31,7 @@ export function IncomingRequests({ data }: Props) {
   return (
     <ul className="flex flex-col divide-y divide-kaca-garis">
       {daftar.map((o) => {
-        const pelanggan = getUser(o.customerId)
+        const pelanggan = o.customer
         const telat = lewatBatas(o.createdAt)
 
         return (
@@ -43,7 +41,7 @@ export function IncomingRequests({ data }: Props) {
                 {o.code}
               </span>
               <div className="min-w-0 flex-1">
-                <p className="text-[13px] font-semibold text-teks">{o.snapshot.title}</p>
+                <p className="text-[13px] font-semibold text-teks">{o.title ?? o.snapshot.title}</p>
                 <p className="text-[11px] text-teks-kedua">
                   dari {pelanggan?.name ?? 'Pelanggan'} · dibuat {formatTanggal(o.createdAt)}
                 </p>

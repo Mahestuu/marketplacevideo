@@ -1,7 +1,8 @@
 import { Link } from 'react-router'
 import { Eye, Plus, Star } from 'lucide-react'
-import { currentProvider, mockCategories, mockServices } from '@/mocks'
-import { AppShell } from '@/components/layout/AppShell'
+import { ShellSesi } from '@/components/layout/ShellSesi'
+import { useLayanan, useRingkasanPenyedia } from '@/lib/data'
+import { useSesi } from '@/lib/sesi'
 import { Card } from '@/components/ui/Card'
 import { StatusBadge } from '@/components/ui/StatusBadge'
 import { EmptyState } from '@/components/ui/EmptyState'
@@ -9,23 +10,12 @@ import { Button } from '@/components/ui/Button'
 import { formatRupiah, formatTanggal } from '@/lib/format'
 
 export function ProviderServicesPage() {
-  const layanan = mockServices.filter((s) => s.providerId === currentProvider.id)
-  const verifikasi = currentProvider.providerProfile?.verificationStatus ?? 'belum'
-
-  const namaKategori = (id: string) => {
-    const anak = mockCategories.find((c) => c.id === id)
-    if (!anak) return 'tanpa kategori'
-    const induk = mockCategories.find((c) => c.id === anak.parentId)
-    return induk ? `${induk.name} · ${anak.name}` : anak.name
-  }
+  const { pengguna } = useSesi()
+  const { data: layanan = [], isLoading } = useLayanan({ provider: pengguna?.id })
+  const { data: ringkas } = useRingkasanPenyedia()
 
   return (
-    <AppShell
-      peran={currentProvider.role}
-      judul="Layanan saya"
-      user={currentProvider}
-      statusVerifikasi={verifikasi}
-    >
+    <ShellSesi judul="Layanan saya" hanya={['user', 'admin', 'super_admin']}>
       <div className="flex flex-col gap-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <p className="max-w-xl text-[12.5px] leading-relaxed text-teks-kedua">
@@ -40,7 +30,11 @@ export function ProviderServicesPage() {
         </div>
 
         <Card className="overflow-hidden p-0">
-          {layanan.length === 0 ? (
+          {isLoading ? (
+            <p className="py-8 text-center text-[12px] text-teks-samar" role="status">
+              Memuat layanan…
+            </p>
+          ) : layanan.length === 0 ? (
             <div className="p-4">
               <EmptyState
                 judul="Anda belum membuka layanan"
@@ -56,7 +50,7 @@ export function ProviderServicesPage() {
                   <li key={s.id} className="p-3">
                     <p className="text-[12.5px] font-semibold text-teks">{s.title}</p>
                     <p className="mono mt-0.5 text-[10px] text-teks-samar">
-                      {s.slug} · {s.views} tayangan
+                      {s.slug}
                     </p>
 
                     <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1">
@@ -73,7 +67,7 @@ export function ProviderServicesPage() {
                     </div>
 
                     <p className="mt-1 text-[10.5px] text-teks-samar">
-                      {namaKategori(s.categoryId)}
+                      {s.category?.name ?? 'tanpa kategori'}
                     </p>
 
                     <Link
@@ -112,11 +106,11 @@ export function ProviderServicesPage() {
                       <td className="px-3 py-2.5">
                         <p className="text-[12.5px] font-semibold text-teks">{s.title}</p>
                         <p className="mono text-[10px] text-teks-samar">
-                          {s.slug} · {s.views} tayangan
+                          {s.slug}
                         </p>
                       </td>
                       <td className="px-3 py-2.5 text-[11px] text-teks-kedua">
-                        {namaKategori(s.categoryId)}
+                        {s.category?.name ?? 'tanpa kategori'}
                       </td>
                       <td className="mono px-3 py-2.5 text-[11.5px] font-semibold whitespace-nowrap text-teks">
                         {formatRupiah(s.priceFrom)}
@@ -152,9 +146,9 @@ export function ProviderServicesPage() {
         {layanan.length > 0 && (
           <p className="flex items-center gap-1.5 text-[11px] text-teks-samar">
             <Star size={11} aria-hidden className="text-amber-teks" />
-            Peringkat rata-rata {currentProvider.providerProfile?.ratingAvg ?? '-'} dari{' '}
-            {currentProvider.providerProfile?.reviewCount ?? 0} ulasan ·{' '}
-            {currentProvider.providerProfile?.ordersDone ?? 0} order selesai
+            Peringkat rata-rata {pengguna?.providerProfile?.ratingAvg ?? '-'} dari{' '}
+            {pengguna?.providerProfile?.reviewCount ?? 0} ulasan ·{' '}
+            {ringkas?.activeOrders ?? 0} order berjalan
           </p>
         )}
 
@@ -162,6 +156,6 @@ export function ProviderServicesPage() {
           Data contoh, terakhir disegarkan {formatTanggal(new Date().toISOString())}
         </p>
       </div>
-    </AppShell>
+    </ShellSesi>
   )
 }

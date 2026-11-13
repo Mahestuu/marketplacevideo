@@ -1,12 +1,11 @@
 import { Link } from 'react-router'
 import { ArrowRight, Clock, MessageSquare } from 'lucide-react'
 import type { Offer } from '@/types'
-import { currentUser, getUser, penawaranTerkirim } from '@/mocks'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { formatRupiah, formatTanggal, formatRelatif } from '@/lib/format'
 
 interface Props {
-  data?: Offer[]
+  data: Offer[]
 }
 
 const sisaHari = (expiresAt: string) => {
@@ -15,7 +14,7 @@ const sisaHari = (expiresAt: string) => {
 }
 
 export function OfferInbox({ data }: Props) {
-  const daftar = data ?? penawaranTerkirim(currentUser.id)
+  const daftar = data
 
   if (daftar.length === 0) {
     return (
@@ -29,8 +28,7 @@ export function OfferInbox({ data }: Props) {
   return (
     <ul className="flex flex-col divide-y divide-kaca-garis">
       {daftar.map((o) => {
-        const dari = getUser(o.createdBy)
-        const nama = dari?.providerProfile?.displayName ?? dari?.name ?? 'Pembuat jasa'
+        const nama = o.createdBy?.name ?? 'Pembuat jasa'
         const hari = sisaHari(o.expiresAt)
         const hampir = hari <= 2
 
@@ -69,7 +67,7 @@ export function OfferInbox({ data }: Props) {
               {/* GELOMBANG 4: tiga aksi di bawah belum tersambung ke API */}
               <div className="ml-auto flex gap-1.5">
                 <Link
-                  to={`/pesan/${o.conversationId.replace('cv-', 'C')}`}
+                  to={`/pesan/${o.conversationCode ?? ''}`}
                   className="inline-flex h-10 items-center gap-1 rounded-lg border border-kaca-garis px-3 text-[11px] font-semibold text-teks transition-colors hover:border-utama/40"
                 >
                   <MessageSquare size={11} aria-hidden />
@@ -79,7 +77,7 @@ export function OfferInbox({ data }: Props) {
                   type="button"
                   disabled
                   aria-label="Terima penawaran, belum aktif"
-                  className="inline-flex h-10 items-center gap-1 rounded-lg bg-utama/12 px-3 text-[11px] font-semibold text-utama disabled:cursor-not-allowed disabled:opacity-60 dark:bg-cyan/12 dark:text-cyan"
+                  className="inline-flex h-10 items-center gap-1 rounded-lg bg-utama/12 px-3 text-[11px] font-semibold text-utama-teks disabled:cursor-not-allowed disabled:opacity-60 dark:bg-cyan/12 dark:text-cyan"
                 >
                   Terima
                   <ArrowRight size={11} aria-hidden />

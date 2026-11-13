@@ -128,9 +128,9 @@ export function Sidebar({ peran, statusVerifikasi, onNavigasi }: Props) {
       />
 
       <p className="mono mt-auto px-2.5 pt-3 text-[10px] leading-relaxed text-teks-samar">
-        Gelombang 1
+        Gelombang 2
         <br />
-        data contoh
+        API nyata
       </p>
     </nav>
   )

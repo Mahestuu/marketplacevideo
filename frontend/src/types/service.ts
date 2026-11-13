@@ -1,24 +1,48 @@
 export type CategoryLevel = 'induk' | 'anak'
 
+/** Kategori dari /categories — sudah berbentuk pohon dua tingkat. */
 export interface Category {
-  id: string
-  parentId: string | null
-  level: CategoryLevel
+  id: number
+  parentId: number | null
   name: string
   slug: string
-  icon: string
+  icon: string | null
   sort: number
-  isActive: boolean
+  servicesCount?: number
+  children?: Category[]
 }
 
 export type ServiceStatus = 'draft' | 'aktif' | 'disembunyikan'
 
-export interface Service {
-  id: string
-  providerId: string
-  categoryId: string
+/** Kartu penyedia di dalam layanan. Tidak memuat rekening atau email. */
+export interface ProviderCard {
+  id: number
+  displayName: string
+  bio: string
+  skills: string[]
+  city: string
+  avatarUrl: string | null
+  ratingAvg: number
+  reviewCount: number
+  ordersDone: number
+  disputesLost: number
+  verificationStatus: string
+  verifiedAt: string | null
+}
+
+export interface PortfolioItem {
+  id: number
   title: string
+  videoUrl: string
+  thumbnailUrl: string | null
+  description: string
+  sort: number
+}
+
+export interface Service {
+  id: number
   slug: string
+  title: string
   description: string
   priceFrom: number
   currency: 'IDR'
@@ -27,19 +51,8 @@ export interface Service {
   includes: string[]
   status: ServiceStatus
   views: number
-  coverUrl: string | null
-  ratingAvg: number | null
-  reviewCount: number
+  category?: Category
+  provider?: ProviderCard | null
+  portfolio?: PortfolioItem[]
   createdAt: string
-}
-
-export interface PortfolioItem {
-  id: string
-  providerId: string
-  title: string
-  videoUrl: string
-  coverUrl: string | null
-  categoryId: string
-  description: string
-  sort: number
 }

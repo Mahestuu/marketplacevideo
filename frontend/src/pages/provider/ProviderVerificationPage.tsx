@@ -1,6 +1,6 @@
 import { CheckCircle2, Clock, FileText, Link2, ShieldAlert, Upload } from 'lucide-react'
-import { currentProvider } from '@/mocks'
-import { AppShell } from '@/components/layout/AppShell'
+import { ShellSesi } from '@/components/layout/ShellSesi'
+import { useSesi } from '@/lib/sesi'
 import { Card } from '@/components/ui/Card'
 import { StatusBadge } from '@/components/ui/StatusBadge'
 import { Button } from '@/components/ui/Button'
@@ -13,34 +13,28 @@ const syarat = [
 ]
 
 export function ProviderVerificationPage() {
-  const profil = currentProvider.providerProfile
+  const { pengguna } = useSesi()
+  const profil = pengguna?.providerProfile
   const verifikasi = profil?.verificationStatus ?? 'belum'
-  const disetujui = verifikasi === 'disetujui'
 
+  // Riwayat hanya memuat kejadian yang benar-benar tercatat di profil.
   const riwayat = [
-    {
-      id: 'v-1',
-      waktu: currentProvider.createdAt,
-      judul: 'Akun dibuat',
-      keterangan: 'Belum ada pengajuan verifikasi.',
-      status: 'belum' as const,
-    },
-    ...(verifikasi !== 'belum'
+    ...(profil?.submittedAt
       ? [
           {
             id: 'v-2',
-            waktu: new Date(new Date(currentProvider.createdAt).getTime() + 86_400_000).toISOString(),
+            waktu: profil.submittedAt,
             judul: 'Pengajuan verifikasi dikirim',
-            keterangan: 'KTP dan tautan portofolio diterima sistem.',
+            keterangan: 'Dokumen diterima sistem dan menunggu pemeriksaan admin.',
             status: 'menunggu' as const,
           },
         ]
       : []),
-    ...(disetujui
+    ...(profil?.verifiedAt
       ? [
           {
             id: 'v-3',
-            waktu: new Date(new Date(currentProvider.createdAt).getTime() + 2 * 86_400_000).toISOString(),
+            waktu: profil.verifiedAt,
             judul: 'Verifikasi disetujui',
             keterangan: 'Diperiksa admin. Penawaran Anda bisa diterima pelanggan.',
             status: 'disetujui' as const,
@@ -50,12 +44,7 @@ export function ProviderVerificationPage() {
   ]
 
   return (
-    <AppShell
-      peran={currentProvider.role}
-      judul="Verifikasi"
-      user={currentProvider}
-      statusVerifikasi={verifikasi}
-    >
+    <ShellSesi judul="Verifikasi" hanya={['user', 'admin', 'super_admin']}>
       <div className="flex flex-col gap-4">
         <Card className="p-4">
           <div className="flex flex-wrap items-start justify-between gap-2">
@@ -214,6 +203,6 @@ export function ProviderVerificationPage() {
           </ol>
         </Card>
       </div>
-    </AppShell>
+    </ShellSesi>
   )
 }

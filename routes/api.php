@@ -51,6 +51,7 @@ Route::prefix('v1')->group(function () {
             Route::get('/summary', [AdminController::class, 'summary']);
             Route::get('/verifications', [AdminController::class, 'verifications']);
             Route::get('/disputes', [AdminController::class, 'disputes']);
+            Route::get('/users', [AdminController::class, 'users']);
         });
     });
 });

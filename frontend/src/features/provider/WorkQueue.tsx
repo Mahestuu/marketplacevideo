@@ -1,13 +1,12 @@
 import { Clock, Upload } from 'lucide-react'
 import type { Order } from '@/types'
-import { currentProvider, getUser, orderUntuk } from '@/mocks'
 import { StatusBadge } from '@/components/ui/StatusBadge'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { formatRupiah, formatTanggal } from '@/lib/format'
 import { cn } from '@/lib/cn'
 
 interface Props {
-  data?: Order[]
+  data: Order[]
 }
 
 const sudahLewat = (iso: string | null) =>
@@ -15,8 +14,7 @@ const sudahLewat = (iso: string | null) =>
 
 /** Order yang sedang dikerjakan penyedia: dikerjakan, revisi, menunggu tinjauan. */
 export function WorkQueue({ data }: Props) {
-  const sumber = data ?? orderUntuk(currentProvider.id)
-  const daftar = sumber.filter(
+  const daftar = data.filter(
     (o) =>
       o.status === 'dikerjakan' ||
       o.status === 'revisi' ||
@@ -35,7 +33,7 @@ export function WorkQueue({ data }: Props) {
   return (
     <ul className="flex flex-col divide-y divide-kaca-garis">
       {daftar.map((o) => {
-        const pelanggan = getUser(o.customerId)
+        const pelanggan = o.customer
         const telat = sudahLewat(o.deadlineAt)
 
         return (

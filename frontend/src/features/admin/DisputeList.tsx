@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { ChevronRight } from 'lucide-react'
 import type { Dispute } from '@/types'
-import { mockDisputes, getUser } from '@/mocks'
 import { StatusBadge } from '@/components/ui/StatusBadge'
 import { Dialog } from '@/components/ui/Dialog'
 import { formatTanggal } from '@/lib/format'
@@ -22,18 +21,18 @@ const labelStatus: Record<string, string> = {
 }
 
 interface Props {
-  data?: Dispute[]
+  data: Dispute[]
 }
 
 export function DisputeList({ data }: Props) {
-  const daftar = data ?? mockDisputes
+  const daftar = data
   const [dipilih, setDipilih] = useState<Dispute | null>(null)
 
   return (
     <>
       <ul className="flex flex-col divide-y divide-kaca-garis">
         {daftar.map((d) => {
-          const pelapor = getUser(d.openedBy)
+          const pelapor = d.openedBy
 
           return (
             <li key={d.id} className="py-3 first:pt-0">
@@ -44,10 +43,10 @@ export function DisputeList({ data }: Props) {
 
                 <div className="min-w-0 flex-1">
                   <p className="text-[13px] font-semibold text-teks">
-                    {labelKategori[d.category] ?? d.category}
+                    {d.categoryLabel}
                   </p>
                   <p className="text-[11px] text-teks-kedua">
-                    {pelapor?.name ?? 'Pengguna'} · order {d.orderId}
+                    {pelapor?.name ?? 'Pengguna'} · order {d.orderCode ?? '—'}
                   </p>
                   <p className="mono text-[10px] text-teks-samar">
                     dibuka {formatTanggal(d.openedAt)}
@@ -105,21 +104,21 @@ export function DisputeList({ data }: Props) {
               </div>
               <div className="flex justify-between gap-3">
                 <dt className="text-teks-samar">order</dt>
-                <dd className="text-teks-kedua">{dipilih.orderId}</dd>
+                <dd className="text-teks-kedua">{dipilih.orderCode ?? '—'}</dd>
               </div>
               <div className="flex justify-between gap-3">
                 <dt className="text-teks-samar">lampiran</dt>
-                <dd className="text-teks-kedua">{dipilih.attachmentNames.length} berkas</dd>
+                <dd className="text-teks-kedua">{dipilih.attachments?.length ?? 0} berkas</dd>
               </div>
             </dl>
 
-            {dipilih.decisions.length > 0 && (
+            {(dipilih.decisions?.length ?? 0) > 0 && (
               <div className="rounded-lg border border-emerald/25 bg-emerald/[0.06] p-3">
                 <p className="mb-1 text-[11px] font-semibold text-emerald-teks uppercase">
                   Keputusan
                 </p>
                 <p className="text-[12px] leading-relaxed text-teks">
-                  {dipilih.decisions[dipilih.decisions.length - 1].note}
+                  {dipilih.decisions?.[dipilih.decisions.length - 1]?.note}
                 </p>
               </div>
             )}

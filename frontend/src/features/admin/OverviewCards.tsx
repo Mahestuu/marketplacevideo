@@ -1,49 +1,46 @@
 import { AlertTriangle, Clock, Hourglass, ShieldCheck } from 'lucide-react'
-import { mockDisputes, mockOrders, mockUsers } from '@/mocks'
+import { useRingkasanAdmin } from '@/lib/data'
 import { cn } from '@/lib/cn'
 
-const hariIni = () => new Date().toISOString().slice(0, 10)
-
+/**
+ * Angka di sini datang dari /admin/summary. Kalau permintaan gagal, kartu
+ * menampilkan tanda hubung — bukan nol. Nol berarti "tidak ada", sedangkan
+ * gagal berarti "tidak tahu"; menampilkan nol untuk keduanya adalah bohong.
+ */
 export function OverviewCards() {
-  // Angka dihitung dari data contoh, tidak ditulis mati.
-  const orderHariIni = mockOrders.filter((o) => o.createdAt.slice(0, 10) === hariIni()).length
-  const antreVerifikasi = mockUsers.filter(
-    (u) => u.providerProfile?.verificationStatus === 'menunggu',
-  ).length
-  const sengketaTerbuka = mockDisputes.filter((d) => d.status !== 'ditutup').length
-  const terlambat = mockOrders.filter(
-    (o) =>
-      o.deadlineAt !== null &&
-      new Date(o.deadlineAt).getTime() < Date.now() &&
-      o.status !== 'selesai' &&
-      o.status !== 'dibatalkan',
-  ).length
+  const { data, isLoading, isError } = useRingkasanAdmin()
+
+  const nilaiAtau = (n: number | undefined) => {
+    if (isLoading) return '·'
+    if (isError || n === undefined) return '—'
+    return String(n)
+  }
 
   const kartu = [
     {
-      label: 'Order hari ini',
-      nilai: orderHariIni,
+      label: 'Order berjalan',
+      nilai: nilaiAtau(data?.activeOrders),
       Ikon: Clock,
       nada: 'text-cyan-teks',
-      catatan: 'dibuat sejak 00:00',
+      catatan: 'belum selesai',
     },
     {
       label: 'Menunggu verifikasi',
-      nilai: antreVerifikasi,
+      nilai: nilaiAtau(data?.pendingVerifications),
       Ikon: ShieldCheck,
       nada: 'text-cyan-teks',
       catatan: 'perlu diperiksa',
     },
     {
       label: 'Sengketa terbuka',
-      nilai: sengketaTerbuka,
+      nilai: nilaiAtau(data?.openDisputes),
       Ikon: AlertTriangle,
       nada: 'text-amber-teks',
       catatan: 'belum diputuskan',
     },
     {
       label: 'Order terlambat',
-      nilai: terlambat,
+      nilai: nilaiAtau(data?.lateOrders),
       Ikon: Hourglass,
       nada: 'text-amber-teks',
       catatan: 'lewat tenggat',

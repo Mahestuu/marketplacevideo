@@ -1,7 +1,7 @@
 import { Search } from 'lucide-react'
-import { useMemo, useState } from 'react'
-import { currentAdmin, mockUsers } from '@/mocks'
-import { AppShell } from '@/components/layout/AppShell'
+import { useState } from 'react'
+import { ShellSesi } from '@/components/layout/ShellSesi'
+import { usePengguna } from '@/lib/data'
 import { Card } from '@/components/ui/Card'
 import { Input } from '@/components/ui/Input'
 import { Avatar } from '@/components/ui/Avatar'
@@ -17,17 +17,13 @@ const labelPeran: Record<string, string> = {
 
 export function AdminUserPage() {
   const [cari, setCari] = useState('')
-
-  const hasil = useMemo(() => {
-    const q = cari.trim().toLowerCase()
-    if (!q) return mockUsers
-    return mockUsers.filter(
-      (u) => u.name.toLowerCase().includes(q) || u.email.toLowerCase().includes(q),
-    )
-  }, [cari])
+  // Pencarian dikerjakan server; kolom ini hanya menahan ketikan.
+  const { data, isLoading } = usePengguna(cari.trim())
+  const hasil = data?.data ?? []
+  const total = data?.total ?? 0
 
   return (
-    <AppShell peran={currentAdmin.role} judul="Pengguna" user={currentAdmin}>
+    <ShellSesi judul="Pengguna" hanya={['admin', 'super_admin']}>
       <div className="flex flex-col gap-4">
         <div className="max-w-sm">
           <Input
@@ -40,7 +36,11 @@ export function AdminUserPage() {
         </div>
 
         <Card className="overflow-hidden p-0">
-          {hasil.length === 0 ? (
+          {isLoading ? (
+            <p className="py-6 text-center text-[12px] text-teks-samar" role="status">
+              Memuat pengguna…
+            </p>
+          ) : hasil.length === 0 ? (
             <div className="p-4">
               <EmptyState
                 judul="Tidak ada yang cocok"
@@ -87,11 +87,8 @@ export function AdminUserPage() {
                         <StatusBadge kind="akun" value={u.status} />
                       </td>
                       <td className="px-3 py-2.5">
-                        {u.providerProfile ? (
-                          <StatusBadge
-                            kind="verifikasi"
-                            value={u.providerProfile.verificationStatus}
-                          />
+                        {u.verificationStatus ? (
+                          <StatusBadge kind="verifikasi" value={u.verificationStatus} />
                         ) : (
                           <span className="text-[11px] text-teks-samar">bukan penyedia</span>
                         )}
@@ -108,10 +105,10 @@ export function AdminUserPage() {
         </Card>
 
         <p className="text-[11px] text-teks-samar">
-          Menampilkan {hasil.length} dari {mockUsers.length} pengguna contoh. Aksi penangguhan
-          tersedia di Gelombang 5.
+          Menampilkan {hasil.length} dari {total} pengguna. Aksi penangguhan tersedia di
+          Gelombang 5.
         </p>
       </div>
-    </AppShell>
+    </ShellSesi>
   )
 }

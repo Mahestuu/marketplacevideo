@@ -1,25 +1,23 @@
-import { describe, it, expect } from 'vitest'
-import { render, screen } from '@testing-library/react'
-import { MemoryRouter } from 'react-router'
+import { describe, it, expect, vi } from 'vitest'
+import { screen } from '@testing-library/react'
+import { renderTertutup } from '@/test/render'
+import { layananContoh } from '@/test/fixtures'
 import { Hero } from '../Hero'
 
-const renderHero = () =>
-  render(
-    <MemoryRouter>
-      <Hero />
-    </MemoryRouter>,
-  )
+vi.mock('@/lib/data', () => ({
+  useLayanan: () => ({ data: layananContoh, isLoading: false }),
+}))
 
 describe('Hero', () => {
   it('menyatakan janji utama dalam satu kalimat', () => {
-    renderHero()
+    renderTertutup(<Hero />)
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
       'Temukan pembuat short video yang bisa dipercaya',
     )
   })
 
   it('menawarkan dua jalan keluar: cari jasa dan tawarkan jasa', () => {
-    renderHero()
+    renderTertutup(<Hero />)
     expect(screen.getByRole('link', { name: 'Cari pembuat video' })).toHaveAttribute(
       'href',
       '/kategori',
@@ -31,7 +29,12 @@ describe('Hero', () => {
   })
 
   it('menyebut tiga angka kepercayaan', () => {
-    renderHero()
+    renderTertutup(<Hero />)
     expect(screen.getAllByTestId('hero-stat')).toHaveLength(3)
+  })
+
+  it('mengisi panel penawaran dengan layanan dari API', () => {
+    renderTertutup(<Hero />)
+    expect(screen.getAllByText(layananContoh[0].title).length).toBeGreaterThan(0)
   })
 })

@@ -9,7 +9,8 @@ import {
   ArrowRight,
   type LucideIcon,
 } from 'lucide-react'
-import { mockCategories, mockServices } from '@/mocks'
+import { useKategori } from '@/lib/data'
+import type { Category } from '@/types'
 
 const ikonPeta: Record<string, LucideIcon> = {
   Megaphone,
@@ -20,19 +21,16 @@ const ikonPeta: Record<string, LucideIcon> = {
   Clapperboard,
 }
 
-const induk = mockCategories.filter((c) => c.level === 'induk')
-
-const jumlahAnak = (id: string) =>
-  mockCategories.filter((c) => c.parentId === id).length
-
-const jumlahLayanan = (id: string) => {
-  const anakIds = mockCategories.filter((c) => c.parentId === id).map((c) => c.id)
-  return mockServices.filter(
-    (s) => s.status === 'aktif' && (s.categoryId === id || anakIds.includes(s.categoryId)),
-  ).length
+/** Jumlah layanan induk = miliknya sendiri + semua anaknya. */
+function jumlahLayanan(k: Category): number {
+  const anak = k.children ?? []
+  return anak.reduce((n, a) => n + (a.servicesCount ?? 0), 0) + (k.servicesCount ?? 0)
 }
 
 export function CategoryStrip() {
+  const { data, isLoading } = useKategori()
+  const induk = data ?? []
+
   return (
     <section id="jelajahi" className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
       <div className="mb-8 flex flex-wrap items-end justify-between gap-3">
@@ -57,34 +55,47 @@ export function CategoryStrip() {
         </Link>
       </div>
 
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-        {induk.map((k) => {
-          const Ikon = ikonPeta[k.icon] ?? Clapperboard
-          const anak = jumlahAnak(k.id)
-          const layanan = jumlahLayanan(k.id)
+      {isLoading ? (
+        <div
+          className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5"
+          aria-busy="true"
+          aria-label="Memuat kategori"
+        >
+          {Array.from({ length: 5 }).map((_, i) => (
+            <div key={i} className="kaca h-[104px] animate-pulse p-4" />
+          ))}
+        </div>
+      ) : induk.length === 0 ? (
+        <p className="text-sm text-teks-kedua">
+          Kategori belum tersedia. Admin perlu menambahkannya lebih dulu.
+        </p>
+      ) : (
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+          {induk.map((k) => {
+            const Ikon = ikonPeta[k.icon ?? ''] ?? Clapperboard
+            const anak = (k.children ?? []).length
 
-          return (
-            <Link
-              key={k.id}
-              to={`/kategori/${k.slug}`}
-              data-testid="kategori-induk"
-              className="kaca kartu-angkat group flex flex-col gap-3 p-4"
-            >
-              <span className="grid h-9 w-9 place-items-center rounded-xl bg-utama/10 text-utama transition-colors duration-300 group-hover:bg-utama group-hover:text-white dark:bg-cyan/10 dark:text-cyan dark:group-hover:bg-cyan dark:group-hover:text-slate-950">
-                <Ikon size={16} aria-hidden />
-              </span>
+            return (
+              <Link
+                key={k.id}
+                to={`/kategori/${k.slug}`}
+                data-testid="kategori-induk"
+                className="kaca kartu-angkat group flex flex-col gap-3 p-4"
+              >
+                <span className="grid h-9 w-9 place-items-center rounded-xl bg-utama/10 text-utama-teks transition-colors duration-300 group-hover:bg-utama group-hover:text-white dark:bg-cyan/10 dark:text-cyan dark:group-hover:bg-cyan dark:group-hover:text-slate-950">
+                  <Ikon size={16} aria-hidden />
+                </span>
 
-              <span className="text-sm leading-snug font-semibold text-teks">
-                {k.name}
-              </span>
+                <span className="text-sm leading-snug font-semibold text-teks">{k.name}</span>
 
-              <span className="mono mt-auto text-[11px] text-teks-kedua">
-                {anak} sub · {layanan} jasa
-              </span>
-            </Link>
-          )
-        })}
-      </div>
+                <span className="mono mt-auto text-[11px] text-teks-kedua">
+                  {anak} sub · {jumlahLayanan(k)} jasa
+                </span>
+              </Link>
+            )
+          })}
+        </div>
+      )}
     </section>
   )
 }

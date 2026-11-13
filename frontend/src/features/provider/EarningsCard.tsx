@@ -4,13 +4,15 @@ import { Wallet } from 'lucide-react'
 
 /** Hanya tiga kolom yang dibutuhkan, supaya kartu ini bisa diuji tanpa Order penuh. */
 export interface BarisPendapatan {
-  id: string
+  id: number | string
   status: OrderStatus
   amountPaid: number
 }
 
 interface Props {
   data?: BarisPendapatan[]
+  /** Angka dari server bila ada — sudah mengecualikan order yang dimenangkan pelanggan. */
+  total?: number
 }
 
 /**
@@ -21,11 +23,11 @@ interface Props {
  * saat Gelombang 5, karena kalau tidak, uang yang dikembalikan tetap terhitung
  * sebagai pendapatan.
  */
-export function EarningsCard({ data }: Props) {
+export function EarningsCard({ data, total: dariServer }: Props) {
   const daftar = data ?? []
-  const total = daftar
-    .filter((o) => o.status !== 'dibatalkan')
-    .reduce((jumlah, o) => jumlah + o.amountPaid, 0)
+  const total =
+    dariServer ??
+    daftar.filter((o) => o.status !== 'dibatalkan').reduce((jumlah, o) => jumlah + o.amountPaid, 0)
 
   return (
     <div

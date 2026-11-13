@@ -1,3 +1,5 @@
+import type { User } from './user'
+
 export type DisputeCategory =
   | 'pembuat_jasa_hilang'
   | 'bukti_tidak_dikonfirmasi'
@@ -14,36 +16,44 @@ export type DisputeDecisionType =
   | 'ditangguhkan'
 
 export interface DisputeDecision {
-  id: string
-  disputeId: string
+  id: number
   decision: DisputeDecisionType
-  decidedBy: string
   note: string
   isFinal: boolean
+  decidedByName?: string | null
   createdAt: string
 }
 
+export interface DisputeAttachment {
+  id: number
+  fileUrl: string
+  fileName: string
+  uploadedBy: number
+}
+
 export interface Dispute {
-  id: string
+  id: number
   code: string
-  orderId: string
-  openedBy: string
   category: DisputeCategory
+  categoryLabel: string
   body: string
   status: DisputeStatus
   openedAt: string
   closedAt: string | null
-  decisions: DisputeDecision[]
-  attachmentNames: string[]
+  orderCode?: string | null
+  orderTitle?: string | null
+  openedBy?: User
+  decisions?: DisputeDecision[]
+  attachments?: DisputeAttachment[]
 }
 
 export interface Escalation {
-  id: string
-  orderId: string
-  raisedBy: string
+  id: number
+  orderId: number
+  raisedBy: number
   reason: string
   status: 'terbuka' | 'ditangani'
-  handledBy: string | null
+  handledBy: number | null
   handledAt: string | null
   createdAt: string
 }

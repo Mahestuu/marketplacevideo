@@ -1,3 +1,5 @@
+import type { User } from './user'
+
 export type OfferStatus =
   | 'terkirim'
   | 'digantikan'
@@ -8,61 +10,56 @@ export type OfferStatus =
 
 export type MessageType = 'teks' | 'brief' | 'sistem'
 
-/** Isi brief yang dikirim customer sebelum ada penawaran. */
+/** Isi brief. Bentuk bebas — backend menyimpan JSON apa adanya. */
 export interface BriefPayload {
-  platform: string
-  durasiTarget: string
-  gaya: string
-  tenggatDiinginkan: string
-  catatan: string
-  lampiranNama: string | null
+  ringkas?: string
+  referensi?: string
+  tenggat?: string
+  platform?: string
+  durasiTarget?: string
+  gaya?: string
+  catatan?: string
+  lampiranNama?: string | null
 }
 
 export interface Offer {
-  id: string
+  id: number
   code: string
-  conversationId: string
-  serviceId: string | null
-  createdBy: string
+  status: OfferStatus
   brief: BriefPayload | null
   price: number
+  currency: 'IDR'
   deliveryDays: number
   revisions: number
   revisionDays: number
   includes: string[]
-  note: string
-  status: OfferStatus
+  note: string | null
   expiresAt: string
-  acceptedAt: string | null
-  orderId: string | null
   createdAt: string
+  conversationCode?: string | null
+  createdBy?: User
 }
 
 export interface Message {
-  id: string
-  conversationId: string
-  senderId: string | null
+  id: number
   type: MessageType
   body: string
   payload: BriefPayload | null
-  attachmentName: string | null
-  readAt: string | null
+  senderId: number | null
+  senderName?: string | null
   createdAt: string
 }
 
 export type ConversationStatus = 'aktif' | 'ditutup'
 
 export interface Conversation {
-  id: string
+  id: number
   code: string
-  customerId: string
-  providerId: string
   status: ConversationStatus
-  lastMessageAt: string
-  createdAt: string
+  lastMessageAt: string | null
+  customer?: User
+  provider?: User
+  lastMessage?: Message | null
+  unreadCount?: number
+  messages?: Message[]
 }
-
-/** Satu baris di linimasa thread — pesan atau penawaran, diurutkan createdAt. */
-export type ThreadItem =
-  | { kind: 'pesan'; at: string; data: Message }
-  | { kind: 'penawaran'; at: string; data: Offer }

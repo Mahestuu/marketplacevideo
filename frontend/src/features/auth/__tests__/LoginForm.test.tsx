@@ -1,15 +1,12 @@
 import { describe, it, expect } from 'vitest'
-import { render, screen } from '@testing-library/react'
+import { screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { MemoryRouter } from 'react-router'
+import { renderTertutup } from '@/test/render'
+import { PenyediaSesi } from '@/lib/sesi'
 import { LoginForm } from '../LoginForm'
 
-const renderForm = () =>
-  render(
-    <MemoryRouter>
-      <LoginForm />
-    </MemoryRouter>,
-  )
+// Form memakai useSesi, jadi harus berada di dalam penyedianya.
+const renderForm = () => renderTertutup(<PenyediaSesi><LoginForm /></PenyediaSesi>)
 
 describe('LoginForm', () => {
   it('menampilkan kesalahan di bawah kolom email saat kosong', async () => {

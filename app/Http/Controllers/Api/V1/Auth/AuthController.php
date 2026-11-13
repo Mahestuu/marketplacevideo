@@ -117,10 +117,21 @@ class AuthController extends Controller
             'bisaJual' => $user->bisaJual(),
             'providerProfile' => $profil ? [
                 'displayName' => $profil->display_name,
+                'bio' => $profil->bio,
+                'skills' => $profil->skills ?? [],
+                'city' => $profil->city,
                 'verificationStatus' => $profil->verification_status,
+                'verificationNote' => $profil->verification_note,
                 'ratingAvg' => (float) $profil->rating_avg,
                 'reviewCount' => $profil->review_count,
                 'ordersDone' => $profil->orders_done,
+                'disputesLost' => $profil->disputes_lost,
+                'bankName' => $profil->bank_name,
+                'bankAccountMasked' => $profil->bank_account
+                    ? str_repeat('•', max(strlen($profil->bank_account) - 4, 0)).substr($profil->bank_account, -4)
+                    : null,
+                'submittedAt' => $profil->created_at?->toIso8601String(),
+                'verifiedAt' => $profil->verified_at?->toIso8601String(),
             ] : null,
         ];
     }

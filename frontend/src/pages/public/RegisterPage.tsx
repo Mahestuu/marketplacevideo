@@ -1,6 +1,7 @@
 import { Link, useNavigate, useSearchParams } from 'react-router'
 import { RegisterForm } from '@/features/auth/RegisterForm'
 import { Tabs } from '@/components/ui/Tabs'
+import { tujuanSetelahMasuk } from '@/lib/rute'
 
 export function RegisterPage() {
   const navigate = useNavigate()
@@ -37,7 +38,7 @@ export function RegisterPage() {
           }
         />
 
-        <RegisterForm peran={peran} onSuccess={() => navigate('/dasbor')} />
+        <RegisterForm peran={peran} onSuccess={(role) => navigate(tujuanSetelahMasuk(role))} />
 
         <p className="mt-6 text-center text-sm text-teks-kedua">
           Sudah punya akun?{' '}

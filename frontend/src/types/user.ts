@@ -4,6 +4,24 @@ export type UserStatus = 'aktif' | 'tertunda' | 'ditangguhkan'
 
 export type VerificationStatus = 'belum' | 'menunggu' | 'disetujui' | 'ditolak'
 
+/** Profil penyedia ringkas — bentuk yang dikirim /auth/me. */
+export interface ProviderProfileRingkas {
+  displayName: string
+  verificationStatus: VerificationStatus
+  verificationNote?: string | null
+  city?: string | null
+  skills?: string[]
+  bio?: string | null
+  ratingAvg: number
+  reviewCount: number
+  ordersDone: number
+  disputesLost?: number
+  bankName?: string | null
+  bankAccountMasked?: string | null
+  submittedAt?: string | null
+  verifiedAt?: string | null
+}
+
 export interface ProviderProfile {
   displayName: string
   bio: string
@@ -19,14 +37,31 @@ export interface ProviderProfile {
   bankAccountMasked: string
 }
 
-export interface User {
-  id: string
+/** Pengguna yang sedang masuk — dari /auth/me. */
+export interface PenggunaMasuk {
+  id: number
   name: string
   email: string
   role: Role
   status: UserStatus
   avatarUrl: string | null
-  hasPassword: boolean
-  providerProfile: ProviderProfile | null
-  createdAt: string
+  phone: string | null
+  inisial: string
+  bisaJual: boolean
+  providerProfile: ProviderProfileRingkas | null
+}
+
+/** Pengguna lain seperti yang tampil di kartu order/percakapan. */
+export interface User {
+  id: number
+  name: string
+  inisial: string
+  avatarUrl: string | null
+  email?: string
+}
+
+export interface UserAdmin extends User {
+  email: string
+  role: Role
+  status: UserStatus
 }

@@ -1,18 +1,15 @@
 import { Link } from 'react-router'
 import { BadgeCheck, Clapperboard, Play, ShieldCheck, Sparkles } from 'lucide-react'
 import { ButtonLink } from '@/components/ui/ButtonLink'
-import { Avatar } from '@/components/ui/Avatar'
 import { formatRupiah } from '@/lib/format'
-import { mockServices, mockUsers } from '@/mocks'
+import type { Service } from '@/types'
+import { useLayanan } from '@/lib/data'
 
 const statistik = [
   { nilai: 'Terverifikasi', label: 'Pembuat jasa terverifikasi' },
   { nilai: 'Tertulis', label: 'Penawaran tertulis, bukan tebakan' },
   { nilai: 'Tersimpan', label: 'Percakapan tersimpan sebagai bukti' },
 ]
-
-const layananContoh = mockServices[0]
-const customer = mockUsers.filter((u) => u.providerProfile === null).slice(0, 4)
 
 /* ---------- empat modul bukti yang ditambatkan ---------- */
 
@@ -60,25 +57,26 @@ function ModulTerverifikasi() {
   )
 }
 
-function ModulAvatar() {
+function ModulAlur() {
   return (
     <div className="kaca kartu-angkat p-3.5">
       <p className="mb-2.5 text-[10px] font-semibold tracking-[0.06em] text-teks-samar uppercase">
-        Pemesan yang sedang jalan
+        Alur yang terekam
       </p>
-      <div className="flex items-center">
-        {customer.map((u, i) => (
-          <Avatar
-            key={u.id}
-            name={u.name}
-            size="sm"
-            className={i > 0 ? '-ml-2 ring-2 ring-[var(--kaca)]' : ''}
-          />
-        ))}
-        <span className="mono -ml-2 grid h-8 w-8 place-items-center rounded-full bg-teks/8 text-[10px] font-semibold text-teks-kedua ring-2 ring-[var(--kaca)]">
-          +12
-        </span>
-      </div>
+      <ol className="flex flex-col gap-1.5 text-[11px]">
+        <li className="flex items-center gap-2">
+          <span aria-hidden className="h-1.5 w-1.5 shrink-0 rounded-full bg-purple" />
+          <span className="text-teks-kedua">Brief dan penawaran tertulis</span>
+        </li>
+        <li className="flex items-center gap-2">
+          <span aria-hidden className="h-1.5 w-1.5 shrink-0 rounded-full bg-amber" />
+          <span className="text-teks-kedua">Bukti transfer dikonfirmasi</span>
+        </li>
+        <li className="flex items-center gap-2">
+          <span aria-hidden className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald" />
+          <span className="text-teks-kedua">Hasil dikirim dan disetujui</span>
+        </li>
+      </ol>
     </div>
   )
 }
@@ -103,7 +101,25 @@ function ModulHub() {
 
 /* ---------- panel bukti: kartu penawaran ---------- */
 
-function PanelPenawaran() {
+function PanelPenawaran({ contoh }: { contoh: Service | undefined }) {
+  if (!contoh) {
+    return (
+      <div className="panel-bukti p-4 pb-5">
+        <div className="mb-3 flex items-center gap-1.5">
+          <span aria-hidden className="h-2 w-2 rounded-full bg-red-400/70" />
+          <span aria-hidden className="h-2 w-2 rounded-full bg-amber-400/70" />
+          <span aria-hidden className="h-2 w-2 rounded-full bg-emerald-400/70" />
+          <span className="mono ml-1 text-[9px] tracking-[0.14em] text-slate-400 uppercase">
+            penawaran
+          </span>
+        </div>
+        <p className="text-[11px] leading-relaxed text-slate-400">
+          Penawaran pertama akan tampil di sini begitu ada pembuat jasa yang menawarkan jasanya.
+        </p>
+      </div>
+    )
+  }
+
   return (
     <div className="panel-bukti p-4 pb-5">
       <div className="mb-3 flex items-center gap-1.5">
@@ -117,23 +133,23 @@ function PanelPenawaran() {
       </div>
 
       <p className="mb-3 line-clamp-2 text-left text-xs leading-snug font-semibold text-slate-100">
-        {layananContoh.title}
+        {contoh.title}
       </p>
 
       <dl className="mono flex flex-col gap-1.5 text-[11px]">
         <div className="flex justify-between gap-3">
           <dt className="text-slate-400">harga</dt>
           <dd className="font-medium text-cyan-terang">
-            {formatRupiah(layananContoh.priceFrom)}
+            {formatRupiah(contoh.priceFrom)}
           </dd>
         </div>
         <div className="flex justify-between gap-3">
           <dt className="text-slate-400">pengerjaan</dt>
-          <dd className="text-slate-100">{layananContoh.deliveryDays} hari</dd>
+          <dd className="text-slate-100">{contoh.deliveryDays} hari</dd>
         </div>
         <div className="flex justify-between gap-3">
           <dt className="text-slate-400">revisi</dt>
-          <dd className="text-slate-100">{layananContoh.revisions}×</dd>
+          <dd className="text-slate-100">{contoh.revisions}×</dd>
         </div>
         <div className="flex justify-between gap-3">
           <dt className="text-slate-400">status</dt>
@@ -147,6 +163,9 @@ function PanelPenawaran() {
 /* ---------- hero ---------- */
 
 export function Hero() {
+  const { data } = useLayanan({ sort: 'populer' })
+  const contoh = data?.[0]
+
   return (
     <section className="relative mx-auto max-w-6xl px-4 pt-6 pb-16 sm:px-6 xl:pt-12">
       {/* simpul tengah dan garis keempat modul — hanya di xl */}
@@ -161,7 +180,7 @@ export function Hero() {
         {/* kolom kiri */}
         <div className="order-2 flex flex-col gap-4 sm:grid sm:grid-cols-2 xl:order-1 xl:mt-10 xl:flex xl:flex-col">
           <ModulPerbandingan />
-          <ModulAvatar />
+          <ModulAlur />
         </div>
 
         {/* tengah */}
@@ -210,14 +229,14 @@ export function Hero() {
           </ul>
 
           <div className="mt-8 xl:hidden">
-            <PanelPenawaran />
+            <PanelPenawaran contoh={contoh} />
           </div>
         </div>
 
         {/* kolom kanan */}
         <div className="order-3 flex flex-col gap-4 sm:grid sm:grid-cols-2 xl:flex xl:flex-col">
           <div className="hidden xl:block">
-            <PanelPenawaran />
+            <PanelPenawaran contoh={contoh} />
           </div>
           <ModulTerverifikasi />
           <ModulHub />

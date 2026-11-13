@@ -48,7 +48,7 @@ export function HowItWorks() {
                 {l.nomor}
               </span>
               <span className="h-px flex-1 bg-kaca-garis" />
-              <span className="grid h-8 w-8 place-items-center rounded-lg bg-utama/10 text-utama dark:bg-cyan/10 dark:text-cyan">
+              <span className="grid h-8 w-8 place-items-center rounded-lg bg-utama/10 text-utama-teks dark:bg-cyan/10 dark:text-cyan">
                 <l.Ikon size={15} aria-hidden />
               </span>
             </div>

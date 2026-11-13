@@ -1,21 +1,16 @@
 import { Check, X } from 'lucide-react'
-import type { User } from '@/types'
-import { mockUsers } from '@/mocks'
+import type { ProviderCard } from '@/types'
 import { Avatar } from '@/components/ui/Avatar'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { StatusBadge } from '@/components/ui/StatusBadge'
 
 interface Props {
-  data?: User[]
+  data: ProviderCard[]
   batas?: number
 }
 
 export function VerificationQueue({ data, batas }: Props) {
-  const sumber =
-    data ??
-    mockUsers.filter((u) => u.providerProfile?.verificationStatus === 'menunggu')
-
-  const daftar = batas ? sumber.slice(0, batas) : sumber
+  const daftar = batas !== undefined ? data.slice(0, batas) : data
 
   if (daftar.length === 0) {
     return (
@@ -31,14 +26,12 @@ export function VerificationQueue({ data, batas }: Props) {
       {daftar.map((u) => (
         <li key={u.id} data-testid="baris-verifikasi" className="py-3 first:pt-0 last:pb-0">
           <div className="flex items-start gap-2.5">
-            <Avatar name={u.providerProfile?.displayName ?? u.name} size="sm" />
+            <Avatar name={u.displayName} size="sm" />
 
             <div className="min-w-0 flex-1">
-              <p className="truncate text-[13px] font-semibold text-teks">
-                {u.providerProfile?.displayName ?? u.name}
-              </p>
+              <p className="truncate text-[13px] font-semibold text-teks">{u.displayName}</p>
               <p className="truncate text-[11px] text-teks-kedua">
-                {u.email} · {u.providerProfile?.city ?? 'kota belum diisi'}
+                {u.city || 'kota belum diisi'} · {u.skills.slice(0, 2).join(', ') || 'keahlian belum diisi'}
               </p>
             </div>
           </div>
@@ -46,17 +39,14 @@ export function VerificationQueue({ data, batas }: Props) {
           {/* Badge dan aksi turun ke baris sendiri: badge "Menunggu verifikasi"
               selebar 178px tidak muat berdampingan dengan dua tombol di 375px. */}
           <div className="mt-2 flex flex-wrap items-center gap-2 pl-[42px]">
-            <StatusBadge
-              kind="verifikasi"
-              value={u.providerProfile?.verificationStatus ?? 'belum'}
-            />
+            <StatusBadge kind="verifikasi" value={u.verificationStatus} />
 
             {/* GELOMBANG 5: tombol ini belum tersambung ke API keputusan */}
             <div className="ml-auto flex gap-1.5">
               <button
                 type="button"
                 disabled
-                aria-label={`Setujui verifikasi ${u.name}, belum aktif`}
+                aria-label={`Setujui verifikasi ${u.displayName}, belum aktif`}
                 className="inline-flex h-10 items-center gap-1 rounded-lg border border-kaca-garis px-3 text-[11px] font-semibold text-teks-kedua disabled:cursor-not-allowed disabled:opacity-60"
               >
                 <Check size={12} aria-hidden />
@@ -65,7 +55,7 @@ export function VerificationQueue({ data, batas }: Props) {
               <button
                 type="button"
                 disabled
-                aria-label={`Tolak verifikasi ${u.name}, belum aktif`}
+                aria-label={`Tolak verifikasi ${u.displayName}, belum aktif`}
                 className="inline-flex h-10 items-center gap-1 rounded-lg border border-red-500/30 px-3 text-[11px] font-semibold text-red-600 disabled:cursor-not-allowed disabled:opacity-60 dark:text-red-400"
               >
                 <X size={12} aria-hidden />

@@ -8,6 +8,8 @@ import type { Role } from '@/types'
 import { Button } from '@/components/ui/Button'
 import { Input } from '@/components/ui/Input'
 import { GoogleButton } from './GoogleButton'
+import { useSesi } from '@/lib/sesi'
+import type { ApiError } from '@/lib/api'
 
 const skema = z.object({
   email: z
@@ -25,6 +27,8 @@ interface Props {
 
 export function LoginForm({ onSuccess }: Props) {
   const [lihatSandi, setLihatSandi] = useState(false)
+  const [galatServer, setGalatServer] = useState<string | null>(null)
+  const { masuk } = useSesi()
   const {
     register,
     handleSubmit,
@@ -34,10 +38,20 @@ export function LoginForm({ onSuccess }: Props) {
     mode: 'onSubmit',
   })
 
-  const kirim = async (_nilai: Nilai) => {
-    // GELOMBANG 2: ganti dengan POST /api/v1/auth/login
-    await new Promise((r) => setTimeout(r, 400))
-    onSuccess?.('user')
+  const kirim = async (nilai: Nilai) => {
+    setGalatServer(null)
+    try {
+      const pengguna = await masuk(nilai.email, nilai.password)
+      onSuccess?.(pengguna.role)
+    } catch (e) {
+      const err = e as ApiError
+      // 422 membawa galat per kolom; selain itu satu kalimat saja.
+      setGalatServer(
+        err.status === 422
+          ? (err.errors?.email?.[0] ?? 'Email atau kata sandi tidak cocok.')
+          : err.message || 'Gagal masuk. Periksa sambungan Anda.',
+      )
+    }
   }
 
   return (
@@ -87,6 +101,12 @@ export function LoginForm({ onSuccess }: Props) {
           Lupa kata sandi?
         </Link>
       </div>
+
+      {galatServer && (
+        <p role="alert" className="rounded-lg border border-red-500/30 bg-red-500/[0.07] px-3 py-2 text-[11.5px] text-red-700 dark:text-red-300">
+          {galatServer}
+        </p>
+      )}
 
       <Button type="submit" disabled={isSubmitting} className="w-full">
         {isSubmitting ? 'Memeriksa…' : 'Masuk'}

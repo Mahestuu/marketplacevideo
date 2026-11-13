@@ -1,7 +1,8 @@
 import { Link } from 'react-router'
 import { AlertTriangle, Briefcase, CheckCircle2, Clock, ShieldAlert, Wallet } from 'lucide-react'
-import { currentProvider, orderUntuk, mockServices } from '@/mocks'
-import { AppShell } from '@/components/layout/AppShell'
+import { ShellSesi } from '@/components/layout/ShellSesi'
+import { useLayanan, useOrder, useRingkasanPenyedia } from '@/lib/data'
+import { useSesi } from '@/lib/sesi'
 import { Card } from '@/components/ui/Card'
 import { StatusBadge } from '@/components/ui/StatusBadge'
 import { EarningsCard } from '@/features/provider/EarningsCard'
@@ -9,12 +10,13 @@ import { IncomingRequests } from '@/features/provider/IncomingRequests'
 import { WorkQueue } from '@/features/provider/WorkQueue'
 
 export function ProviderDashboardPage() {
-  const profil = currentProvider.providerProfile
-  const order = orderUntuk(currentProvider.id)
-  const verifikasi = profil?.verificationStatus ?? 'belum'
-  const layananAktif = mockServices.filter(
-    (s) => s.providerId === currentProvider.id && s.status === 'aktif',
-  ).length
+  const { pengguna } = useSesi()
+  const { data: order = [] } = useOrder()
+  const { data: ringkas } = useRingkasanPenyedia()
+  const { data: layanan = [] } = useLayanan({ provider: pengguna?.id })
+
+  const verifikasi = pengguna?.providerProfile?.verificationStatus ?? 'belum'
+  const layananAktif = ringkas?.services ?? layanan.filter((s) => s.status === 'aktif').length
 
   const masuk = order.filter(
     (o) => o.status === 'menunggu_pembayaran' || o.status === 'menunggu_konfirmasi',
@@ -46,7 +48,7 @@ export function ProviderDashboardPage() {
               kelas: 'border-red-500/30 bg-red-500/[0.07]',
               warnaIkon: 'text-red-600 dark:text-red-400',
               judul: 'Pengajuan verifikasi ditolak',
-              isi: profil?.verificationNote ?? 'Periksa kembali dokumen yang Anda kirim, lalu ajukan ulang.',
+              isi: 'Periksa kembali dokumen yang Anda kirim, lalu ajukan ulang.',
             }
           : {
               Ikon: AlertTriangle,
@@ -57,12 +59,7 @@ export function ProviderDashboardPage() {
             }
 
   return (
-    <AppShell
-      peran={currentProvider.role}
-      judul="Dasbor pembuat jasa"
-      user={currentProvider}
-      statusVerifikasi={verifikasi}
-    >
+    <ShellSesi judul="Dasbor pembuat jasa" hanya={['user', 'admin', 'super_admin']}>
       <div className="flex flex-col gap-4">
         <div className={`flex items-start gap-2.5 rounded-xl border p-3 ${spanduk.kelas}`}>
           <spanduk.Ikon size={15} aria-hidden className={`mt-0.5 shrink-0 ${spanduk.warnaIkon}`} />
@@ -74,7 +71,7 @@ export function ProviderDashboardPage() {
         </div>
 
         <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-          <EarningsCard data={order} />
+          <EarningsCard data={order} total={ringkas?.earnings} />
 
           {[
             { label: 'Permintaan masuk', nilai: masuk, Ikon: Clock, nada: 'text-cyan-teks' },
@@ -100,7 +97,7 @@ export function ProviderDashboardPage() {
               <h2 className="text-[13px] font-bold text-teks">Permintaan masuk</h2>
               <span className="mono text-[10px] text-teks-samar">batas konfirmasi 3 hari</span>
             </div>
-            <IncomingRequests />
+            <IncomingRequests data={order} />
             <p className="mt-3 border-t border-kaca-garis pt-2.5 text-[10.5px] leading-relaxed text-teks-samar">
               Kalau tidak dikonfirmasi dalam 3×24 jam, pelanggan bisa mengeskalasi ke admin.
             </p>
@@ -116,10 +113,10 @@ export function ProviderDashboardPage() {
                 Layanan saya
               </Link>
             </div>
-            <WorkQueue />
+            <WorkQueue data={order} />
           </Card>
         </div>
       </div>
-    </AppShell>
+    </ShellSesi>
   )
 }

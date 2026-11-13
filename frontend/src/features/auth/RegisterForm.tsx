@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
@@ -6,6 +7,8 @@ import type { Role } from '@/types'
 import { Button } from '@/components/ui/Button'
 import { Input } from '@/components/ui/Input'
 import { GoogleButton } from './GoogleButton'
+import { useSesi } from '@/lib/sesi'
+import type { ApiError } from '@/lib/api'
 
 const skema = z
   .object({
@@ -30,6 +33,8 @@ interface Props {
 }
 
 export function RegisterForm({ peran = 'customer', onSuccess }: Props) {
+  const [galatServer, setGalatServer] = useState<string | null>(null)
+  const { daftar } = useSesi()
   const {
     register,
     handleSubmit,
@@ -39,10 +44,22 @@ export function RegisterForm({ peran = 'customer', onSuccess }: Props) {
     mode: 'onSubmit',
   })
 
-  const kirim = async (_nilai: Nilai) => {
-    // GELOMBANG 2: ganti dengan POST /api/v1/auth/register
-    await new Promise((r) => setTimeout(r, 400))
-    onSuccess?.('user')
+  const kirim = async (nilai: Nilai) => {
+    setGalatServer(null)
+    try {
+      const pengguna = await daftar({
+        name: nilai.name,
+        email: nilai.email,
+        password: nilai.password,
+        password_confirmation: nilai.passwordConfirmation,
+      })
+      onSuccess?.(pengguna.role)
+    } catch (e) {
+      const err = e as ApiError
+      // 422 membawa galat per kolom; ambil yang pertama agar tidak menumpuk.
+      const pertama = err.errors ? Object.values(err.errors)[0]?.[0] : null
+      setGalatServer(pertama ?? err.message ?? 'Gagal mendaftar. Coba lagi.')
+    }
   }
 
   return (
@@ -108,6 +125,15 @@ export function RegisterForm({ peran = 'customer', onSuccess }: Props) {
       {errors.setuju && (
         <p className="-mt-2 text-xs font-medium text-red-600 dark:text-red-400">
           {errors.setuju.message}
+        </p>
+      )}
+
+      {galatServer && (
+        <p
+          role="alert"
+          className="rounded-lg border border-red-500/30 bg-red-500/[0.07] px-3 py-2 text-[11.5px] text-red-700 dark:text-red-300"
+        >
+          {galatServer}
         </p>
       )}
 

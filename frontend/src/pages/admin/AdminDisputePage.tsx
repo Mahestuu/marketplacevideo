@@ -1,11 +1,13 @@
-import { currentAdmin } from '@/mocks'
-import { AppShell } from '@/components/layout/AppShell'
+import { ShellSesi } from '@/components/layout/ShellSesi'
 import { Card } from '@/components/ui/Card'
 import { DisputeList } from '@/features/admin/DisputeList'
+import { useSengketa } from '@/lib/data'
 
 export function AdminDisputePage() {
+  const { data = [], isLoading } = useSengketa()
+
   return (
-    <AppShell peran={currentAdmin.role} judul="Sengketa" user={currentAdmin}>
+    <ShellSesi judul="Sengketa" hanya={['admin', 'super_admin']}>
       <div className="flex flex-col gap-4">
         <p className="max-w-2xl text-[12.5px] leading-relaxed text-teks-kedua">
           Sengketa membekukan order, bukan percakapan. Perdamaian dinegosiasikan di chat
@@ -13,9 +15,15 @@ export function AdminDisputePage() {
         </p>
 
         <Card className="p-4">
-          <DisputeList />
+          {isLoading ? (
+            <p className="py-6 text-center text-[12px] text-teks-samar" role="status">
+              Memuat sengketa…
+            </p>
+          ) : (
+            <DisputeList data={data} />
+          )}
         </Card>
       </div>
-    </AppShell>
+    </ShellSesi>
   )
 }

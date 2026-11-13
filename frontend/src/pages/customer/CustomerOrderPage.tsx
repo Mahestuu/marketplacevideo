@@ -1,24 +1,36 @@
 import { Link, useParams } from 'react-router'
 import { ArrowLeft, FileVideo, MessageSquare } from 'lucide-react'
-import { currentUser, getUser, mockDeliveries, mockOrders, pesanOrder } from '@/mocks'
-import { AppShell } from '@/components/layout/AppShell'
+import { ShellSesi } from '@/components/layout/ShellSesi'
 import { Card } from '@/components/ui/Card'
 import { StatusBadge } from '@/components/ui/StatusBadge'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { OrderTimeline } from '@/features/customer/OrderTimeline'
+import { useOrderSatu } from '@/lib/data'
 import { formatRupiah, formatTanggal } from '@/lib/format'
 
 export function CustomerOrderPage() {
   const { code } = useParams<{ code: string }>()
-  const order = mockOrders.find((o) => o.code === code)
+  const { data: order, isLoading, isError } = useOrderSatu(code)
 
-  if (!order) {
+  if (isLoading) {
     return (
-      <AppShell peran={currentUser.role} judul="Order" user={currentUser}>
+      <ShellSesi judul="Order">
+        <Card className="p-4">
+          <p className="py-8 text-center text-[12px] text-teks-samar" role="status">
+            Memuat order…
+          </p>
+        </Card>
+      </ShellSesi>
+    )
+  }
+
+  if (isError || !order) {
+    return (
+      <ShellSesi judul="Order">
         <Card className="p-4">
           <EmptyState
             judul="Order tidak ditemukan"
-            keterangan={`Tidak ada order dengan kode ${code ?? '-'}. Periksa kembali tautannya.`}
+            keterangan={`Tidak ada order dengan kode ${code ?? '-'}, atau order ini bukan milik akun Anda.`}
             aksi={
               <Link
                 to="/dashboard"
@@ -30,16 +42,14 @@ export function CustomerOrderPage() {
             }
           />
         </Card>
-      </AppShell>
+      </ShellSesi>
     )
   }
 
-  const penyedia = getUser(order.providerId)
-  const namaPenyedia =
-    penyedia?.providerProfile?.displayName ?? penyedia?.name ?? 'Pembuat jasa'
-  const hasil = mockDeliveries.filter((d) => d.orderId === order.id)
+  const namaPenyedia = order.provider?.name ?? 'Pembuat jasa'
+  const hasil = order.deliveries ?? []
   const sisa = Math.max(order.price - order.amountPaid, 0)
-  const riwayat = pesanOrder(order.id)
+  const riwayat = order.events ?? []
 
   const ringkasan: [string, string][] = [
     ['harga disepakati', formatRupiah(order.price)],
@@ -50,7 +60,7 @@ export function CustomerOrderPage() {
   ]
 
   return (
-    <AppShell peran={currentUser.role} judul={`Order ${order.code}`} user={currentUser}>
+    <ShellSesi judul={`Order ${order.code}`}>
       <div className="flex flex-col gap-4">
         <Link
           to="/dashboard"
@@ -63,7 +73,7 @@ export function CustomerOrderPage() {
         <Card className="p-4">
           <div className="flex flex-wrap items-start justify-between gap-2">
             <div className="min-w-0">
-              <h2 className="text-[15px] font-bold text-teks">{order.snapshot.title}</h2>
+              <h2 className="text-[15px] font-bold text-teks">{order.title ?? order.snapshot.title}</h2>
               <p className="mt-0.5 text-[11.5px] text-teks-kedua">
                 {namaPenyedia} · dibuat {formatTanggal(order.createdAt)}
               </p>
@@ -113,10 +123,10 @@ export function CustomerOrderPage() {
                       <FileVideo size={13} aria-hidden className="mt-0.5 shrink-0 text-teks-samar" />
                       <div className="min-w-0">
                         <p className="truncate text-[11.5px] font-semibold text-teks">
-                          {d.fileName}
+                          {d.files[0] ?? `Pengiriman revisi ${d.revisionNumber}`}
                         </p>
                         <p className="text-[10px] text-teks-samar">
-                          versi {d.version} · {formatTanggal(d.createdAt)}
+                          versi {d.revisionNumber} · {formatTanggal(d.createdAt)}
                         </p>
                         {d.note && (
                           <p className="mt-0.5 text-[10.5px] text-teks-kedua">{d.note}</p>
@@ -136,16 +146,22 @@ export function CustomerOrderPage() {
               <p className="mb-2.5 text-[11.5px] text-teks-kedua">
                 Semua kesepakatan dan perubahan tercatat di percakapan ini.
               </p>
-              <Link
-                to={`/pesan/${order.conversationId.replace('cv-', 'C')}`}
-                className="inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-lg border border-kaca-garis text-[11.5px] font-semibold text-teks transition-colors hover:border-utama/40"
-              >
-                Buka percakapan
-              </Link>
+              {order.conversationCode ? (
+                <Link
+                  to={`/pesan/${order.conversationCode}`}
+                  className="inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-lg border border-kaca-garis text-[11.5px] font-semibold text-teks transition-colors hover:border-utama/40"
+                >
+                  Buka percakapan
+                </Link>
+              ) : (
+                <p className="text-[11px] text-teks-samar">
+                  Order ini tidak tertaut ke percakapan.
+                </p>
+              )}
             </Card>
           </div>
         </div>
       </div>
-    </AppShell>
+    </ShellSesi>
   )
 }

@@ -1,8 +1,13 @@
-import { Link, useNavigate } from 'react-router'
+import { Link, useNavigate, useSearchParams } from 'react-router'
 import { LoginForm } from '@/features/auth/LoginForm'
+import { tujuanSetelahMasuk } from '@/lib/rute'
 
 export function LoginPage() {
   const navigate = useNavigate()
+  const [params] = useSearchParams()
+  // ?lanjut= diisi ShellSesi saat tamu mencoba membuka halaman dasbor.
+  const lanjut = params.get('lanjut')
+  const gagal = params.get('gagal')
 
   return (
     <div className="relative mx-auto flex max-w-md flex-col px-4 py-4 sm:px-0 sm:py-10">
@@ -21,7 +26,18 @@ export function LoginPage() {
           Lanjutkan percakapan dan order Anda.
         </p>
 
-        <LoginForm onSuccess={() => navigate('/dasbor')} />
+        {gagal === 'belum-diatur' && (
+          <p
+            role="alert"
+            className="mb-4 rounded-lg border border-amber/30 bg-amber/[0.07] px-3 py-2 text-[11.5px] text-amber-teks"
+          >
+            Masuk dengan Google belum diatur di server ini. Pakai email dan kata sandi dulu.
+          </p>
+        )}
+
+        <LoginForm
+          onSuccess={(role) => navigate(lanjut ? decodeURIComponent(lanjut) : tujuanSetelahMasuk(role))}
+        />
 
         <p className="mt-6 text-center text-sm text-teks-kedua">
           Belum punya akun?{' '}

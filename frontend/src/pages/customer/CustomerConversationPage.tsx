@@ -2,13 +2,9 @@ import { useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { AlertTriangle, ArrowLeft, FileText, Info, Send } from 'lucide-react'
 import type { BriefPayload } from '@/types'
-import {
-  currentUser,
-  getUser,
-  linimasaThread,
-  mockConversations,
-} from '@/mocks'
-import { AppShell } from '@/components/layout/AppShell'
+import { ShellSesi } from '@/components/layout/ShellSesi'
+import { usePercakapanSatu, usePenawaran } from '@/lib/data'
+import { useSesi } from '@/lib/sesi'
 import { Card } from '@/components/ui/Card'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { Avatar } from '@/components/ui/Avatar'
@@ -20,10 +16,10 @@ const BATAS_TULIS = 2000
 
 function BriefRingkas({ isi }: { isi: BriefPayload }) {
   const baris: [string, string][] = [
-    ['platform', isi.platform],
-    ['durasi target', isi.durasiTarget],
-    ['gaya', isi.gaya],
-    ['tenggat diinginkan', isi.tenggatDiinginkan],
+    ['platform', isi.platform ?? '-'],
+    ['durasi target', isi.durasiTarget ?? '-'],
+    ['gaya', isi.gaya ?? '-'],
+    ['tenggat diinginkan', isi.tenggat ?? '-'],
   ]
 
   return (
@@ -52,16 +48,30 @@ function BriefRingkas({ isi }: { isi: BriefPayload }) {
 
 export function CustomerConversationPage() {
   const { code } = useParams<{ code: string }>()
-  const percakapan = mockConversations.find((c) => c.code === code)
+  const { pengguna } = useSesi()
+  const { data: percakapan, isLoading, isError } = usePercakapanSatu(code)
+  const { data: semuaPenawaran = [] } = usePenawaran()
   const [draf, setDraf] = useState('')
 
-  if (!percakapan) {
+  if (isLoading) {
     return (
-      <AppShell peran={currentUser.role} judul="Percakapan" user={currentUser}>
+      <ShellSesi judul="Percakapan">
+        <Card className="p-4">
+          <p className="py-8 text-center text-[12px] text-teks-samar" role="status">
+            Memuat percakapan…
+          </p>
+        </Card>
+      </ShellSesi>
+    )
+  }
+
+  if (isError || !percakapan) {
+    return (
+      <ShellSesi judul="Percakapan">
         <Card className="p-4">
           <EmptyState
             judul="Percakapan tidak ditemukan"
-            keterangan={`Tidak ada percakapan dengan kode ${code ?? '-'}.`}
+            keterangan={`Tidak ada percakapan dengan kode ${code ?? '-'}, atau percakapan ini bukan milik akun Anda.`}
             aksi={
               <Link
                 to="/dashboard"
@@ -73,19 +83,24 @@ export function CustomerConversationPage() {
             }
           />
         </Card>
-      </AppShell>
+      </ShellSesi>
     )
   }
 
-  const lawanId =
-    percakapan.customerId === currentUser.id ? percakapan.providerId : percakapan.customerId
-  const lawan = getUser(lawanId)
-  const namaLawan = lawan?.providerProfile?.displayName ?? lawan?.name ?? 'Pengguna'
-  const linimasa = linimasaThread(percakapan.id)
+  const lawan =
+    percakapan.customer?.id === pengguna?.id ? percakapan.provider : percakapan.customer
+  const namaLawan = lawan?.name ?? 'Pengguna'
   const sisa = BATAS_TULIS - draf.length
 
+  // Linimasa = pesan + penawaran milik percakapan ini, diurutkan waktu.
+  const tawaranCv = semuaPenawaran.filter((o) => o.conversationCode === percakapan.code)
+  const linimasa = [
+    ...(percakapan.messages ?? []).map((m) => ({ kind: 'pesan' as const, at: m.createdAt, data: m })),
+    ...tawaranCv.map((o) => ({ kind: 'penawaran' as const, at: o.createdAt, data: o })),
+  ].sort((a, b) => a.at.localeCompare(b.at))
+
   return (
-    <AppShell peran={currentUser.role} judul={`Percakapan ${percakapan.code}`} user={currentUser}>
+    <ShellSesi judul={`Percakapan ${percakapan.code}`}>
       <div className="mx-auto flex w-full max-w-3xl flex-col gap-3">
         <Link
           to="/dashboard"
@@ -102,7 +117,7 @@ export function CustomerConversationPage() {
               <p className="truncate text-[13px] font-semibold text-teks">{namaLawan}</p>
               <p className="text-[10.5px] text-teks-samar">
                 {percakapan.status === 'aktif' ? 'percakapan aktif' : 'percakapan ditutup'} ·{' '}
-                {formatTanggal(percakapan.createdAt)}
+                {formatTanggal(percakapan.lastMessageAt ?? '')}
               </p>
             </div>
           </div>
@@ -127,7 +142,7 @@ export function CustomerConversationPage() {
 
           {linimasa.map((item) => {
             if (item.kind === 'penawaran') {
-              const dariSaya = item.data.createdBy === currentUser.id
+              const dariSaya = item.data.createdBy?.id === pengguna?.id
               return (
                 <div key={item.data.id} className="flex flex-col gap-1">
                   <p className="text-[10px] text-teks-samar">
@@ -152,7 +167,7 @@ export function CustomerConversationPage() {
               )
             }
 
-            const dariSaya = m.senderId === currentUser.id
+            const dariSaya = m.senderId === pengguna?.id
 
             return (
               <div
@@ -233,6 +248,6 @@ export function CustomerConversationPage() {
           </p>
         </div>
       </div>
-    </AppShell>
+    </ShellSesi>
   )
 }

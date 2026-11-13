@@ -1,17 +1,18 @@
 import { useState } from 'react'
 import { FolderTree, Plus } from 'lucide-react'
-import { currentAdmin, mockCategories } from '@/mocks'
-import { AppShell } from '@/components/layout/AppShell'
+import { ShellSesi } from '@/components/layout/ShellSesi'
+import { useKategori } from '@/lib/data'
 import { Card } from '@/components/ui/Card'
 import { Button } from '@/components/ui/Button'
 import { Badge } from '@/components/ui/Badge'
 
 export function AdminCategoryPage() {
-  const induk = mockCategories.filter((c) => c.level === 'induk')
-  const [terbuka, setTerbuka] = useState<string | null>(induk[0]?.id ?? null)
+  const { data = [], isLoading } = useKategori()
+  const induk = data
+  const [terbuka, setTerbuka] = useState<number | null>(null)
 
   return (
-    <AppShell peran={currentAdmin.role} judul="Kategori" user={currentAdmin}>
+    <ShellSesi judul="Kategori" hanya={['admin', 'super_admin']}>
       <div className="flex flex-col gap-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <p className="max-w-xl text-[12.5px] leading-relaxed text-teks-kedua">
@@ -24,9 +25,20 @@ export function AdminCategoryPage() {
           </Button>
         </div>
 
+        {isLoading ? (
+          <p className="py-6 text-center text-[12px] text-teks-samar" role="status">
+            Memuat kategori…
+          </p>
+        ) : induk.length === 0 ? (
+          <Card className="p-4">
+            <p className="text-[12.5px] text-teks-kedua">
+              Belum ada kategori. Kategori baru dibuat di Gelombang 5.
+            </p>
+          </Card>
+        ) : (
         <div className="grid gap-3 lg:grid-cols-2">
           {induk.map((k) => {
-            const anak = mockCategories.filter((c) => c.parentId === k.id)
+            const anak = k.children ?? []
             const buka = terbuka === k.id
 
             return (
@@ -46,9 +58,7 @@ export function AdminCategoryPage() {
                       {k.slug} · {anak.length} subkategori
                     </span>
                   </span>
-                  <Badge tone={k.isActive ? 'sukses' : 'netral'}>
-                    {k.isActive ? 'tampil' : 'sembunyi'}
-                  </Badge>
+                  <Badge tone="sukses">tampil</Badge>
                 </button>
 
                 {buka && anak.length > 0 && (
@@ -69,7 +79,8 @@ export function AdminCategoryPage() {
             )
           })}
         </div>
+        )}
       </div>
-    </AppShell>
+    </ShellSesi>
   )
 }

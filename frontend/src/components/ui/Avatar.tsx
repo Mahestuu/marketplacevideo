@@ -38,7 +38,9 @@ export function Avatar({ src, name, size = 'md', className }: Props) {
       aria-label={name}
       className={cn(
         'inline-flex shrink-0 items-center justify-center rounded-full font-semibold',
-        'bg-utama/12 text-utama ring-1 ring-utama/25',
+        // text-utama-teks, bukan text-utama: aksen mentah di atas latar aksen 12%
+        // hanya 4.37:1. Versi gelapnya 5.66:1.
+        'bg-utama/12 text-utama-teks ring-1 ring-utama/25',
         'dark:bg-cyan/12 dark:text-cyan dark:ring-cyan/25',
         ukuran[size],
         className,

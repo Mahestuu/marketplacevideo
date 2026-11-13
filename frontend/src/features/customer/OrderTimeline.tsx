@@ -1,5 +1,4 @@
 import type { OrderEvent } from '@/types'
-import { getUser } from '@/mocks'
 import { StatusBadge } from '@/components/ui/StatusBadge'
 import { formatTanggal } from '@/lib/format'
 
@@ -20,7 +19,7 @@ export function OrderTimeline({ events }: Props) {
   return (
     <ol className="relative flex flex-col">
       {terurut.map((e, i) => {
-        const pelaku = e.actorId ? getUser(e.actorId)?.name : null
+        const pelaku = e.actorName ?? null
         const terakhir = i === terurut.length - 1
 
         return (

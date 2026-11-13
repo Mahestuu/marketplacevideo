@@ -36,10 +36,13 @@
   --purple: #a855f7;
   --purple-terang: #c084fc;
 
-  /* teks badge: versi gelap dari tiap aksen, supaya lolos 4.5:1 di mode terang */
+  /* teks badge: versi gelap dari tiap aksen, supaya lolos 4.5:1 di mode terang.
+     --utama-teks dipakai saat aksen jadi WARNA TEKS di atas latar aksen 12%
+     (avatar, tombol halus) — --utama mentah hanya 4.37:1 di sana. */
+  --utama-teks: #1d4ed8;
   --cyan-teks: #0e7490;
   --emerald-teks: #047857;
-  --amber-teks: #b45309;
+  --amber-teks: #92400e;
   --purple-teks: #7e22ce;
   --netral-teks: #475569;
 
@@ -75,6 +78,7 @@
 
   --kisi: rgba(34, 211, 238, 0.05);
 
+  --utama-teks: #93c5fd;
   --cyan-teks: #22d3ee;
   --emerald-teks: #34d399;
   --amber-teks: #fbbf24;

@@ -65,3 +65,15 @@ Satu baris per keputusan, sesuai R-31.
 - Menulis angka tanpa sumber, atau memakai angka contoh tanpa label "contoh".
 - Memakai tanda pisah em di teks apa pun.
 - Membuat tombol atau tautan yang tidak melakukan apa pun tanpa label gelombang.
+
+---
+
+## Gelombang 2 — catatan sambungan data
+
+- **Angka ringkasan tidak pernah menebak.** Selama memuat tampil `·`; bila permintaan gagal tampil `—`. Nol hanya dipakai kalau server benar-benar berkata nol. Menampilkan nol untuk "tidak tahu" adalah kebohongan yang paling mudah terjadi di dasbor.
+- **`--utama-teks` (#1d4ed8 terang, #93c5fd gelap) lahir karena aksen mentah gagal.** `text-utama` di atas `bg-utama/12` hanya 4.37:1 — di bawah ambang 4.5. Aksen mentah tetap dipakai untuk ikon dan garis; teks di atas latar aksen memakai token `-teks`.
+- **`--amber-teks` terang digelapkan** `#b45309` → `#92400e`: latar badge amber 14% membuat pasangan lama jatuh ke 4.51:1, terlalu dekat dengan ambang.
+- **Label kategori di atas sampul layanan memakai `bg-slate-950/75`**, bukan `bg-black/40`. Sampul adalah gradien tiga warna; latar 40% tidak menjamin 4.5:1 di semua titik gradien.
+- **Kontrol nonaktif dikecualikan dari uji kontras** (WCAG 1.4.3): `Layanan baru` 4.19:1 dan `Pilih berkas` 4.04:1 sengaja dibiarkan redup, karena meredupkan adalah cara mengatakan "belum bisa dipakai". Keduanya sudah berlabel gelombang.
+- **`ShellSesi` menolak peran yang tidak berhak dengan kalimat**, bukan dengan kerangka kosong: pengguna biasa yang membuka `/admin` melihat alasan dan tautan ke dasbornya.
+- **Pagar peran di klien bukan pengganti pagar di server.** Policy Laravel tetap memutuskan; `ShellSesi` hanya mencegah orang menatap layar kosong.

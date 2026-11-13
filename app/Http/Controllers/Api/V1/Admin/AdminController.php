@@ -55,4 +55,41 @@ class AdminController extends Controller
 
         return DisputeResource::collection($q->get());
     }
+
+    /**
+     * Daftar pengguna untuk halaman admin. Pencarian dilakukan di server supaya
+     * admin bisa mencari di luar 20 baris pertama.
+     */
+    public function users(Request $request): JsonResponse
+    {
+        $this->authorize('aksesAdmin');
+
+        $q = User::query()->with('providerProfile')->orderByDesc('created_at');
+
+        if ($cari = $request->query('q')) {
+            $q->where(fn ($w) => $w
+                ->where('name', 'like', "%{$cari}%")
+                ->orWhere('email', 'like', "%{$cari}%"));
+        }
+
+        if ($peran = $request->query('role')) {
+            $q->where('role', $peran);
+        }
+
+        $total = (clone $q)->count();
+
+        $data = $q->limit(100)->get()->map(fn (User $u) => [
+            'id' => $u->id,
+            'name' => $u->name,
+            'email' => $u->email,
+            'role' => $u->role,
+            'status' => $u->status,
+            'avatarUrl' => $u->avatar,
+            'inisial' => $u->inisial,
+            'verificationStatus' => $u->providerProfile?->verification_status,
+            'createdAt' => $u->created_at?->toIso8601String(),
+        ]);
+
+        return response()->json(['data' => $data, 'total' => $total]);
+    }
 }

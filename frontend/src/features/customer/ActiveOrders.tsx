@@ -1,7 +1,6 @@
 import { Link } from 'react-router'
 import { AlertTriangle, ArrowRight, Clock } from 'lucide-react'
 import type { Order } from '@/types'
-import { currentUser, getUser, orderAktif, orderUntuk } from '@/mocks'
 import { StatusBadge } from '@/components/ui/StatusBadge'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { ButtonLink } from '@/components/ui/ButtonLink'
@@ -9,7 +8,7 @@ import { formatRupiah, formatTanggal } from '@/lib/format'
 import { cn } from '@/lib/cn'
 
 interface Props {
-  data?: Order[]
+  data: Order[]
   /** Sisi mana yang dilihat. Penyedia melihat order masuk, pelanggan melihat ordernya sendiri. */
   sisi?: 'pelanggan' | 'penyedia'
 }
@@ -18,14 +17,8 @@ const sudahLewat = (iso: string | null) =>
   iso !== null && new Date(iso).getTime() < Date.now()
 
 export function ActiveOrders({ data, sisi = 'pelanggan' }: Props) {
-  const sumber =
-    data ??
-    (sisi === 'pelanggan' ? orderAktif(currentUser.id) : orderUntuk(currentUser.id).filter(
-      (o) => o.status !== 'selesai' && o.status !== 'dibatalkan',
-    ))
-
   // Order terminal tidak pernah muncul di daftar berjalan, apa pun yang dikirim.
-  const daftar = sumber.filter((o) => o.status !== 'selesai' && o.status !== 'dibatalkan')
+  const daftar = data.filter((o) => o.status !== 'selesai' && o.status !== 'dibatalkan')
 
   if (daftar.length === 0) {
     return (
@@ -50,11 +43,9 @@ export function ActiveOrders({ data, sisi = 'pelanggan' }: Props) {
   return (
     <ul className="flex flex-col divide-y divide-kaca-garis">
       {daftar.map((o) => {
-        const lawanId = sisi === 'pelanggan' ? o.providerId : o.customerId
-        const lawan = getUser(lawanId)
-        const namaLawan =
-          lawan?.providerProfile?.displayName ?? lawan?.name ?? 'Pengguna'
-        const terlambat = sudahLewat(o.deadlineAt)
+        const lawan = sisi === 'pelanggan' ? o.provider : o.customer
+        const namaLawan = lawan?.name ?? 'Pengguna'
+        const terlambat = o.terlambat || sudahLewat(o.deadlineAt)
 
         return (
           <li key={o.id} className="py-3 first:pt-0 last:pb-0">
@@ -64,7 +55,7 @@ export function ActiveOrders({ data, sisi = 'pelanggan' }: Props) {
               </span>
 
               <div className="min-w-0 flex-1">
-                <p className="text-[13px] font-semibold text-teks">{o.snapshot.title}</p>
+                <p className="text-[13px] font-semibold text-teks">{o.title ?? o.snapshot.title}</p>
                 <p className="text-[11px] text-teks-kedua">
                   {sisi === 'pelanggan' ? 'dikerjakan' : 'dipesan'} oleh {namaLawan}
                 </p>

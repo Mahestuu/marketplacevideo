@@ -1,3 +1,6 @@
+import type { Dispute } from './dispute'
+import type { User } from './user'
+
 export type OrderStatus =
   | 'menunggu_pembayaran'
   | 'menunggu_konfirmasi'
@@ -17,65 +20,63 @@ export interface OrderSnapshot {
   note: string
 }
 
-export interface Order {
-  id: string
-  code: string
-  customerId: string
-  providerId: string
-  serviceId: string | null
-  offerId: string
-  conversationId: string
-  parentOrderId: string | null
-  snapshot: OrderSnapshot
-  price: number
-  amountPaid: number
-  status: OrderStatus
-  deadlineAt: string | null
-  revisionUsed: number
-  revisionLimit: number
-  createdAt: string
-  completedAt: string | null
-}
-
 export interface OrderEvent {
-  id: string
-  orderId: string
+  id: number
   fromStatus: OrderStatus | null
   toStatus: OrderStatus
-  actorId: string | null
   note: string
-  createdAt: string
-}
-
-export interface Payment {
-  id: string
-  orderId: string
-  method: 'transfer'
-  amount: number
-  proofUrl: string | null
-  senderName: string
-  senderBank: string
-  confirmedAt: string | null
-  confirmedBy: string | null
+  actorName?: string | null
   createdAt: string
 }
 
 export interface Delivery {
-  id: string
-  orderId: string
-  fileName: string
+  id: number
   note: string
-  version: number
+  files: string[]
+  revisionNumber: number
   createdAt: string
 }
 
 export interface Review {
-  id: string
-  orderId: string
-  customerId: string
-  providerId: string
+  id: number
   rating: number
   body: string
-  providerReply: string | null
   createdAt: string
+}
+
+export interface Order {
+  id: number
+  code: string
+  status: OrderStatus
+  /** Sisi mana yang dilihat pengguna yang sedang masuk. */
+  sisi: 'pelanggan' | 'penyedia'
+  title: string | null
+  price: number
+  amountPaid: number
+  currency: 'IDR'
+  deadlineAt: string | null
+  sisaHari: number | null
+  terlambat: boolean
+  revisionLimit: number
+  revisionUsed: number
+  completedAt: string | null
+  createdAt: string
+  snapshot: OrderSnapshot
+  customer?: User
+  provider?: User
+  conversationCode?: string | null
+  events?: OrderEvent[]
+  deliveries?: Delivery[]
+  review?: Review | null
+  dispute?: Dispute | null
+}
+
+export interface Payment {
+  id: number
+  method: 'transfer'
+  amount: number
+  senderName: string
+  senderBank: string
+  confirmedAt: string | null
+  confirmedBy: number | null
 }

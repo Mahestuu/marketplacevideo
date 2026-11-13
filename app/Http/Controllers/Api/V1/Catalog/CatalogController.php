@@ -17,7 +17,7 @@ class CatalogController extends Controller
     {
         $data = Category::whereNull('parent_id')
             ->where('is_active', true)
-            ->with(['children' => fn ($q) => $q->where('is_active', true)->orderBy('sort')])
+            ->with(['children' => fn ($q) => $q->where('is_active', true)->orderBy('sort')->withCount('services')])
             ->withCount('services')
             ->orderBy('sort')
             ->get();
