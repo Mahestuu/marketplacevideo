@@ -47,6 +47,19 @@
   --radius: 16px;
   --jarak: 4px;
   --gerak: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* panel bukti: sengaja gelap di dua mode. Menandai "ini catatan tersimpan",
+     bukan permukaan tema. Nilainya tetap agar penawaran terlihat sama
+     di terang maupun gelap. */
+  --panel-dasar: #0b132b;
+  --panel-garis: rgba(255, 255, 255, 0.1);
+  --panel-teks: #e2e8f0;
+  --panel-teks-kedua: #cbd5e1;
+  --panel-teks-samar: #94a3b8;
+  --panel-titik-merah: #f87171;
+  --panel-titik-amber: #fbbf24;
+  --panel-titik-emerald: #34d399;
+  --panel-aksen: #22d3ee;
 }
 
 .dark {

@@ -17,6 +17,11 @@ const muatKategori = () => import('@/pages/admin/AdminCategoryPage')
 const muatPengguna = () => import('@/pages/admin/AdminUserPage')
 const muatPengaturan = () => import('@/pages/admin/AdminSettingsPage')
 
+/** Dasbor pelanggan juga dipecah: pengunjung beranda tidak perlu mengunduhnya. */
+const muatDasbor = () => import('@/pages/customer/CustomerDashboardPage')
+const muatOrder = () => import('@/pages/customer/CustomerOrderPage')
+const muatPesan = () => import('@/pages/customer/CustomerConversationPage')
+
 const ruteAdmin: RouteObject[] = [
   { index: true, lazy: async () => ({ Component: (await muatAdmin()).AdminOverviewPage }) },
   { path: 'verifikasi', lazy: async () => ({ Component: (await muatVerifikasi()).AdminVerificationPage }) },
@@ -30,6 +35,18 @@ export const router = createBrowserRouter([
   {
     path: '/admin',
     children: ruteAdmin,
+  },
+  {
+    path: '/dashboard',
+    lazy: async () => ({ Component: (await muatDasbor()).CustomerDashboardPage }),
+  },
+  {
+    path: '/order/:code',
+    lazy: async () => ({ Component: (await muatOrder()).CustomerOrderPage }),
+  },
+  {
+    path: '/pesan/:code',
+    lazy: async () => ({ Component: (await muatPesan()).CustomerConversationPage }),
   },
   {
     path: '/',
