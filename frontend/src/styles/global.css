@@ -17,6 +17,11 @@
   --color-teks: var(--teks);
   --color-teks-kedua: var(--teks-kedua);
   --color-teks-samar: var(--teks-samar);
+  --color-cyan-teks: var(--cyan-teks);
+  --color-emerald-teks: var(--emerald-teks);
+  --color-amber-teks: var(--amber-teks);
+  --color-purple-teks: var(--purple-teks);
+  --color-netral-teks: var(--netral-teks);
   --color-utama: var(--utama);
   --color-utama-terang: var(--utama-terang);
   --color-cyan: var(--cyan);
@@ -72,8 +77,8 @@
     border: 1px solid var(--kaca-garis);
     border-radius: var(--radius);
     box-shadow:
-      0 4px 6px -1px rgba(0, 0, 0, 0.03),
-      0 20px 25px -5px rgba(0, 0, 0, 0.05),
+      0 1px 2px rgba(15, 23, 42, 0.06),
+      0 8px 20px -8px rgba(15, 23, 42, 0.12),
       inset 0 1px 0 rgba(255, 255, 255, 0.9);
   }
 

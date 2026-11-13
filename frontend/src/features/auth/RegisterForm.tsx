@@ -1,0 +1,119 @@
+import { useForm } from 'react-hook-form'
+import { zodResolver } from '@hookform/resolvers/zod'
+import { z } from 'zod'
+import { Link } from 'react-router'
+import type { Role } from '@/types'
+import { Button } from '@/components/ui/Button'
+import { Input } from '@/components/ui/Input'
+import { GoogleButton } from './GoogleButton'
+
+const skema = z
+  .object({
+    name: z.string().min(2, 'Nama minimal 2 huruf'),
+    email: z.string().min(1, 'Email wajib diisi').email('Format email tidak sah'),
+    password: z.string().min(8, 'Kata sandi minimal 8 karakter'),
+    passwordConfirmation: z.string().min(1, 'Ulangi kata sandi Anda'),
+    setuju: z
+      .boolean()
+      .refine((v) => v === true, { message: 'Anda harus menyetujui ketentuan' }),
+  })
+  .refine((v) => v.password === v.passwordConfirmation, {
+    message: 'Kata sandi tidak sama',
+    path: ['passwordConfirmation'],
+  })
+
+type Nilai = z.infer<typeof skema>
+
+interface Props {
+  peran?: 'customer' | 'penyedia'
+  onSuccess?: (peran: Role) => void
+}
+
+export function RegisterForm({ peran = 'customer', onSuccess }: Props) {
+  const {
+    register,
+    handleSubmit,
+    formState: { errors, isSubmitting },
+  } = useForm<Nilai>({
+    resolver: zodResolver(skema),
+    mode: 'onSubmit',
+  })
+
+  const kirim = async (_nilai: Nilai) => {
+    // GELOMBANG 2: ganti dengan POST /api/v1/auth/register
+    await new Promise((r) => setTimeout(r, 400))
+    onSuccess?.('user')
+  }
+
+  return (
+    <form onSubmit={handleSubmit(kirim)} className="flex flex-col gap-4" noValidate>
+      <GoogleButton />
+
+      <div className="flex items-center gap-3">
+        <span className="h-px flex-1 bg-kaca-garis" />
+        <span className="text-xs text-teks-samar">atau</span>
+        <span className="h-px flex-1 bg-kaca-garis" />
+      </div>
+
+      <Input
+        label="Nama"
+        autoComplete="name"
+        placeholder="Nama lengkap"
+        galat={errors.name?.message}
+        {...register('name')}
+      />
+
+      <Input
+        label="Email"
+        type="email"
+        autoComplete="email"
+        placeholder="nama@contoh.id"
+        galat={errors.email?.message}
+        {...register('email')}
+      />
+
+      <Input
+        label="Kata sandi"
+        type="password"
+        autoComplete="new-password"
+        placeholder="Minimal 8 karakter"
+        galat={errors.password?.message}
+        {...register('password')}
+      />
+
+      <Input
+        label="Ulangi kata sandi"
+        type="password"
+        autoComplete="new-password"
+        placeholder="Ketik ulang"
+        galat={errors.passwordConfirmation?.message}
+        {...register('passwordConfirmation')}
+      />
+
+      <label className="flex cursor-pointer items-start gap-2.5 py-1 text-xs text-teks-kedua">
+        <input
+          type="checkbox"
+          className="mt-0.5 h-4 w-4 shrink-0 rounded border-kaca-garis accent-[var(--utama)]"
+          {...register('setuju')}
+        />
+        <span>
+          Saya setuju percakapan dan penawaran saya disimpan sebagai bukti, dan
+          membaca{' '}
+          <Link to="/ketentuan" className="font-medium text-utama hover:underline">
+            ketentuan layanan
+          </Link>
+          .
+        </span>
+      </label>
+      {errors.setuju && (
+        <p className="-mt-2 text-xs font-medium text-red-600 dark:text-red-400">
+          {errors.setuju.message}
+        </p>
+      )}
+
+      <Button type="submit" disabled={isSubmitting} className="mt-1 w-full">
+        {isSubmitting ? 'Membuat akun…' : peran === 'penyedia' ? 'Daftar sebagai penyedia' : 'Buat akun'}
+      </Button>
+    </form>
+  )
+}

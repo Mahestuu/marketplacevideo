@@ -1,0 +1,47 @@
+import { describe, it, expect } from 'vitest'
+import { render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { MemoryRouter } from 'react-router'
+import { LoginForm } from '../LoginForm'
+
+const renderForm = () =>
+  render(
+    <MemoryRouter>
+      <LoginForm />
+    </MemoryRouter>,
+  )
+
+describe('LoginForm', () => {
+  it('menampilkan kesalahan di bawah kolom email saat kosong', async () => {
+    renderForm()
+    await userEvent.click(screen.getByRole('button', { name: 'Masuk' }))
+    expect(await screen.findByText('Email wajib diisi')).toBeInTheDocument()
+  })
+
+  it('menolak email yang tidak berbentuk email', async () => {
+    renderForm()
+    await userEvent.type(screen.getByLabelText('Email'), 'bukan-email')
+    await userEvent.click(screen.getByRole('button', { name: 'Masuk' }))
+    expect(await screen.findByText('Format email tidak sah')).toBeInTheDocument()
+  })
+
+  it('menyediakan tombol Masuk dengan Google', () => {
+    renderForm()
+    expect(
+      screen.getByRole('button', { name: /Masuk dengan Google/ }),
+    ).toBeInTheDocument()
+  })
+
+  it('menyediakan jalan keluar saat kata sandi lupa', () => {
+    renderForm()
+    expect(screen.getByRole('link', { name: 'Lupa kata sandi?' })).toHaveAttribute(
+      'href',
+      '/lupa-sandi',
+    )
+  })
+
+  it('menyembunyikan kata sandi secara bawaan', () => {
+    renderForm()
+    expect(screen.getByLabelText('Kata sandi')).toHaveAttribute('type', 'password')
+  })
+})
