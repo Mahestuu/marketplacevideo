@@ -15,6 +15,12 @@ return [
 
     'name' => env('APP_NAME', 'Laravel'),
 
+    // Versi aplikasi dibaca health check dan halaman pengaturan.
+    'version' => env('APP_VERSION', '0.2.0'),
+
+    // URL frontend untuk redirect setelah OAuth Google.
+    'frontend_url' => env('FRONTEND_URL', 'http://localhost:5173'),
+
     /*
     |--------------------------------------------------------------------------
     | Application Environment
