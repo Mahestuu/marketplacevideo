@@ -5,7 +5,12 @@ interface Props {
   className?: string
 }
 
-/** Tombol Google. Nonaktif sampai backend OAuth siap (GELOMBANG 2). */
+/**
+ * Tombol Google. Nonaktif selama kredensial OAuth belum diisi di server
+ * (GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET kosong). Backend-nya sudah ada di
+ * Gelombang 2 — yang kurang hanya kuncinya, jadi tombol ini menunggu
+ * konfigurasi, bukan menunggu kode.
+ */
 export function GoogleButton({ className }: Props) {
   return (
     <button

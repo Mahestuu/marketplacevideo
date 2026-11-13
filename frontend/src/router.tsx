@@ -74,9 +74,9 @@ export const router = createBrowserRouter([
         path: 'lupa-sandi',
         element: (
           <PlaceholderPage
-            gelombang="Gelombang 2"
+            gelombang="Gelombang 4"
             judul="Lupa kata sandi"
-            keterangan="Pemulihan kata sandi lewat surel dipasang bersama backend autentikasi. Untuk sekarang, hubungi dukungan bila akun Anda terkunci."
+            keterangan="Pemulihan kata sandi lewat surel belum dipasang. Untuk sekarang, hubungi dukungan bila akun Anda terkunci."
           />
         ),
       },
@@ -104,19 +104,9 @@ export const router = createBrowserRouter([
         path: 'kategori',
         element: (
           <PlaceholderPage
-            gelombang="Gelombang 1, Tugas 8"
+            gelombang="Gelombang 3"
             judul="Jelajahi kategori"
             keterangan="Daftar layanan dengan penyaring kategori dua tingkat akan muncul di sini."
-          />
-        ),
-      },
-      {
-        path: 'dasbor',
-        element: (
-          <PlaceholderPage
-            gelombang="Gelombang 1, Tugas 10"
-            judul="Dasbor"
-            keterangan="Ringkasan order, penawaran masuk, dan percakapan Anda. Masih dibangun."
           />
         ),
       },
