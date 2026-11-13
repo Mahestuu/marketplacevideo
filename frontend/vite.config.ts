@@ -17,4 +17,19 @@ export default defineConfig({
     globals: true,
     css: true,
   },
+  build: {
+    // Rolldown (Vite 8) memakai codeSplitting, bukan manualChunks.
+    rolldownOptions: {
+      output: {
+        codeSplitting: {
+          groups: [
+            { name: 'vendor-react', test: /node_modules[\\/](react|react-dom|react-router|scheduler)[\\/]/ },
+            { name: 'vendor-query', test: /node_modules[\\/]@tanstack[\\/]/ },
+            { name: 'vendor-form', test: /node_modules[\\/](react-hook-form|zod|@hookform)[\\/]/ },
+            { name: 'vendor', test: /node_modules[\\/]/ },
+          ],
+        },
+      },
+    },
+  },
 })

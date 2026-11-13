@@ -1,28 +1,35 @@
-import { createBrowserRouter } from 'react-router'
+import { createBrowserRouter, type RouteObject } from 'react-router'
 import { PublicLayout } from '@/components/layout/PublicLayout'
 import { LandingPage } from '@/pages/public/LandingPage'
 import { LoginPage } from '@/pages/public/LoginPage'
 import { RegisterPage } from '@/pages/public/RegisterPage'
 import { NotFoundPage } from '@/pages/public/NotFoundPage'
 import { PlaceholderPage } from '@/pages/public/PlaceholderPage'
-import { AdminOverviewPage } from '@/pages/admin/AdminOverviewPage'
-import { AdminVerificationPage } from '@/pages/admin/AdminVerificationPage'
-import { AdminDisputePage } from '@/pages/admin/AdminDisputePage'
-import { AdminCategoryPage } from '@/pages/admin/AdminCategoryPage'
-import { AdminUserPage } from '@/pages/admin/AdminUserPage'
-import { AdminSettingsPage } from '@/pages/admin/AdminSettingsPage'
+
+/**
+ * Dasbor admin dipecah jadi chunk sendiri. Pengunjung beranda tidak perlu
+ * mengunduh kode admin, dan bundel awal tetap di bawah 500 kB.
+ */
+const muatAdmin = () => import('@/pages/admin/AdminOverviewPage')
+const muatVerifikasi = () => import('@/pages/admin/AdminVerificationPage')
+const muatSengketa = () => import('@/pages/admin/AdminDisputePage')
+const muatKategori = () => import('@/pages/admin/AdminCategoryPage')
+const muatPengguna = () => import('@/pages/admin/AdminUserPage')
+const muatPengaturan = () => import('@/pages/admin/AdminSettingsPage')
+
+const ruteAdmin: RouteObject[] = [
+  { index: true, lazy: async () => ({ Component: (await muatAdmin()).AdminOverviewPage }) },
+  { path: 'verifikasi', lazy: async () => ({ Component: (await muatVerifikasi()).AdminVerificationPage }) },
+  { path: 'sengketa', lazy: async () => ({ Component: (await muatSengketa()).AdminDisputePage }) },
+  { path: 'kategori', lazy: async () => ({ Component: (await muatKategori()).AdminCategoryPage }) },
+  { path: 'pengguna', lazy: async () => ({ Component: (await muatPengguna()).AdminUserPage }) },
+  { path: 'pengaturan', lazy: async () => ({ Component: (await muatPengaturan()).AdminSettingsPage }) },
+]
 
 export const router = createBrowserRouter([
   {
     path: '/admin',
-    children: [
-      { index: true, element: <AdminOverviewPage /> },
-      { path: 'verifikasi', element: <AdminVerificationPage /> },
-      { path: 'sengketa', element: <AdminDisputePage /> },
-      { path: 'kategori', element: <AdminCategoryPage /> },
-      { path: 'pengguna', element: <AdminUserPage /> },
-      { path: 'pengaturan', element: <AdminSettingsPage /> },
-    ],
+    children: ruteAdmin,
   },
   {
     path: '/',
