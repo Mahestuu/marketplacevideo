@@ -14,6 +14,18 @@ export const currentUser: User = {
   createdAt: hariLalu(120),
 }
 
+export const currentSuperAdmin: User = {
+  id: 'u-0',
+  name: 'Sari Pemilik',
+  email: 'sari@marketplaceshortvideo.id',
+  role: 'super_admin',
+  status: 'aktif',
+  avatarUrl: null,
+  hasPassword: true,
+  providerProfile: null,
+  createdAt: hariLalu(400),
+}
+
 export const currentAdmin: User = {
   id: 'u-2',
   name: 'Dimas Admin',

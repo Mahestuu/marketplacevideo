@@ -5,8 +5,25 @@ import { LoginPage } from '@/pages/public/LoginPage'
 import { RegisterPage } from '@/pages/public/RegisterPage'
 import { NotFoundPage } from '@/pages/public/NotFoundPage'
 import { PlaceholderPage } from '@/pages/public/PlaceholderPage'
+import { AdminOverviewPage } from '@/pages/admin/AdminOverviewPage'
+import { AdminVerificationPage } from '@/pages/admin/AdminVerificationPage'
+import { AdminDisputePage } from '@/pages/admin/AdminDisputePage'
+import { AdminCategoryPage } from '@/pages/admin/AdminCategoryPage'
+import { AdminUserPage } from '@/pages/admin/AdminUserPage'
+import { AdminSettingsPage } from '@/pages/admin/AdminSettingsPage'
 
 export const router = createBrowserRouter([
+  {
+    path: '/admin',
+    children: [
+      { index: true, element: <AdminOverviewPage /> },
+      { path: 'verifikasi', element: <AdminVerificationPage /> },
+      { path: 'sengketa', element: <AdminDisputePage /> },
+      { path: 'kategori', element: <AdminCategoryPage /> },
+      { path: 'pengguna', element: <AdminUserPage /> },
+      { path: 'pengaturan', element: <AdminSettingsPage /> },
+    ],
+  },
   {
     path: '/',
     element: <PublicLayout />,
