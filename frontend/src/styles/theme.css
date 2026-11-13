@@ -1,0 +1,57 @@
+/*
+ * Token tema TrustLine — lihat spec bagian 12.8.
+ * SATU-SATUNYA berkas yang boleh memuat nilai warna heksadesimal.
+ */
+
+:root {
+  /* latar */
+  --latar-dari: #f8fafc;
+  --latar-ke: #ffffff;
+
+  /* permukaan kaca */
+  --kaca: rgba(255, 255, 255, 0.72);
+  --kaca-garis: rgba(255, 255, 255, 0.85);
+
+  /* teks */
+  --teks: #0f172a;
+  --teks-kedua: #475569;
+  --teks-samar: #94a3b8;
+
+  /* kisi cetak biru */
+  --kisi: rgba(37, 99, 235, 0.04);
+
+  /* aksen utama */
+  --utama: #2563eb;
+  --utama-terang: #3b82f6;
+  --utama-pendar: rgba(37, 99, 235, 0.4);
+
+  /* aksen yang membawa arti */
+  --cyan: #06b6d4;
+  --cyan-terang: #22d3ee;
+  --cyan-pendar: rgba(6, 182, 212, 0.2);
+  --emerald: #10b981;
+  --emerald-terang: #34d399;
+  --amber: #f59e0b;
+  --amber-terang: #fbbf24;
+  --purple: #a855f7;
+  --purple-terang: #c084fc;
+
+  /* bentuk dan gerak */
+  --radius: 16px;
+  --jarak: 4px;
+  --gerak: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dark {
+  --latar-dari: #050b14;
+  --latar-ke: #0b132b;
+
+  --kaca: rgba(13, 20, 36, 0.65);
+  --kaca-garis: rgba(255, 255, 255, 0.08);
+
+  --teks: #f8fafc;
+  --teks-kedua: #94a3b8;
+  --teks-samar: #64748b;
+
+  --kisi: rgba(34, 211, 238, 0.05);
+}
