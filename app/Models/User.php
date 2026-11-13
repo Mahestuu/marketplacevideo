@@ -2,48 +2,99 @@
 
 namespace App\Models;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
-use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
 class User extends Authenticatable
 {
-    /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
 
-    /**
-     * The attributes that are mass assignable.
-     *
-     * @var list<string>
-     */
+    public const ROLE_USER = 'user';
+    public const ROLE_ADMIN = 'admin';
+    public const ROLE_SUPER_ADMIN = 'super_admin';
+
+    public const STATUS_AKTIF = 'aktif';
+    public const STATUS_TERTUNDA = 'tertunda';
+    public const STATUS_DITANGGUHKAN = 'ditangguhkan';
+
     protected $fillable = [
-        'name',
-        'email',
-        'password',
+        'name', 'email', 'password', 'role', 'google_id', 'avatar',
+        'phone', 'status', 'email_verified_at', 'last_seen_at',
     ];
 
-    /**
-     * The attributes that should be hidden for serialization.
-     *
-     * @var list<string>
-     */
-    protected $hidden = [
-        'password',
-        'remember_token',
-    ];
+    protected $hidden = ['password', 'remember_token'];
 
-    /**
-     * Get the attributes that should be cast.
-     *
-     * @return array<string, string>
-     */
     protected function casts(): array
     {
         return [
             'email_verified_at' => 'datetime',
+            'last_seen_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    public function providerProfile(): HasOne
+    {
+        return $this->hasOne(ProviderProfile::class);
+    }
+
+    public function services(): HasMany
+    {
+        return $this->hasMany(Service::class, 'provider_id');
+    }
+
+    public function portfolioItems(): HasMany
+    {
+        return $this->hasMany(PortfolioItem::class, 'provider_id');
+    }
+
+    public function ordersAsCustomer(): HasMany
+    {
+        return $this->hasMany(Order::class, 'customer_id');
+    }
+
+    public function ordersAsProvider(): HasMany
+    {
+        return $this->hasMany(Order::class, 'provider_id');
+    }
+
+    public function conversationsAsCustomer(): HasMany
+    {
+        return $this->hasMany(Conversation::class, 'customer_id');
+    }
+
+    public function conversationsAsProvider(): HasMany
+    {
+        return $this->hasMany(Conversation::class, 'provider_id');
+    }
+
+    public function isAdmin(): bool
+    {
+        return in_array($this->role, [self::ROLE_ADMIN, self::ROLE_SUPER_ADMIN], true);
+    }
+
+    public function isSuperAdmin(): bool
+    {
+        return $this->role === self::ROLE_SUPER_ADMIN;
+    }
+
+    public function isDitangguhkan(): bool
+    {
+        return $this->status === self::STATUS_DITANGGUHKAN;
+    }
+
+    /** Bisa berjualan hanya bila punya profil penyedia DAN sudah disetujui. */
+    public function bisaJual(): bool
+    {
+        return $this->providerProfile?->verification_status === 'disetujui';
+    }
+
+    public function getInisialAttribute(): string
+    {
+        $bagian = preg_split('/\s+/', trim($this->name));
+        return collect($bagian)->take(2)->map(fn ($b) => mb_strtoupper(mb_substr($b, 0, 1)))->implode('');
     }
 }
