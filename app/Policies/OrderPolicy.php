@@ -1,0 +1,78 @@
+<?php
+
+namespace App\Policies;
+
+use App\Models\Order;
+use App\Models\User;
+
+/**
+ * Satu order hanya menyentuh tiga orang: pelanggan, penyedia, dan admin.
+ * Status juga ikut menentukan — tombol yang tampak bisa ditekan pada status
+ * yang salah adalah bug, bukan kelonggaran.
+ */
+class OrderPolicy
+{
+    public function view(User $user, Order $order): bool
+    {
+        return $user->isAdmin()
+            || $order->customer_id === $user->id
+            || $order->provider_id === $user->id;
+    }
+
+    public function batalkan(User $user, Order $order): bool
+    {
+        if ($order->customer_id !== $user->id) {
+            return false;
+        }
+
+        return in_array($order->status, [Order::MENUNGGU_PEMBAYARAN, Order::MENUNGGU_KONFIRMASI], true);
+    }
+
+    public function konfirmasiPembayaran(User $user, Order $order): bool
+    {
+        return $order->provider_id === $user->id
+            && $order->status === Order::MENUNGGU_KONFIRMASI;
+    }
+
+    public function tolakPembayaran(User $user, Order $order): bool
+    {
+        return $this->konfirmasiPembayaran($user, $order);
+    }
+
+    public function kirimHasil(User $user, Order $order): bool
+    {
+        return $order->provider_id === $user->id
+            && in_array($order->status, [Order::DIKERJAKAN, Order::REVISI], true);
+    }
+
+    public function setujuiHasil(User $user, Order $order): bool
+    {
+        return $order->customer_id === $user->id
+            && $order->status === Order::MENUNGGU_TINJAUAN;
+    }
+
+    public function mintaRevisi(User $user, Order $order): bool
+    {
+        return $order->customer_id === $user->id
+            && $order->status === Order::MENUNGGU_TINJAUAN
+            && $order->revision_used < $order->revision_limit;
+    }
+
+    public function bukaSengketa(User $user, Order $order): bool
+    {
+        if ($order->customer_id !== $user->id) {
+            return false;
+        }
+
+        if (! in_array($order->status, Order::AKTIF, true)) {
+            return false;
+        }
+
+        return $order->disputes()->whereIn('status', [\App\Models\Dispute::TERBUKA, \App\Models\Dispute::DIPERIKSA])->doesntExist();
+    }
+
+    public function tinjauSengketa(User $user, Order $order): bool
+    {
+        return $user->isAdmin();
+    }
+}
