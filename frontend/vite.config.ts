@@ -4,12 +4,19 @@ import { defineConfig } from 'vitest/config'
 import { fileURLToPath, URL } from 'node:url'
 
 // https://vite.dev/config/
-export default defineConfig({
+export default defineConfig(({ command }) => ({
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),
     },
+  },
+  // Base hanya berlaku saat build. Kalau dipasang global, server pengembangan
+  // ikut pindah ke /app/ dan alamat http://localhost:5173/ jadi 302.
+  base: command === 'build' ? '/app/' : '/',
+  server: {
+    port: 5173,
+    strictPort: true,
   },
   test: {
     environment: 'jsdom',
@@ -18,6 +25,10 @@ export default defineConfig({
     css: true,
   },
   build: {
+    // Hasil build masuk ke public/app milik Laravel, supaya satu
+    // `php artisan serve` menyajikan SPA dan API sekaligus.
+    outDir: '../public/app',
+    emptyOutDir: true,
     // Rolldown (Vite 8) memakai codeSplitting, bukan manualChunks.
     rolldownOptions: {
       output: {
@@ -32,4 +43,4 @@ export default defineConfig({
       },
     },
   },
-})
+}))

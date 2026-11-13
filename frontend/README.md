@@ -1,28 +1,50 @@
 # Frontend — Marketplace Short Video
 
-React SPA untuk pasar jasa pembuatan short video. **Gelombang 1: seluruh layar
-dengan data contoh, tanpa satu pun panggilan jaringan.**
+React SPA untuk pasar jasa pembuatan short video. **Gelombang 2: semua layar
+membaca API Laravel yang nyata; tidak ada lagi data contoh.**
 
 ## Menjalankan
 
+Ada dua cara. Pilih satu.
+
+**1. Satu port, seperti pemakaian sehari-hari (disarankan untuk mencoba web).**
+
 ```bash
-npm install
-npm run dev      # http://127.0.0.1:5173
-npm test         # vitest, sekali jalan
-npm run build    # bundel produksi ke dist/
-npm run preview  # menyajikan dist/ di :4173
+cd frontend && npm run build     # hasil masuk ke ../public/app
+cd .. && php artisan serve       # http://127.0.0.1:8000
 ```
 
-Butuh Node 22. Backend Laravel ada di root repo (`../`), tapi Gelombang 1 tidak
-menyentuhnya.
+`php artisan serve` menyajikan SPA dan API sekaligus. Rute sisi-klien
+(`/dashboard`, `/admin/...`) dimuat ulang tanpa 404 karena `routes/web.php`
+mengembalikan halaman yang sama untuk semua jalur non-API.
+
+**2. Dua port, untuk pengembangan dengan muat-ulang panas.**
+
+```bash
+# terminal 1
+php artisan serve                # API di :8000
+
+# terminal 2
+cd frontend && npm run dev       # SPA di :5173
+```
+
+Frontend memanggil `http://localhost:8000` (lihat `VITE_API_URL`). Backend
+mengizinkannya lewat `config/cors.php` dengan `supports_credentials: true`.
+
+```bash
+npm test         # vitest, sekali jalan
+npm run build    # bundel produksi ke ../public/app
+```
+
+Butuh Node 22 dan PHP 8.3. MySQL harus hidup di 3306.
 
 ## Peta rute
 
 | Rute | Halaman | Status |
 |---|---|---|
 | `/` | Beranda: hero, kategori, cara kerja, layanan | jadi |
-| `/masuk` | Masuk (tab pelanggan/penyedia lewat `?peran=`) | kirim palsu, G2 |
-| `/daftar` | Daftar akun | kirim palsu, G2 |
+| `/masuk` | Masuk (email atau Google) | jadi |
+| `/daftar` | Daftar akun | jadi |
 | `/lupa-sandi` | Placeholder | G2 |
 | `/ketentuan`, `/privasi` | Placeholder | G4 |
 | `/kategori` | Daftar kategori | placeholder, G3 |
