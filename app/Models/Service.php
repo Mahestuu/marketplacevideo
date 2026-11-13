@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Service extends Model
@@ -35,6 +36,22 @@ class Service extends Model
     public function category(): BelongsTo
     {
         return $this->belongsTo(Category::class);
+    }
+
+    /**
+     * Portofolio menempel pada penyedia, bukan pada layanan: satu penyedia
+     * memajang karya yang sama di semua layanannya.
+     */
+    public function portfolio(): HasManyThrough
+    {
+        return $this->hasManyThrough(
+            PortfolioItem::class,
+            User::class,
+            'id',
+            'provider_id',
+            'provider_id',
+            'id',
+        )->orderBy('portfolio_items.sort');
     }
 
     public function scopeAktif(Builder $q): Builder

@@ -1,12 +1,23 @@
 <?php
 
+use App\Http\Controllers\Api\V1\Admin\AdminController;
 use App\Http\Controllers\Api\V1\Auth\AuthController;
 use App\Http\Controllers\Api\V1\Auth\GoogleAuthController;
+use App\Http\Controllers\Api\V1\Catalog\CatalogController;
+use App\Http\Controllers\Api\V1\Chat\ChatController;
+use App\Http\Controllers\Api\V1\Dispute\DisputeController;
 use App\Http\Controllers\Api\V1\HealthController;
+use App\Http\Controllers\Api\V1\Order\OrderController;
+use App\Http\Controllers\Api\V1\Provider\ProviderController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1')->group(function () {
     Route::get('/health', HealthController::class);
+
+    // ---- publik ----
+    Route::get('/categories', [CatalogController::class, 'categories']);
+    Route::get('/services', [CatalogController::class, 'services']);
+    Route::get('/services/{slug}', [CatalogController::class, 'service']);
 
     Route::prefix('auth')->group(function () {
         Route::post('/register', [AuthController::class, 'register'])->middleware('throttle:6,1');
@@ -21,5 +32,25 @@ Route::prefix('v1')->group(function () {
         // memegang token. Callback dikecualikan dari CSRF di bootstrap/app.php.
         Route::get('/google/redirect', [GoogleAuthController::class, 'redirect']);
         Route::get('/google/callback', [GoogleAuthController::class, 'callback']);
+    });
+
+    // ---- perlu masuk ----
+    Route::middleware('auth')->group(function () {
+        Route::get('/orders', [OrderController::class, 'index']);
+        Route::get('/orders/{code}', [OrderController::class, 'show']);
+
+        Route::get('/conversations', [ChatController::class, 'conversations']);
+        Route::get('/conversations/{code}', [ChatController::class, 'conversation']);
+        Route::get('/offers', [ChatController::class, 'offers']);
+
+        Route::get('/disputes', [DisputeController::class, 'index']);
+        Route::get('/provider/summary', [ProviderController::class, 'summary']);
+
+        // ---- admin ----
+        Route::prefix('admin')->group(function () {
+            Route::get('/summary', [AdminController::class, 'summary']);
+            Route::get('/verifications', [AdminController::class, 'verifications']);
+            Route::get('/disputes', [AdminController::class, 'disputes']);
+        });
     });
 });

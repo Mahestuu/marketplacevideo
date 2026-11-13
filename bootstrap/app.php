@@ -1,9 +1,11 @@
 <?php
 
+use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Request;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -26,4 +28,23 @@ return Application::configure(basePath: dirname(__DIR__))
         $exceptions->shouldRenderJsonWhen(
             fn (Request $request) => $request->is('api/*') || $request->expectsJson()
         );
+
+        // ModelNotFound membawa nama kelas PHP ke klien. Itu bocoran struktur
+        // internal, bukan informasi yang berguna bagi pengguna. Laravel
+        // membungkusnya jadi NotFoundHttpException, jadi keduanya ditangani.
+        $exceptions->render(function (NotFoundHttpException $e, Request $request) {
+            if (! $request->is('api/*') && ! $request->expectsJson()) {
+                return null;
+            }
+
+            $sebelum = $e->getPrevious();
+
+            if ($sebelum instanceof ModelNotFoundException || str_contains($e->getMessage(), 'No query results')) {
+                return response()->json([
+                    'message' => 'Data yang Anda cari tidak ditemukan.',
+                ], 404);
+            }
+
+            return null;
+        });
     })->create();

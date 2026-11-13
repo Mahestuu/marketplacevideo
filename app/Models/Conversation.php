@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 /**
  * Satu percakapan per pasangan orang. Status diturunkan dari isi percakapan,
@@ -49,6 +50,12 @@ class Conversation extends Model
     public function orders(): HasMany
     {
         return $this->hasMany(Order::class);
+    }
+
+    /** Pesan terakhir — dipakai daftar percakapan tanpa memuat seluruh riwayat. */
+    public function lastMessage(): HasOne
+    {
+        return $this->hasOne(Message::class)->latestOfMany();
     }
 
     public function scopeUntukPengguna(Builder $q, int $userId): Builder
