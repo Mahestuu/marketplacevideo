@@ -41,7 +41,7 @@ export function RegisterPage() {
 
         <p className="mt-6 text-center text-sm text-teks-kedua">
           Sudah punya akun?{' '}
-          <Link to="/masuk" className="font-semibold text-utama hover:underline">
+          <Link to="/masuk" className="font-semibold text-utama hover:underline dark:text-cyan">
             Masuk
           </Link>
         </p>

@@ -198,7 +198,7 @@ export function CustomerConversationPage() {
             onChange={(e) => setDraf(e.target.value.slice(0, BATAS_TULIS))}
             rows={2}
             placeholder="Tulis pesan"
-            className="w-full resize-none rounded-lg border border-kaca-garis bg-transparent p-2 text-[12px] text-teks outline-none placeholder:text-teks-samar focus:border-utama/50"
+            className="w-full resize-none rounded-lg border border-kaca-garis bg-transparent p-2 text-[12px] text-teks placeholder:text-teks-samar focus:border-utama focus:outline-2 focus:outline-offset-2 focus:outline-utama dark:focus:border-cyan dark:focus:outline-cyan"
           />
           <div className="mt-1.5 flex items-center justify-between gap-2">
             <span

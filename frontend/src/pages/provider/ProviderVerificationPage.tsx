@@ -170,7 +170,7 @@ export function ProviderVerificationPage() {
                   type="url"
                   disabled
                   placeholder="https://"
-                  className="mt-2 h-10 w-full rounded-lg border border-kaca-garis bg-transparent px-2.5 text-[11.5px] text-teks outline-none placeholder:text-teks-samar disabled:cursor-not-allowed disabled:opacity-60"
+                  className="mt-2 h-10 w-full rounded-lg border border-kaca-garis bg-transparent px-2.5 text-[11.5px] text-teks placeholder:text-teks-samar focus:border-utama focus:outline-2 focus:outline-offset-2 focus:outline-utama disabled:cursor-not-allowed disabled:opacity-60 dark:focus:border-cyan dark:focus:outline-cyan"
                 />
               </div>
             </div>

@@ -36,7 +36,10 @@ export const Input = forwardRef<HTMLInputElement, Props>(function Input(
             'h-11 w-full rounded-xl border bg-kaca/70 px-3.5 text-sm text-teks',
             'backdrop-blur-md transition-colors duration-200',
             'placeholder:text-teks-samar',
-            'focus:border-utama focus:outline-none dark:focus:border-cyan',
+            // Border 1px saja terlalu tipis sebagai penanda fokus tunggal.
+            // Cincin 3px memberi penanda yang terlihat tanpa menggeser tata letak.
+            'focus:border-utama focus:outline-2 focus:outline-offset-2 focus:outline-utama',
+            'dark:focus:border-cyan dark:focus:outline-cyan',
             galat ? 'border-red-500/70' : 'border-kaca-garis',
             ikon && 'pl-10',
             className,

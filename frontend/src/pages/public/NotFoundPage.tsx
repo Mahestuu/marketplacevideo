@@ -14,9 +14,23 @@ export function NotFoundPage() {
       <ButtonLink to="/" className="mt-6">
         Kembali ke beranda
       </ButtonLink>
-      <Link to="/kategori" className="mt-4 text-sm text-teks-kedua hover:underline">
-        Jelajahi kategori
-      </Link>
+      {/* Tautan sekunder butuh pembeda dari paragraf di atasnya: warna aksen
+          dan area sentuh 40px, bukan sekadar teks abu-abu tanpa state. */}
+      <div className="mt-3 flex items-center justify-center gap-2 text-sm">
+        <Link
+          to="/kategori"
+          className="inline-flex h-10 items-center rounded-lg px-3 font-medium text-utama transition-colors hover:bg-utama/8 dark:text-cyan dark:hover:bg-cyan/8"
+        >
+          Jelajahi kategori
+        </Link>
+        <span aria-hidden className="h-3 w-px bg-kaca-garis" />
+        <Link
+          to="/dashboard"
+          className="inline-flex h-10 items-center rounded-lg px-3 font-medium text-utama transition-colors hover:bg-utama/8 dark:text-cyan dark:hover:bg-cyan/8"
+        >
+          Buka dasbor
+        </Link>
+      </div>
     </div>
   )
 }

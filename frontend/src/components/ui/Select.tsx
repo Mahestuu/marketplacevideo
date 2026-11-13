@@ -34,7 +34,8 @@ export const Select = forwardRef<HTMLSelectElement, Props>(function Select(
           className={cn(
             'h-11 w-full appearance-none rounded-xl border bg-kaca/70 px-3.5 pr-10 text-sm text-teks',
             'backdrop-blur-md transition-colors duration-200',
-            'focus:border-utama focus:outline-none dark:focus:border-cyan',
+            'focus:border-utama focus:outline-2 focus:outline-offset-2 focus:outline-utama',
+            'dark:focus:border-cyan dark:focus:outline-cyan',
             galat ? 'border-red-500/70' : 'border-kaca-garis',
             className,
           )}

@@ -99,7 +99,7 @@ export function RegisterForm({ peran = 'customer', onSuccess }: Props) {
         <span>
           Saya setuju percakapan dan penawaran saya disimpan sebagai bukti, dan
           membaca{' '}
-          <Link to="/ketentuan" className="font-medium text-utama hover:underline">
+          <Link to="/ketentuan" className="font-medium text-utama hover:underline dark:text-cyan">
             ketentuan layanan
           </Link>
           .

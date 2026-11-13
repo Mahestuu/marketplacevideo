@@ -25,7 +25,7 @@ export function LoginPage() {
 
         <p className="mt-6 text-center text-sm text-teks-kedua">
           Belum punya akun?{' '}
-          <Link to="/daftar" className="font-semibold text-utama hover:underline">
+          <Link to="/daftar" className="font-semibold text-utama hover:underline dark:text-cyan">
             Daftar
           </Link>
         </p>
