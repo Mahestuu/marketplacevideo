@@ -22,6 +22,17 @@ const muatDasbor = () => import('@/pages/customer/CustomerDashboardPage')
 const muatOrder = () => import('@/pages/customer/CustomerOrderPage')
 const muatPesan = () => import('@/pages/customer/CustomerConversationPage')
 
+/** Dasbor pembuat jasa. */
+const muatPenyedia = () => import('@/pages/provider/ProviderDashboardPage')
+const muatLayanan = () => import('@/pages/provider/ProviderServicesPage')
+const muatVerifikasiPenyedia = () => import('@/pages/provider/ProviderVerificationPage')
+
+const rutePenyedia: RouteObject[] = [
+  { path: 'dashboard', lazy: async () => ({ Component: (await muatPenyedia()).ProviderDashboardPage }) },
+  { path: 'layanan', lazy: async () => ({ Component: (await muatLayanan()).ProviderServicesPage }) },
+  { path: 'verifikasi', lazy: async () => ({ Component: (await muatVerifikasiPenyedia()).ProviderVerificationPage }) },
+]
+
 const ruteAdmin: RouteObject[] = [
   { index: true, lazy: async () => ({ Component: (await muatAdmin()).AdminOverviewPage }) },
   { path: 'verifikasi', lazy: async () => ({ Component: (await muatVerifikasi()).AdminVerificationPage }) },
@@ -35,6 +46,10 @@ export const router = createBrowserRouter([
   {
     path: '/admin',
     children: ruteAdmin,
+  },
+  {
+    path: '/penyedia',
+    children: rutePenyedia,
   },
   {
     path: '/dashboard',

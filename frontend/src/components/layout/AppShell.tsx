@@ -8,10 +8,12 @@ interface Props {
   peran: Role
   judul: string
   user: User
+  /** Diteruskan ke Sidebar untuk lencana "Perlu" di menu verifikasi. */
+  statusVerifikasi?: string | null
   children: ReactNode
 }
 
-export function AppShell({ peran, judul, user, children }: Props) {
+export function AppShell({ peran, judul, user, statusVerifikasi, children }: Props) {
   const [laciBuka, setLaciBuka] = useState(false)
 
   useEffect(() => {
@@ -28,7 +30,7 @@ export function AppShell({ peran, judul, user, children }: Props) {
       {/* sidebar tetap, >=1024px */}
       <aside className="hidden w-56 shrink-0 border-r border-kaca-garis bg-kaca/60 backdrop-blur-xl lg:block">
         <div className="sticky top-0 h-dvh">
-          <Sidebar peran={peran} />
+          <Sidebar peran={peran} statusVerifikasi={statusVerifikasi} />
         </div>
       </aside>
 
@@ -53,7 +55,11 @@ export function AppShell({ peran, judul, user, children }: Props) {
                 <X size={15} aria-hidden />
               </button>
             </div>
-            <Sidebar peran={peran} onNavigasi={() => setLaciBuka(false)} />
+            <Sidebar
+              peran={peran}
+              statusVerifikasi={statusVerifikasi}
+              onNavigasi={() => setLaciBuka(false)}
+            />
           </div>
         </div>
       )}

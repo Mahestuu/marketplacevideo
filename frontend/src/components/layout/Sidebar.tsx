@@ -1,8 +1,10 @@
 import { NavLink } from 'react-router'
 import {
   AlertTriangle,
+  Briefcase,
   FolderTree,
   LayoutDashboard,
+  MessageSquare,
   Settings,
   ShieldCheck,
   Users,
@@ -16,6 +18,7 @@ interface Menu {
   label: string
   Ikon: LucideIcon
   hanyaSuperAdmin?: boolean
+  lencana?: string
 }
 
 const menuAdmin: Menu[] = [
@@ -27,25 +30,46 @@ const menuAdmin: Menu[] = [
   { to: '/admin/pengaturan', label: 'Pengaturan', Ikon: Settings, hanyaSuperAdmin: true },
 ]
 
+const menuPelanggan: Menu[] = [
+  { to: '/dashboard', label: 'Ringkasan', Ikon: LayoutDashboard },
+  { to: '/pesan/C1', label: 'Percakapan', Ikon: MessageSquare },
+]
+
+const menuPenyedia: Menu[] = [
+  { to: '/penyedia/dashboard', label: 'Ringkasan', Ikon: LayoutDashboard },
+  { to: '/penyedia/layanan', label: 'Layanan saya', Ikon: Briefcase },
+  { to: '/penyedia/verifikasi', label: 'Verifikasi', Ikon: ShieldCheck },
+]
+
 interface Props {
   peran: Role
+  /** Status verifikasi penyedia; menentukan lencana "Perlu" di menu. */
+  statusVerifikasi?: string | null
   onNavigasi?: () => void
 }
 
-export function Sidebar({ peran, onNavigasi }: Props) {
-  const menu = menuAdmin.filter((m) => !m.hanyaSuperAdmin || peran === 'super_admin')
-
+function Kelompok({
+  judul,
+  menu,
+  akar,
+  onNavigasi,
+}: {
+  judul: string
+  menu: Menu[]
+  akar: string
+  onNavigasi?: () => void
+}) {
   return (
-    <nav aria-label="Menu dasbor" className="flex h-full flex-col gap-1 p-3">
-      <p className="mb-2 px-2.5 text-[10px] font-semibold tracking-[0.06em] text-teks-samar uppercase">
-        {peran === 'super_admin' ? 'Super admin' : 'Admin'}
+    <div className="flex flex-col gap-0.5">
+      <p className="mt-2 mb-1 px-2.5 text-[10px] font-semibold tracking-[0.06em] text-teks-samar uppercase">
+        {judul}
       </p>
 
       {menu.map((m) => (
         <NavLink
           key={m.to}
           to={m.to}
-          end={m.to === '/admin'}
+          end={m.to === akar}
           onClick={onNavigasi}
           className={({ isActive }) =>
             cn(
@@ -58,9 +82,50 @@ export function Sidebar({ peran, onNavigasi }: Props) {
           }
         >
           <m.Ikon size={15} aria-hidden className="shrink-0" />
-          {m.label}
+          <span className="min-w-0 flex-1 truncate">{m.label}</span>
+          {m.lencana && (
+            <span className="shrink-0 rounded-full bg-amber/12 px-1.5 py-0.5 text-[9px] font-semibold text-amber-teks ring-1 ring-amber/35 ring-inset">
+              {m.lencana}
+            </span>
+          )}
         </NavLink>
       ))}
+    </div>
+  )
+}
+
+export function Sidebar({ peran, statusVerifikasi, onNavigasi }: Props) {
+  const menu = menuAdmin.filter((m) => !m.hanyaSuperAdmin || peran === 'super_admin')
+  const perluVerifikasi = statusVerifikasi !== 'disetujui'
+
+  const menuPenyediaDenganLencana = menuPenyedia.map((m) =>
+    m.to === '/penyedia/verifikasi' && perluVerifikasi ? { ...m, lencana: 'Perlu' } : m,
+  )
+
+  return (
+    <nav aria-label="Menu dasbor" className="flex h-full flex-col gap-1 overflow-y-auto p-3">
+      {(peran === 'admin' || peran === 'super_admin') && (
+        <Kelompok
+          judul={peran === 'super_admin' ? 'Super admin' : 'Admin'}
+          menu={menu}
+          akar="/admin"
+          onNavigasi={onNavigasi}
+        />
+      )}
+
+      <Kelompok
+        judul="Sebagai pelanggan"
+        menu={menuPelanggan}
+        akar="/dashboard"
+        onNavigasi={onNavigasi}
+      />
+
+      <Kelompok
+        judul="Sebagai pembuat jasa"
+        menu={menuPenyediaDenganLencana}
+        akar="/penyedia/dashboard"
+        onNavigasi={onNavigasi}
+      />
 
       <p className="mono mt-auto px-2.5 pt-3 text-[10px] leading-relaxed text-teks-samar">
         Gelombang 1

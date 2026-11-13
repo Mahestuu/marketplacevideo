@@ -1,0 +1,53 @@
+import type { OrderStatus } from '@/types'
+import { formatRupiah } from '@/lib/format'
+import { Wallet } from 'lucide-react'
+
+/** Hanya tiga kolom yang dibutuhkan, supaya kartu ini bisa diuji tanpa Order penuh. */
+export interface BarisPendapatan {
+  id: string
+  status: OrderStatus
+  amountPaid: number
+}
+
+interface Props {
+  data?: BarisPendapatan[]
+}
+
+/**
+ * Pendapatan = pembayaran terkonfirmasi pada order yang tidak dibatalkan.
+ *
+ * Order yang dimenangkan pelanggan belum bisa disaring di sini: keputusan
+ * sengketa hidup di entitas terpisah. Penyaringan itu wajib dilakukan server
+ * saat Gelombang 5, karena kalau tidak, uang yang dikembalikan tetap terhitung
+ * sebagai pendapatan.
+ */
+export function EarningsCard({ data }: Props) {
+  const daftar = data ?? []
+  const total = daftar
+    .filter((o) => o.status !== 'dibatalkan')
+    .reduce((jumlah, o) => jumlah + o.amountPaid, 0)
+
+  return (
+    <div
+      data-testid="kartu-pendapatan"
+      className="rounded-xl border border-kaca-garis bg-kaca/60 p-3.5 backdrop-blur-md"
+    >
+      <div className="mb-2 flex items-center justify-between gap-2">
+        <p className="text-[11px] font-medium text-teks-kedua">Pendapatan tercatat</p>
+        <Wallet size={14} aria-hidden className="shrink-0 text-emerald-teks" />
+      </div>
+
+      {total === 0 ? (
+        <p className="text-[12.5px] leading-snug font-semibold text-teks-kedua">
+          Belum ada pendapatan tercatat
+        </p>
+      ) : (
+        <p className="mono text-2xl leading-none font-bold text-teks">{formatRupiah(total)}</p>
+      )}
+
+      <p className="mt-1.5 text-[10px] text-teks-samar">
+        dari {daftar.filter((o) => o.status !== 'dibatalkan' && o.amountPaid > 0).length} order dibayar
+      </p>
+    </div>
+  )
+}
