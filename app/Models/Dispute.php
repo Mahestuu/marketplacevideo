@@ -20,12 +20,13 @@ class Dispute extends Model
     public const DIPERIKSA = 'diperiksa';
     public const DITUTUP = 'ditutup';
 
+    /** Nilai ini HARUS sama dengan DisputeCategory di frontend/src/types/dispute.ts. */
     public const KATEGORI = [
-        'tidak_sesuai_brief',
-        'terlambat',
-        'kualitas',
-        'tidak_dikerjakan',
-        'lainnya',
+        'pembuat_jasa_hilang',
+        'bukti_tidak_dikonfirmasi',
+        'hasil_tidak_sesuai',
+        'pekerjaan_berhenti',
+        'tidak_pernah_diterima',
     ];
 
     protected $fillable = ['code', 'order_id', 'opened_by', 'category', 'body', 'status', 'opened_at', 'closed_at'];
@@ -63,10 +64,11 @@ class Dispute extends Model
     public function getKategoriLabelAttribute(): string
     {
         return match ($this->category) {
-            'tidak_sesuai_brief' => 'Tidak sesuai brief',
-            'terlambat' => 'Terlambat',
-            'kualitas' => 'Kualitas hasil',
-            'tidak_dikerjakan' => 'Tidak dikerjakan',
+            'pembuat_jasa_hilang' => 'Pembuat jasa hilang',
+            'bukti_tidak_dikonfirmasi' => 'Bukti tidak dikonfirmasi',
+            'hasil_tidak_sesuai' => 'Hasil tidak sesuai',
+            'pekerjaan_berhenti' => 'Pekerjaan berhenti',
+            'tidak_pernah_diterima' => 'Tidak pernah diterima',
             default => 'Lainnya',
         };
     }

@@ -30,7 +30,33 @@ class UserFactory extends Factory
             'email_verified_at' => now(),
             'password' => static::$password ??= Hash::make('password'),
             'remember_token' => Str::random(10),
+            'role' => User::ROLE_USER,
+            'status' => User::STATUS_AKTIF,
         ];
+    }
+
+    public function admin(): static
+    {
+        return $this->state(fn () => ['role' => User::ROLE_ADMIN]);
+    }
+
+    public function superAdmin(): static
+    {
+        return $this->state(fn () => ['role' => User::ROLE_SUPER_ADMIN]);
+    }
+
+    public function ditangguhkan(): static
+    {
+        return $this->state(fn () => ['status' => User::STATUS_DITANGGUHKAN]);
+    }
+
+    public function lewatGoogle(): static
+    {
+        return $this->state(fn () => [
+            'google_id' => (string) fake()->unique()->numerify('####################'),
+            'password' => null,
+            'email_verified_at' => now(),
+        ]);
     }
 
     /**

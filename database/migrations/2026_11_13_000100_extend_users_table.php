@@ -23,6 +23,12 @@ return new class extends Migration
             $table->string('status', 20)->default('aktif')->after('phone')->index();
             $table->timestamp('last_seen_at')->nullable()->after('status');
         });
+
+        // Akun yang masuk lewat Google saja tidak punya kata sandi.
+        // Kolom bawaan Laravel NOT NULL, jadi dilonggarkan di sini.
+        Schema::table('users', function (Blueprint $table) {
+            $table->string('password')->nullable()->change();
+        });
     }
 
     public function down(): void

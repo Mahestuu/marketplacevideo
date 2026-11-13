@@ -14,8 +14,8 @@ class DisputeDecision extends Model
 {
     use HasFactory;
 
-    public const MENANG_PELANGGAN = 'menang_pelanggan';
-    public const MENANG_PENYEDIA = 'menang_penyedia';
+    public const DIMENANGKAN_CUSTOMER = 'dimenangkan_customer';
+    public const DIMENANGKAN_PENYEDIA = 'dimenangkan_penyedia';
     public const DAMAI = 'damai';
     public const DITANGGUHKAN = 'ditangguhkan';
 
@@ -41,7 +41,7 @@ class DisputeDecision extends Model
     public function menutupSengketa(): bool
     {
         return in_array($this->decision, [
-            self::MENANG_PELANGGAN, self::MENANG_PENYEDIA, self::DAMAI,
+            self::DIMENANGKAN_CUSTOMER, self::DIMENANGKAN_PENYEDIA, self::DAMAI,
         ], true);
     }
 }
