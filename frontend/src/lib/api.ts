@@ -6,7 +6,17 @@
  * yang dipasang /sanctum/csrf-cookie.
  */
 
-const BASE = (import.meta.env.VITE_API_URL as string | undefined) ?? 'http://localhost:8000'
+/**
+ * Default kosong: permintaan pergi ke host yang menyajikan halaman.
+ *
+ * Sebelumnya dipaku ke `http://localhost:8000`. Begitu halaman dibuka dari
+ * `127.0.0.1:8000`, setiap permintaan jadi lintas-host: cookie CSRF yang
+ * dipasang `localhost` tidak terbaca `document.cookie` di `127.0.0.1`, jadi
+ * header X-XSRF-TOKEN tidak pernah terkirim dan setiap pendaftaran gagal
+ * dengan "CSRF token mismatch". Kosong berarti origin ikut halaman — benar di
+ * dev, benar juga saat disajikan dari domain lain.
+ */
+const BASE = (import.meta.env.VITE_API_URL as string | undefined) ?? ''
 
 export class ApiError extends Error {
   readonly status: number
