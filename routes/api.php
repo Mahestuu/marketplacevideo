@@ -11,6 +11,7 @@ use App\Http\Controllers\Api\V1\Katalog\KatalogPublikController;
 use App\Http\Controllers\Api\V1\Katalog\ProfilPenyediaController;
 use App\Http\Controllers\Api\V1\Order\OrderController;
 use App\Http\Controllers\Api\V1\Provider\BukaJasaController;
+use App\Http\Controllers\Api\V1\Provider\PortofolioPenyediaController;
 use App\Http\Controllers\Api\V1\Provider\ProviderController;
 use Illuminate\Support\Facades\Route;
 
@@ -60,6 +61,14 @@ Route::prefix('v1')->group(function () {
         // sebagian besar pengguna adalah customer, dan profil kosong mengotori
         // katalog.
         Route::post('/provider/profile', [BukaJasaController::class, 'simpan']);
+
+        // Portofolio milik sendiri. provider_id selalu dari sesi.
+        Route::get('/provider/portfolio', [PortofolioPenyediaController::class, 'daftar']);
+        Route::post('/provider/portfolio', [PortofolioPenyediaController::class, 'simpan']);
+        Route::put('/provider/portfolio/{karya}', [PortofolioPenyediaController::class, 'ubah']);
+        Route::delete('/provider/portfolio/{karya}', [PortofolioPenyediaController::class, 'hapus']);
+        Route::post('/provider/portfolio/{karya}/cover', [PortofolioPenyediaController::class, 'unggahSampul']);
+        Route::post('/provider/cover', [PortofolioPenyediaController::class, 'unggahSampulProfil']);
 
         // ---- admin ----
         Route::prefix('admin')->group(function () {
