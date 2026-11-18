@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\V1\Admin\AdminController;
+use App\Http\Controllers\Api\V1\Admin\KategoriAdminController;
 use App\Http\Controllers\Api\V1\Auth\AuthController;
 use App\Http\Controllers\Api\V1\Auth\GoogleAuthController;
 use App\Http\Controllers\Api\V1\Catalog\CatalogController;
@@ -83,6 +84,12 @@ Route::prefix('v1')->group(function () {
             Route::get('/verifications', [AdminController::class, 'verifications']);
             Route::get('/disputes', [AdminController::class, 'disputes']);
             Route::get('/users', [AdminController::class, 'users']);
+
+            // Pohon kategori: dua tingkat, tanpa hapus baris.
+            Route::get('/categories', [KategoriAdminController::class, 'daftar']);
+            Route::post('/categories', [KategoriAdminController::class, 'simpan']);
+            Route::put('/categories/{kategori}', [KategoriAdminController::class, 'ubah']);
+            Route::delete('/categories/{kategori}', [KategoriAdminController::class, 'hapus']);
         });
     });
 });
