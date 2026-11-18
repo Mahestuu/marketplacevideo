@@ -1,7 +1,7 @@
 import { Link, useNavigate, useSearchParams } from 'react-router'
 import { RegisterForm } from '@/features/auth/RegisterForm'
 import { Tabs } from '@/components/ui/Tabs'
-import { tujuanSetelahMasuk } from '@/lib/rute'
+import { tujuanSetelahMasuk, TUJUAN_DAFTAR_PENYEDIA } from '@/lib/rute'
 
 export function RegisterPage() {
   const navigate = useNavigate()
@@ -38,7 +38,16 @@ export function RegisterPage() {
           }
         />
 
-        <RegisterForm peran={peran} onSuccess={(role) => navigate(tujuanSetelahMasuk(role))} />
+        <RegisterForm
+          peran={peran}
+          onSuccess={(pengguna) =>
+            // Tab "Saya pembuat jasa" mengantar ke formulir buka jasa, bukan ke
+            // dasbor pelanggan. Tanpa profil jasa, dasbor penyedia hanya
+            // menampilkan spanduk "belum mengajukan verifikasi" tanpa jalan
+            // masuk — orang mengira pendaftarannya gagal.
+            navigate(penyedia ? TUJUAN_DAFTAR_PENYEDIA : tujuanSetelahMasuk(pengguna))
+          }
+        />
 
         <p className="mt-6 text-center text-sm text-teks-kedua">
           Sudah punya akun?{' '}

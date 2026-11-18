@@ -4,10 +4,14 @@ import { MemoryRouter } from 'react-router'
 import { Sidebar } from '@/components/layout/Sidebar'
 import type { Role } from '@/types'
 
-const renderSidebar = (peran: Role, statusVerifikasi?: string | null) =>
+const renderSidebar = (peran: Role, statusVerifikasi?: string | null, punyaProfilJasa = true) =>
   render(
     <MemoryRouter>
-      <Sidebar peran={peran} statusVerifikasi={statusVerifikasi} />
+      <Sidebar
+        peran={peran}
+        statusVerifikasi={statusVerifikasi}
+        punyaProfilJasa={punyaProfilJasa}
+      />
     </MemoryRouter>,
   )
 
@@ -44,6 +48,13 @@ describe('Sidebar', () => {
     renderSidebar('user')
     expect(screen.queryByRole('link', { name: 'Sengketa' })).toBeNull()
     expect(screen.getByRole('link', { name: /Layanan saya/ })).toBeInTheDocument()
+  })
+
+  it('pelanggan tanpa profil jasa hanya melihat ajakan buka jasa', () => {
+    renderSidebar('user', null, false)
+    expect(screen.queryByRole('link', { name: /Layanan saya/ })).toBeNull()
+    expect(screen.queryByRole('link', { name: /Pendapatan/ })).toBeNull()
+    expect(screen.getByRole('link', { name: /Buka jasa/ })).toBeInTheDocument()
   })
 
   it('lencana Perlu muncul saat verifikasi belum disetujui', () => {

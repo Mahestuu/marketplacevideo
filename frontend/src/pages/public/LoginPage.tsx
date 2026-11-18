@@ -36,7 +36,9 @@ export function LoginPage() {
         )}
 
         <LoginForm
-          onSuccess={(role) => navigate(lanjut ? decodeURIComponent(lanjut) : tujuanSetelahMasuk(role))}
+          onSuccess={(pengguna) =>
+            navigate(lanjut ? decodeURIComponent(lanjut) : tujuanSetelahMasuk(pengguna))
+          }
         />
 
         <p className="mt-6 text-center text-sm text-teks-kedua">

@@ -3,7 +3,7 @@ import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { Link } from 'react-router'
-import type { Role } from '@/types'
+
 import { Button } from '@/components/ui/Button'
 import { Input } from '@/components/ui/Input'
 import { GoogleButton } from './GoogleButton'
@@ -29,7 +29,8 @@ type Nilai = z.infer<typeof skema>
 
 interface Props {
   peran?: 'customer' | 'penyedia'
-  onSuccess?: (peran: Role) => void
+  /** Menerima pengguna yang baru dibuat — tujuannya bergantung pada profil jasa. */
+  onSuccess?: (pengguna: { role: string; providerProfile?: unknown }) => void
 }
 
 export function RegisterForm({ peran = 'customer', onSuccess }: Props) {
@@ -53,7 +54,7 @@ export function RegisterForm({ peran = 'customer', onSuccess }: Props) {
         password: nilai.password,
         password_confirmation: nilai.passwordConfirmation,
       })
-      onSuccess?.(pengguna.role)
+      onSuccess?.(pengguna)
     } catch (e) {
       const err = e as ApiError
       // 422 membawa galat per kolom; ambil yang pertama agar tidak menumpuk.

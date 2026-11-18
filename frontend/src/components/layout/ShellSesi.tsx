@@ -54,6 +54,7 @@ export function ShellSesi({
           avatarUrl: pengguna.avatarUrl,
         }}
         statusVerifikasi={pengguna.providerProfile?.verificationStatus ?? null}
+        punyaProfilJasa={Boolean(pengguna.providerProfile)}
       >
         <Card className="p-4">
           <EmptyState
@@ -61,7 +62,7 @@ export function ShellSesi({
             keterangan={`Akun Anda masuk sebagai ${pengguna.role}. Halaman yang Anda buka hanya untuk ${hanya.join(', ')}.`}
             aksi={
               <a
-                href={tujuanSetelahMasuk(pengguna.role)}
+                href={tujuanSetelahMasuk(pengguna)}
                 className="inline-flex h-10 items-center rounded-lg border border-kaca-garis px-3 text-[12px] font-semibold text-teks"
               >
                 Ke dasbor saya
@@ -85,6 +86,7 @@ export function ShellSesi({
         avatarUrl: pengguna.avatarUrl,
       }}
       statusVerifikasi={pengguna.providerProfile?.verificationStatus ?? null}
+      punyaProfilJasa={Boolean(pengguna.providerProfile)}
     >
       {children}
     </AppShell>

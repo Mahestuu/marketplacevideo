@@ -4,7 +4,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { Eye, EyeOff } from 'lucide-react'
 import { Link } from 'react-router'
-import type { Role } from '@/types'
+
 import { Button } from '@/components/ui/Button'
 import { Input } from '@/components/ui/Input'
 import { GoogleButton } from './GoogleButton'
@@ -22,7 +22,7 @@ const skema = z.object({
 type Nilai = z.infer<typeof skema>
 
 interface Props {
-  onSuccess?: (peran: Role) => void
+  onSuccess?: (pengguna: { role: string; providerProfile?: unknown }) => void
 }
 
 export function LoginForm({ onSuccess }: Props) {
@@ -42,7 +42,7 @@ export function LoginForm({ onSuccess }: Props) {
     setGalatServer(null)
     try {
       const pengguna = await masuk(nilai.email, nilai.password)
-      onSuccess?.(pengguna.role)
+      onSuccess?.(pengguna)
     } catch (e) {
       const err = e as ApiError
       // 422 membawa galat per kolom; selain itu satu kalimat saja.

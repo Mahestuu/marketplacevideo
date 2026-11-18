@@ -27,7 +27,11 @@ const peta: Record<JenisStatus, Record<string, Entri>> = {
     kedaluwarsa: { label: 'Kedaluwarsa', tone: 'netral' },
   },
   verifikasi: {
+    // Server mengirim `belum_diajukan`; `belum` adalah nilai cadangan sisi klien
+    // saat profil belum dimuat. Keduanya harus punya label — tanpa ini badge
+    // menampilkan `BELUM_DIAJUKAN` mentah ke editor.
     belum: { label: 'Belum diajukan', tone: 'netral' },
+    belum_diajukan: { label: 'Belum diajukan', tone: 'netral' },
     menunggu: { label: 'Menunggu verifikasi', tone: 'info' },
     disetujui: { label: 'Terverifikasi', tone: 'sukses' },
     ditolak: { label: 'Ditolak', tone: 'netral' },
