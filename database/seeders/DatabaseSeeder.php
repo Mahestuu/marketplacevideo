@@ -73,12 +73,12 @@ class DatabaseSeeder extends Seeder
         }
 
         $profil = [
-            ['u-3', 'Budi Edit', 'Editor video pendek sejak 2019. Fokus pada potongan podcast, klip produk, dan iklan TikTok yang berhenti di detik pertama.', ['Premiere Pro', 'After Effects', 'CapCut', 'Subtitle'], 'Surabaya', 'disetujui', 4.80, 27, 34, 0, 'BCA', '1234564821'],
-            ['u-4', 'Sinta Motion', 'Animator 2D dan motion graphics. Logo reveal, explainer 30 detik, dan transisi bersih.', ['After Effects', 'Illustrator', 'Motion Graphics'], 'Bandung', 'disetujui', 4.90, 41, 46, 1, 'Mandiri', '9876547710'],
-            ['u-5', 'Yoga Cuts', 'Klip podcast jadi potongan vertikal yang enak ditonton tanpa subtitle berlebih.', ['Premiere Pro', 'CapCut', 'Subtitle'], 'Yogyakarta', 'disetujui', 0, 0, 0, 0, 'BRI', '1122332290'],
-            ['u-6', 'Ayu Visual', 'UGC untuk brand skincare dan F&B. Bisa bikin hook 3 detik yang menahan jempol.', ['UGC', 'CapCut', 'Scripting'], 'Jakarta', 'menunggu', 0, 0, 0, 0, 'BCA', '5566771188'],
-            ['u-7', 'Fajar Frame', 'Undangan pernikahan video, sinematik, dengan teks yang bisa disesuaikan.', ['Premiere Pro', 'After Effects'], 'Semarang', 'menunggu', 0, 0, 0, 0, 'BNI', '2233443344'],
-            ['u-8', 'Hendra Pro', 'Video promosi cepat, harga bersaing.', ['CapCut'], 'Medan', 'disetujui', 3.10, 9, 11, 3, 'BCA', '8899009901'],
+            ['u-3', 'Budi Edit', 'budi-edit', 'Editor video pendek sejak 2019. Fokus pada potongan podcast, klip produk, dan iklan TikTok yang berhenti di detik pertama.', ['Premiere Pro', 'After Effects', 'CapCut', 'Subtitle'], 'Surabaya', 'disetujui', 4.80, 27, 34, 0, 'BCA', '1234564821'],
+            ['u-4', 'Sinta Motion', 'sinta-motion', 'Animator 2D dan motion graphics. Logo reveal, explainer 30 detik, dan transisi bersih.', ['After Effects', 'Illustrator', 'Motion Graphics'], 'Bandung', 'disetujui', 4.90, 41, 46, 1, 'Mandiri', '9876547710'],
+            ['u-5', 'Yoga Cuts', 'yoga-cuts', 'Klip podcast jadi potongan vertikal yang enak ditonton tanpa subtitle berlebih.', ['Premiere Pro', 'CapCut', 'Subtitle'], 'Yogyakarta', 'disetujui', 0, 0, 0, 0, 'BRI', '1122332290'],
+            ['u-6', 'Ayu Visual', 'ayu-visual', 'UGC untuk brand skincare dan F&B. Bisa bikin hook 3 detik yang menahan jempol.', ['UGC', 'CapCut', 'Scripting'], 'Jakarta', 'menunggu', 0, 0, 0, 0, 'BCA', '5566771188'],
+            ['u-7', 'Fajar Frame', 'fajar-frame', 'Undangan pernikahan video, sinematik, dengan teks yang bisa disesuaikan.', ['Premiere Pro', 'After Effects'], 'Semarang', 'menunggu', 0, 0, 0, 0, 'BNI', '2233443344'],
+            ['u-8', 'Hendra Pro', 'hendra-pro', 'Video promosi cepat, harga bersaing.', ['CapCut'], 'Medan', 'disetujui', 3.10, 9, 11, 3, 'BCA', '8899009901'],
         ];
 
         $petaEmail = [
@@ -92,7 +92,7 @@ class DatabaseSeeder extends Seeder
 
         $adminId = User::where('role', User::ROLE_ADMIN)->value('id');
 
-        foreach ($profil as [$kode, $tampil, $bio, $skill, $kota, $verif, $rating, $ulasan, $selesai, $kalah, $bank, $rekening]) {
+        foreach ($profil as [$kode, $tampil, $username, $bio, $skill, $kota, $verif, $rating, $ulasan, $selesai, $kalah, $bank, $rekening]) {
             $u = User::where('email', $petaEmail[$kode])->first();
             if (! $u) {
                 continue;
@@ -101,6 +101,7 @@ class DatabaseSeeder extends Seeder
             ProviderProfile::updateOrCreate(
                 ['user_id' => $u->id],
                 [
+                    'username' => $username,
                     'display_name' => $tampil,
                     'bio' => $bio,
                     'skills' => $skill,
@@ -170,22 +171,23 @@ class DatabaseSeeder extends Seeder
         }
 
         $daftar = [
-            [$budi->id, 'potong-podcast', 'Potong podcast jadi 5 klip vertikal', 'potong-podcast-5-klip', 'Lima klip 30-45 detik dari satu sesi podcast. Hook di detik pertama, subtitle rapi, tanpa watermark.', 850000, 4, 2, ['5 klip 9:16', 'Subtitle Indonesia', 'Tanpa watermark', 'Berkas akhir MP4'], 412, 60],
-            [$budi->id, 'iklan-tiktok', 'Iklan TikTok 30 detik untuk produk', 'iklan-tiktok-30-detik', 'Video iklan 30 detik dengan struktur hook, masalah, solusi, ajakan. Cocok untuk produk yang baru diluncurkan.', 1200000, 5, 2, ['Video 30 detik', 'Subtitle', '2 versi hook', 'Berkas akhir MP4'], 688, 45],
-            [$sinta->id, 'animasi-logo', 'Animasi logo 5 detik', 'animasi-logo-5-detik', 'Logo reveal halus dengan transisi bersih. Satu kali revisi arah gerak, satu kali revisi warna.', 450000, 3, 2, ['Video 5 detik', 'Latar transparan (ProRes)', 'MP4'], 231, 90],
-            [$sinta->id, 'animasi-2d', 'Animasi explainer 30 detik', 'animasi-explainer-30-detik', 'Animasi 2D untuk menjelaskan produk dalam 30 detik. Naskah dari Anda, storyboard dari saya.', 2500000, 7, 3, ['Video 30 detik', 'Storyboard', 'Subtitle', 'Berkas akhir MP4'], 155, 120],
+            [$budi->id, 'potong-podcast', 'Potong podcast jadi 5 klip vertikal', 'potong-podcast-5-klip', 'Lima klip 30-45 detik dari satu sesi podcast. Hook di detik pertama, subtitle rapi, tanpa watermark.', 850000, 4, 2, ['5 klip 9:16', 'Subtitle Indonesia', 'Tanpa watermark', 'Berkas akhir MP4'], 412, 60, 'long'],
+            [$budi->id, 'iklan-tiktok', 'Iklan TikTok 30 detik untuk produk', 'iklan-tiktok-30-detik', 'Video iklan 30 detik dengan struktur hook, masalah, solusi, ajakan. Cocok untuk produk yang baru diluncurkan.', 1200000, 5, 2, ['Video 30 detik', 'Subtitle', '2 versi hook', 'Berkas akhir MP4'], 688, 45, 'short'],
+            [$sinta->id, 'animasi-logo', 'Animasi logo 5 detik', 'animasi-logo-5-detik', 'Logo reveal halus dengan transisi bersih. Satu kali revisi arah gerak, satu kali revisi warna.', 450000, 3, 2, ['Video 5 detik', 'Latar transparan (ProRes)', 'MP4'], 231, 90, 'short'],
+            [$sinta->id, 'animasi-2d', 'Animasi explainer 30 detik', 'animasi-explainer-30-detik', 'Animasi 2D untuk menjelaskan produk dalam 30 detik. Naskah dari Anda, storyboard dari saya.', 2500000, 7, 3, ['Video 30 detik', 'Storyboard', 'Subtitle', 'Berkas akhir MP4'], 155, 120, 'keduanya'],
         ];
 
         if ($yoga) {
-            $daftar[] = [$yoga->id, 'reels-shorts', 'Reels 15 detik dari rekaman mentah', 'reels-15-detik', 'Potongan 15 detik untuk Reels dan Shorts. Cocok untuk konten harian yang cepat tayang.', 400000, 2, 1, ['Video 15 detik', 'Subtitle', 'Musik bebas royalti'], 96, 12];
+            $daftar[] = [$yoga->id, 'reels-shorts', 'Reels 15 detik dari rekaman mentah', 'reels-15-detik', 'Potongan 15 detik untuk Reels dan Shorts. Cocok untuk konten harian yang cepat tayang.', 400000, 2, 1, ['Video 15 detik', 'Subtitle', 'Musik bebas royalti'], 96, 12, 'short'];
         }
 
-        foreach ($daftar as [$providerId, $slugKategori, $judul, $slug, $deskripsi, $harga, $hari, $revisi, $includes, $views, $umur]) {
+        foreach ($daftar as [$providerId, $slugKategori, $judul, $slug, $deskripsi, $harga, $hari, $revisi, $includes, $views, $umur, $format]) {
             Service::updateOrCreate(
                 ['slug' => $slug],
                 [
                     'provider_id' => $providerId,
                     'category_id' => Category::where('slug', $slugKategori)->value('id'),
+                    'format' => $format,
                     'title' => $judul,
                     'description' => $deskripsi,
                     'price_from' => $harga,
@@ -201,20 +203,39 @@ class DatabaseSeeder extends Seeder
             );
         }
 
+        // Setiap editor yang tampil di katalog butuh minimal satu karya:
+        // dinding portofolio kosong membuat halaman profil tidak meyakinkan.
         $portofolio = [
-            ['Potong Podcast - 5 klip', 'https://contoh.id/portfolio/podcast-5', 'potong-podcast'],
-            ['Iklan TikTok - produk skincare', 'https://contoh.id/portfolio/tiktok-skincare', 'iklan-tiktok'],
-            ['Testimoni pelanggan - 30 detik', 'https://contoh.id/portfolio/testimoni', 'testimoni'],
+            [$budi->id, 'Potong Podcast - 5 klip', 'https://contoh.id/portfolio/podcast-5', 'potong-podcast', 'long', 480, 1],
+            [$budi->id, 'Iklan TikTok - produk skincare', 'https://contoh.id/portfolio/tiktok-skincare', 'iklan-tiktok', 'short', 30, 2],
+            [$budi->id, 'Testimoni pelanggan - 30 detik', 'https://contoh.id/portfolio/testimoni', 'testimoni', 'short', 30, 3],
         ];
 
-        foreach ($portofolio as $i => [$judul, $url, $slugKat]) {
+        if ($sinta) {
+            $portofolio[] = [$sinta->id, 'Logo reveal - kopi lokal', 'https://contoh.id/portfolio/logo-kopi', 'animasi-logo', 'short', 5, 1];
+            $portofolio[] = [$sinta->id, 'Explainer - aplikasi kasir', 'https://contoh.id/portfolio/explainer-kasir', 'animasi-2d', 'long', 32, 2];
+        }
+
+        if ($yoga) {
+            $portofolio[] = [$yoga->id, 'Reels - behind the scene', 'https://contoh.id/portfolio/reels-bts', 'reels-shorts', 'short', 15, 1];
+        }
+
+        $hendra = User::where('email', 'hendra@contoh.id')->first();
+        if ($hendra) {
+            $portofolio[] = [$hendra->id, 'Video promosi - toko bangunan', 'https://contoh.id/portfolio/promo-toko', 'video-produk', 'short', 45, 1];
+        }
+
+        foreach ($portofolio as [$providerId, $judul, $url, $slugKat, $format, $durasi, $urut]) {
             PortfolioItem::updateOrCreate(
-                ['provider_id' => $budi->id, 'title' => $judul],
+                ['provider_id' => $providerId, 'title' => $judul],
                 [
                     'video_url' => $url,
+                    'video_source' => PortfolioItem::SUMBER_TAUTAN,
                     'category_id' => Category::where('slug', $slugKat)->value('id'),
+                    'format' => $format,
+                    'duration_seconds' => $durasi,
                     'description' => 'Contoh hasil kerja.',
-                    'sort' => $i + 1,
+                    'sort' => $urut,
                 ],
             );
         }
