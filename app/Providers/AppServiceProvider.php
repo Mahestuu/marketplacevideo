@@ -36,6 +36,10 @@ class AppServiceProvider extends ServiceProvider
         Gate::policy(Dispute::class, DisputePolicy::class);
         Gate::policy(Category::class, CategoryPolicy::class);
 
+        // Penawaran tidak punya Policy sendiri: wewenangnya melekat pada
+        // percakapan tempat ia hidup, dan ConversationPolicy yang memutuskan.
+        Gate::policy(\App\Models\Offer::class, ConversationPolicy::class);
+
         // Kemampuan yang tidak terikat satu baris data.
         Gate::define('aksesAdmin', fn ($user) => $user->isAdmin());
         Gate::define('ubahPengaturan', fn ($user) => $user->isSuperAdmin());

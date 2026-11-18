@@ -8,6 +8,7 @@ use App\Http\Controllers\Api\V1\Catalog\CatalogController;
 use App\Http\Controllers\Api\V1\Chat\ChatController;
 use App\Http\Controllers\Api\V1\Chat\MulaiPercakapanController;
 use App\Http\Controllers\Api\V1\Chat\PesanController;
+use App\Http\Controllers\Api\V1\Chat\PenawaranController;
 use App\Http\Controllers\Api\V1\Dispute\DisputeController;
 use App\Http\Controllers\Api\V1\HealthController;
 use App\Http\Controllers\Api\V1\Katalog\KatalogPublikController;
@@ -60,6 +61,9 @@ Route::prefix('v1')->group(function () {
         Route::post('/conversations/{code}/messages', [PesanController::class, 'kirim'])
             ->middleware('throttle:30,1');
         Route::post('/conversations/{code}/read', [PesanController::class, 'tandaiDibaca']);
+        Route::post('/conversations/{code}/offers', [PenawaranController::class, 'kirim']);
+        Route::post('/offers/{code}/accept', [PenawaranController::class, 'terima']);
+        Route::post('/offers/{code}/reject', [PenawaranController::class, 'tolak']);
         Route::get('/offers', [ChatController::class, 'offers']);
 
         Route::get('/disputes', [DisputeController::class, 'index']);

@@ -65,7 +65,13 @@ class MesinOrder
             $terkunci = Order::whereKey($order->getKey())->lockForUpdate()->firstOrFail();
             $dari = $terkunci->status;
 
-            if (! self::boleh($terkunci, $ke)) {
+            // Order baru dibuat langsung dengan status awalnya (kolomnya NOT NULL),
+            // jadi transisi pertama tujuannya sama dengan status yang sudah ada.
+            // Itu bukan "memindahkan ke tempat yang sama" — itu mencatat event
+            // pertama, dan tanpanya riwayat setiap transaksi bolong di awal.
+            $pertama = $dari === $ke && $terkunci->events()->doesntExist();
+
+            if (! $pertama && ! self::boleh($terkunci, $ke)) {
                 throw TransisiTidakSah::dari($dari ?? 'baru', $ke);
             }
 
@@ -82,7 +88,7 @@ class MesinOrder
             $terkunci->save();
 
             $terkunci->events()->create([
-                'from_status' => $dari,
+                'from_status' => $pertama ? null : $dari,
                 'to_status' => $ke,
                 'actor_id' => $oleh?->id,
                 'note' => $catatan,

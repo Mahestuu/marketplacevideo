@@ -22,7 +22,7 @@ class Offer extends Model
     protected $fillable = [
         'code', 'conversation_id', 'service_id', 'created_by', 'brief',
         'price', 'delivery_days', 'revisions', 'revision_days', 'includes',
-        'note', 'status', 'expires_at', 'accepted_at',
+        'note', 'status', 'expires_at', 'accepted_at', 'replaced_by_id',
     ];
 
     protected function casts(): array
