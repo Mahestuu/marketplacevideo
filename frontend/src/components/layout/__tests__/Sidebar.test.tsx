@@ -50,11 +50,15 @@ describe('Sidebar', () => {
     expect(screen.getByRole('link', { name: /Layanan saya/ })).toBeInTheDocument()
   })
 
-  it('pelanggan tanpa profil jasa hanya melihat ajakan buka jasa', () => {
+  it('pelanggan tanpa profil jasa tidak melihat satu pun pintu jadi editor', () => {
     renderSidebar('user', null, false)
+    // Niat akun dicatat saat mendaftar. Dasbor pelanggan tidak menawarkan
+    // jalan menjadi editor — bukan sekadar menyembunyikan menu jasa.
     expect(screen.queryByRole('link', { name: /Layanan saya/ })).toBeNull()
-    expect(screen.queryByRole('link', { name: /Pendapatan/ })).toBeNull()
-    expect(screen.getByRole('link', { name: /Buka jasa/ })).toBeInTheDocument()
+    expect(screen.queryByRole('link', { name: /Portofolio/ })).toBeNull()
+    expect(screen.queryByRole('link', { name: /Buka jasa/ })).toBeNull()
+    expect(screen.queryByText(/Untuk pembuat jasa/)).toBeNull()
+    expect(screen.getByRole('link', { name: /Percakapan/ })).toBeInTheDocument()
   })
 
   it('lencana Perlu muncul saat verifikasi belum disetujui', () => {
