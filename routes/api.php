@@ -14,6 +14,7 @@ use App\Http\Controllers\Api\V1\HealthController;
 use App\Http\Controllers\Api\V1\Katalog\KatalogPublikController;
 use App\Http\Controllers\Api\V1\Katalog\ProfilPenyediaController;
 use App\Http\Controllers\Api\V1\Order\OrderController;
+use App\Http\Controllers\Api\V1\Order\OrderTulisController;
 use App\Http\Controllers\Api\V1\Order\PembayaranController;
 use App\Http\Controllers\Api\V1\Provider\BukaJasaController;
 use App\Http\Controllers\Api\V1\Provider\LayananPenyediaController;
@@ -59,6 +60,10 @@ Route::prefix('v1')->group(function () {
         Route::post('/orders/{code}/confirm', [PembayaranController::class, 'konfirmasi']);
         Route::post('/orders/{code}/reject-payment', [PembayaranController::class, 'tolak']);
         Route::get('/orders/{code}/payments/{id}/proof', [PembayaranController::class, 'bukti']);
+        Route::post('/orders/{code}/deliveries', [OrderTulisController::class, 'kirimHasil']);
+        Route::post('/orders/{code}/approve', [OrderTulisController::class, 'setujui']);
+        Route::post('/orders/{code}/request-revision', [OrderTulisController::class, 'mintaRevisi']);
+        Route::post('/orders/{code}/cancel', [OrderTulisController::class, 'batalkan']);
 
         Route::get('/conversations', [ChatController::class, 'conversations']);
         Route::get('/conversations/{code}', [ChatController::class, 'conversation']);
