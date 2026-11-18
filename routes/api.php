@@ -16,6 +16,7 @@ use App\Http\Controllers\Api\V1\Katalog\ProfilPenyediaController;
 use App\Http\Controllers\Api\V1\Order\OrderController;
 use App\Http\Controllers\Api\V1\Order\OrderTulisController;
 use App\Http\Controllers\Api\V1\Order\PembayaranController;
+use App\Http\Controllers\Api\V1\Order\UlasanController;
 use App\Http\Controllers\Api\V1\Provider\BukaJasaController;
 use App\Http\Controllers\Api\V1\Provider\LayananPenyediaController;
 use App\Http\Controllers\Api\V1\Provider\PortofolioPenyediaController;
@@ -64,6 +65,8 @@ Route::prefix('v1')->group(function () {
         Route::post('/orders/{code}/approve', [OrderTulisController::class, 'setujui']);
         Route::post('/orders/{code}/request-revision', [OrderTulisController::class, 'mintaRevisi']);
         Route::post('/orders/{code}/cancel', [OrderTulisController::class, 'batalkan']);
+        Route::post('/orders/{code}/review', [UlasanController::class, 'simpan']);
+        Route::post('/reviews/{id}/reply', [UlasanController::class, 'balas']);
 
         Route::get('/conversations', [ChatController::class, 'conversations']);
         Route::get('/conversations/{code}', [ChatController::class, 'conversation']);

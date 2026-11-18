@@ -86,4 +86,22 @@ class OrderPolicy
     {
         return $user->isAdmin();
     }
+
+    /**
+     * Ulasan hanya setelah selesai, hanya oleh customer pemilik order, dan
+     * hanya dalam 7 hari. Tanpa batas waktu, order bisa dinilai setahun
+     * kemudian dan seluruh angka kepercayaan kehilangan arti (spec 10.2 o).
+     */
+    public function beriUlasan(User $user, Order $order): bool
+    {
+        if ($order->customer_id !== $user->id) {
+            return false;
+        }
+
+        if ($order->status !== Order::SELESAI || $order->completed_at === null) {
+            return false;
+        }
+
+        return $order->completed_at->copy()->addDays(7)->isFuture();
+    }
 }
