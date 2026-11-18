@@ -25,7 +25,7 @@ export function AdminVerificationPage() {
         </Card>
 
         <p className="text-[11px] text-teks-samar">
-          Tombol setujui dan tolak belum tersambung. Aksi keputusan tersedia di Gelombang 5.
+          Setiap keputusan menulis jejak audit: siapa memutuskan, kapan, dan alasannya.
         </p>
       </div>
     </ShellSesi>

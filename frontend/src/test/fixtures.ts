@@ -89,6 +89,7 @@ export const orderBerjalan: Order[] = [
     terlambat: false,
     revisionLimit: 2,
     revisionUsed: 0,
+    dibekukan: false,
     completedAt: null,
     createdAt: '2026-11-12T09:00:00+07:00',
     snapshot: {
@@ -127,6 +128,7 @@ export const orderBerjalan: Order[] = [
     terlambat: false,
     revisionLimit: 1,
     revisionUsed: 0,
+    dibekukan: false,
     completedAt: '2026-11-10T00:00:00+07:00',
     createdAt: '2026-11-05T09:00:00+07:00',
     snapshot: {

@@ -25,7 +25,8 @@ class OrderPolicy
             return false;
         }
 
-        return in_array($order->status, [Order::MENUNGGU_PEMBAYARAN, Order::MENUNGGU_KONFIRMASI], true);
+        return in_array($order->status, [Order::MENUNGGU_PEMBAYARAN, Order::MENUNGGU_KONFIRMASI], true)
+            && ! $order->dibekukan();
     }
 
     public function konfirmasiPembayaran(User $user, Order $order): bool
@@ -62,15 +63,20 @@ class OrderPolicy
 
     public function setujuiHasil(User $user, Order $order): bool
     {
+        // Order yang sedang disengketakan tidak bisa diselesaikan sepihak.
+        // Policy memeriksa lebih dulu supaya yang kembali penolakan izin, bukan
+        // galat transisi yang membingungkan.
         return $order->customer_id === $user->id
-            && $order->status === Order::MENUNGGU_TINJAUAN;
+            && $order->status === Order::MENUNGGU_TINJAUAN
+            && ! $order->dibekukan();
     }
 
     public function mintaRevisi(User $user, Order $order): bool
     {
         return $order->customer_id === $user->id
             && $order->status === Order::MENUNGGU_TINJAUAN
-            && $order->revision_used < $order->revision_limit;
+            && $order->revision_used < $order->revision_limit
+            && ! $order->dibekukan();
     }
 
     public function bukaSengketa(User $user, Order $order): bool

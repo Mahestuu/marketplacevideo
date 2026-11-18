@@ -1,10 +1,10 @@
 import { useState } from 'react'
 import { ChevronRight } from 'lucide-react'
 import type { Dispute } from '@/types'
-import { StatusBadge } from '@/components/ui/StatusBadge'
 import { Dialog } from '@/components/ui/Dialog'
 import { formatTanggal } from '@/lib/format'
 import { cn } from '@/lib/cn'
+import { usePutuskanSengketa } from '@/lib/useAdmin'
 
 const labelKategori: Record<string, string> = {
   pembuat_jasa_hilang: 'Pembuat jasa hilang',
@@ -27,6 +27,11 @@ interface Props {
 export function DisputeList({ data }: Props) {
   const daftar = data
   const [dipilih, setDipilih] = useState<Dispute | null>(null)
+
+  const putuskan = usePutuskanSengketa()
+  const [putusan, setPutusan] = useState<'pelanggan' | 'penyedia' | 'damai'>('pelanggan')
+  const [alasanPutusan, setAlasanPutusan] = useState('')
+  const [galatPutusan, setGalatPutusan] = useState<string | null>(null)
 
   return (
     <>
@@ -88,7 +93,16 @@ export function DisputeList({ data }: Props) {
         {dipilih && (
           <div className="flex flex-col gap-3 text-[13px]">
             <div className="flex flex-wrap items-center gap-2">
-              <StatusBadge kind="order" value="dibatalkan" />
+              <span
+                className={cn(
+                  'shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold ring-1 ring-inset',
+                  dipilih.status === 'terbuka' && 'bg-amber/12 text-amber-teks ring-amber/35',
+                  dipilih.status === 'diperiksa' && 'bg-cyan/12 text-cyan-teks ring-cyan/35',
+                  dipilih.status === 'ditutup' && 'bg-emerald/12 text-emerald-teks ring-emerald/35',
+                )}
+              >
+                {labelStatus[dipilih.status]}
+              </span>
               <span className="text-teks-samar">·</span>
               <span className="text-teks-kedua">
                 {labelKategori[dipilih.category] ?? dipilih.category}
@@ -123,10 +137,85 @@ export function DisputeList({ data }: Props) {
               </div>
             )}
 
-            {/* GELOMBANG 5: aksi keputusan belum tersambung */}
-            <p className="text-[11px] text-teks-samar">
-              Aksi keputusan tersedia di Gelombang 5. Sekarang hanya pratinjau.
-            </p>
+            {/* Keputusan admin: tiga pilihan, satu alasan. `damai` membiarkan
+                order di statusnya — kedua pihak sepakat menyelesaikan sendiri,
+                jadi tidak ada yang perlu dipindahkan. */}
+            {dipilih.status !== 'ditutup' && (
+              <div className="rounded-lg border border-kaca-garis p-3">
+                <p className="mb-2 text-[11px] font-semibold text-teks-kedua uppercase">
+                  Putuskan sengketa
+                </p>
+
+                <div className="flex flex-wrap gap-1.5">
+                  {(['pelanggan', 'penyedia', 'damai'] as const).map((p) => (
+                    <button
+                      key={p}
+                      type="button"
+                      onClick={() => setPutusan(p)}
+                      className={cn(
+                        'inline-flex h-9 items-center rounded-lg border px-2.5 text-[11px] font-semibold capitalize',
+                        putusan === p
+                          ? 'border-utama bg-utama/10 text-utama-teks'
+                          : 'border-kaca-garis text-teks-kedua',
+                      )}
+                    >
+                      {p}
+                    </button>
+                  ))}
+                </div>
+
+                <label
+                  htmlFor="alasan-putusan"
+                  className="mt-2 block text-[11px] font-semibold text-teks-kedua"
+                >
+                  Alasan keputusan
+                </label>
+                <textarea
+                  id="alasan-putusan"
+                  value={alasanPutusan}
+                  onChange={(e) => setAlasanPutusan(e.target.value)}
+                  rows={3}
+                  placeholder="Sebut bukti yang dipakai. Keputusan ini dibaca ulang saat banding."
+                  className="mt-1 w-full rounded-lg border border-kaca-garis bg-kaca px-2.5 py-2 text-[12px] text-teks outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-utama"
+                />
+
+                {galatPutusan && (
+                  <p role="alert" className="mt-1 text-[11px] text-red-700 dark:text-red-400">
+                    {galatPutusan}
+                  </p>
+                )}
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (alasanPutusan.trim().length < 20) {
+                      setGalatPutusan(
+                        'Tulis alasan minimal 20 karakter — keputusan tanpa alasan tidak bisa diperiksa ulang.',
+                      )
+                      return
+                    }
+                    setGalatPutusan(null)
+                    putuskan.mutate(
+                      { code: dipilih.code, decision: putusan, note: alasanPutusan.trim() },
+                      {
+                        onSuccess: () => {
+                          setDipilih(null)
+                          setAlasanPutusan('')
+                        },
+                        onError: (e) =>
+                          setGalatPutusan(
+                            e instanceof Error ? e.message : 'Keputusan gagal disimpan.',
+                          ),
+                      },
+                    )
+                  }}
+                  disabled={putuskan.isPending}
+                  className="mt-2 inline-flex h-9 items-center rounded-lg bg-utama px-3 text-[11px] font-semibold text-white disabled:opacity-60 dark:bg-cyan dark:text-slate-950"
+                >
+                  {putuskan.isPending ? 'Menyimpan…' : 'Simpan keputusan'}
+                </button>
+              </div>
+            )}
           </div>
         )}
       </Dialog>

@@ -14,6 +14,7 @@ use App\Models\Payment;
 use App\Models\PortfolioItem;
 use App\Models\ProviderProfile;
 use App\Models\Service;
+use App\Models\Setting;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
@@ -502,6 +503,22 @@ class DatabaseSeeder extends Seeder
                 'is_final' => true,
                 'created_at' => now()->subDays(35),
             ]);
+        }
+
+        // Nilai platform. Hanya yang benar-benar dibaca kode — nilai yang tidak
+        // pernah dibaca siapa pun hanya mengisi tabel dan menipu admin yang
+        // mengira mengubahnya berpengaruh.
+        $pengaturan = [
+            ['key' => 'penawaran_berlaku_hari', 'value' => '7', 'type' => 'integer', 'label' => 'Penawaran berlaku (hari)'],
+            ['key' => 'revisi_bawaan', 'value' => '1', 'type' => 'integer', 'label' => 'Batas revisi bawaan'],
+            ['key' => 'tinjauan_terlantar_hari', 'value' => '14', 'type' => 'integer', 'label' => 'Tinjauan terlantar auto-selesai (hari)'],
+            ['key' => 'sengketa_setelah_selesai_hari', 'value' => '7', 'type' => 'integer', 'label' => 'Jendela sengketa setelah selesai (hari)'],
+            ['key' => 'eskalasi_pembayaran_jam', 'value' => '72', 'type' => 'integer', 'label' => 'Eskalasi pembayaran tanpa konfirmasi (jam)'],
+            ['key' => 'kontak_dukungan', 'value' => 'halo@marketplaceshortvideo.id', 'type' => 'string', 'label' => 'Email dukungan'],
+        ];
+
+        foreach ($pengaturan as $p) {
+            Setting::updateOrCreate(['key' => $p['key']], $p);
         }
     }
 }

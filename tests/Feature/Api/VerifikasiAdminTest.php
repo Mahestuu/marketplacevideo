@@ -32,7 +32,7 @@ class VerifikasiAdminTest extends TestCase
         ]);
 
         $this->actingAs($this->admin())
-            ->postJson("/api/v1/admin/verifications/{$profil->id}/approve")
+            ->postJson("/api/v1/admin/verifications/{$profil->user_id}/approve")
             ->assertOk()
             ->assertJsonPath('data.verificationStatus', ProviderProfile::STATUS_DISETUJUI);
 
@@ -53,7 +53,7 @@ class VerifikasiAdminTest extends TestCase
         ]);
 
         $this->actingAs($this->admin())
-            ->postJson("/api/v1/admin/verifications/{$profil->id}/reject", [])
+            ->postJson("/api/v1/admin/verifications/{$profil->user_id}/reject", [])
             ->assertUnprocessable()
             ->assertJsonValidationErrors('note');
     }
@@ -65,7 +65,7 @@ class VerifikasiAdminTest extends TestCase
         ]);
 
         $this->actingAs($this->admin())
-            ->postJson("/api/v1/admin/verifications/{$profil->id}/reject", [
+            ->postJson("/api/v1/admin/verifications/{$profil->user_id}/reject", [
                 'note' => 'Portofolio tidak bisa dibuka publik.',
             ])
             ->assertOk()
@@ -81,7 +81,7 @@ class VerifikasiAdminTest extends TestCase
         ]);
 
         $this->actingAs(User::factory()->create(['role' => User::ROLE_USER]))
-            ->postJson("/api/v1/admin/verifications/{$profil->id}/approve")
+            ->postJson("/api/v1/admin/verifications/{$profil->user_id}/approve")
             ->assertForbidden();
     }
 
@@ -92,7 +92,7 @@ class VerifikasiAdminTest extends TestCase
         ]);
 
         $this->actingAs($this->admin())
-            ->postJson("/api/v1/admin/verifications/{$profil->id}/reject", ['note' => 'Portofolio belum bisa dibuka.'])
+            ->postJson("/api/v1/admin/verifications/{$profil->user_id}/reject", ['note' => 'Portofolio belum bisa dibuka.'])
             ->assertOk();
 
         $pengguna = $profil->fresh()->user;
@@ -106,7 +106,7 @@ class VerifikasiAdminTest extends TestCase
         ]);
 
         $this->actingAs($this->admin())
-            ->postJson("/api/v1/admin/verifications/{$profil->id}/reject", ['note' => 'Batal.'])
+            ->postJson("/api/v1/admin/verifications/{$profil->user_id}/reject", ['note' => 'Batal.'])
             ->assertStatus(409);
     }
 }

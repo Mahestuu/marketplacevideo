@@ -25,6 +25,9 @@ class OrderResource extends JsonResource
             'terlambat' => $this->terlambat,
             'revisionLimit' => $this->revision_limit,
             'revisionUsed' => $this->revision_used,
+            // Frontend memakai ini untuk menyembunyikan tombol yang pasti
+            // ditolak: order yang sedang disengketakan tidak bergerak.
+            'dibekukan' => $this->dibekukan(),
             'completedAt' => $this->completed_at?->toIso8601String(),
             'createdAt' => $this->created_at?->toIso8601String(),
             'snapshot' => $this->snapshot,

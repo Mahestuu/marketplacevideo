@@ -59,6 +59,8 @@ export interface Order {
   terlambat: boolean
   revisionLimit: number
   revisionUsed: number
+  /** Order yang sedang disengketakan tidak bergerak sampai admin memutuskan. */
+  dibekukan: boolean
   completedAt: string | null
   createdAt: string
   snapshot: OrderSnapshot

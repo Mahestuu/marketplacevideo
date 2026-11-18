@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { CheckCircle2, Clock, RefreshCw, Upload, XCircle } from 'lucide-react'
+import { CheckCircle2, Clock, RefreshCw, Upload, XCircle, AlertTriangle } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 import { Input } from '@/components/ui/Input'
 import { Textarea } from '@/components/ui/Textarea'
@@ -14,7 +14,16 @@ import {
   useUnggahBukti,
 } from '@/lib/useOrderTulis'
 import { formatRupiah } from '@/lib/format'
+import { useBukaSengketa } from '@/lib/useAdmin'
 import type { Order } from '@/types/order'
+
+const KATEGORI = [
+  { nilai: 'pembuat_jasa_hilang', label: 'Pembuat jasa hilang' },
+  { nilai: 'bukti_tidak_dikonfirmasi', label: 'Bukti pembayaran tidak dikonfirmasi' },
+  { nilai: 'hasil_tidak_sesuai', label: 'Hasil tidak sesuai kesepakatan' },
+  { nilai: 'pekerjaan_berhenti', label: 'Pekerjaan berhenti di tengah' },
+  { nilai: 'tidak_pernah_diterima', label: 'Hasil tidak pernah diterima' },
+] as const
 
 interface Props {
   order: Order
@@ -29,7 +38,13 @@ interface Props {
  */
 export function PanelAksiOrder({ order, sisi }: Props) {
   const [galat, setGalat] = useState<string | null>(null)
-  const [mode, setMode] = useState<'diam' | 'bukti' | 'hasil' | 'revisi' | 'tolak' | 'ulasan'>('diam')
+  const [mode, setMode] = useState<
+    'diam' | 'bukti' | 'hasil' | 'revisi' | 'tolak' | 'ulasan' | 'sengketa'
+  >('diam')
+
+  const bukaSengketa = useBukaSengketa()
+  const [kategori, setKategori] = useState<string>(KATEGORI[2].nilai)
+  const [isiSengketa, setIsiSengketa] = useState('')
 
   const unggah = useUnggahBukti(order.code)
   const konfirmasi = useKonfirmasiBayar(order.code)
@@ -79,6 +94,22 @@ export function PanelAksiOrder({ order, sisi }: Props) {
           {galat}
         </p>
       )}
+
+      {/* Order yang sedang disengketakan tidak menampilkan tombol apa pun
+          selain jalur balasan. Tombol yang pasti ditolak server hanya
+          menghasilkan galat yang membingungkan. */}
+      {order.dibekukan && (
+        <p className="flex items-start gap-1.5 rounded-lg bg-amber/10 px-3 py-2 text-[11.5px] leading-relaxed text-amber-teks">
+          <AlertTriangle size={13} aria-hidden className="mt-[2px] shrink-0" />
+          <span>
+            Order ini sedang disengketakan. Tidak ada yang bisa bergerak sampai admin memutuskan —
+            percakapan tetap terbuka.
+          </span>
+        </p>
+      )}
+
+      {!order.dibekukan && (
+        <>
 
       {/* ── Pelanggan: unggah bukti transfer ───────────────────────── */}
       {sisi === 'pelanggan' &&
@@ -434,6 +465,111 @@ export function PanelAksiOrder({ order, sisi }: Props) {
             </div>
           )}
         </>
+      )}
+        </>
+      )}
+
+      {/* ── Kedua sisi: sengketa ───────────────────────────────────── */}
+      {!order.dibekukan && order.status !== 'dibatalkan' && order.status !== 'selesai' && (
+        <div className="rounded-xl border border-kaca-garis p-3">
+          {mode !== 'sengketa' ? (
+            <button
+              type="button"
+              onClick={() => {
+                setMode('sengketa')
+                setGalat(null)
+              }}
+              className="inline-flex h-9 items-center gap-1.5 text-[11.5px] font-semibold text-teks-kedua underline underline-offset-2"
+            >
+              <AlertTriangle size={12} aria-hidden />
+              Ada masalah dengan order ini
+            </button>
+          ) : (
+            <div>
+              <p className="text-[12px] font-semibold text-teks">Buka sengketa</p>
+              <p className="mt-0.5 text-[11px] leading-relaxed text-teks-kedua">
+                Order dibekukan sampai admin memutuskan — tidak bisa selesai, tidak bisa batal.
+                Percakapan tetap terbuka; damai bisa dinegosiasikan di sana.
+              </p>
+
+              <label
+                htmlFor="kategori-sengketa"
+                className="mt-2 block text-[11px] font-semibold text-teks-kedua"
+              >
+                Kategori
+              </label>
+              <select
+                id="kategori-sengketa"
+                value={kategori}
+                onChange={(e) => setKategori(e.target.value)}
+                className="mt-1 min-h-10 w-full rounded-lg border border-kaca-garis bg-kaca px-2.5 text-[12px] text-teks outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-utama"
+              >
+                {KATEGORI.map((k) => (
+                  <option key={k.nilai} value={k.nilai}>
+                    {k.label}
+                  </option>
+                ))}
+              </select>
+
+              <label
+                htmlFor="isi-sengketa"
+                className="mt-2 block text-[11px] font-semibold text-teks-kedua"
+              >
+                Apa yang terjadi
+              </label>
+              <textarea
+                id="isi-sengketa"
+                value={isiSengketa}
+                onChange={(e) => setIsiSengketa(e.target.value)}
+                rows={3}
+                placeholder="Sebut urutan kejadiannya. Admin memutuskan dari tulisan ini."
+                className="mt-1 w-full rounded-lg border border-kaca-garis bg-kaca px-2.5 py-2 text-[12px] text-teks outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-utama"
+              />
+
+              {galat && (
+                <p role="alert" className="mt-1 text-[11px] text-red-700 dark:text-red-400">
+                  {galat}
+                </p>
+              )}
+
+              <div className="mt-2 flex gap-1.5">
+                <Button
+                  ukuran="sm"
+                  onClick={() => {
+                    if (isiSengketa.trim().length < 20) {
+                      setGalat(
+                        'Jelaskan minimal 20 karakter — admin memutuskan dari tulisan ini.',
+                      )
+                      return
+                    }
+                    setGalat(null)
+                    bukaSengketa.mutate(
+                      {
+                        orderCode: order.code,
+                        category: kategori,
+                        body: isiSengketa.trim(),
+                      },
+                      {
+                        onSuccess: () => {
+                          setMode('diam')
+                          setIsiSengketa('')
+                        },
+                        onError: (e) =>
+                          setGalat(e instanceof Error ? e.message : 'Sengketa gagal dibuka.'),
+                      },
+                    )
+                  }}
+                  disabled={bukaSengketa.isPending}
+                >
+                  {bukaSengketa.isPending ? 'Mengirim…' : 'Buka sengketa'}
+                </Button>
+                <Button varian="halus" ukuran="sm" onClick={() => setMode('diam')}>
+                  Batal
+                </Button>
+              </div>
+            </div>
+          )}
+        </div>
       )}
 
       {/* ── Kedua sisi: status akhir ───────────────────────────────── */}

@@ -28,7 +28,7 @@ class VerifikasiAdminController extends Controller
         $this->authorize('aksesAdmin');
 
         $profil = DB::transaction(function () use ($request, $id) {
-            $profil = ProviderProfile::lockForUpdate()->findOrFail($id);
+            $profil = ProviderProfile::lockForUpdate()->where('user_id', $id)->firstOrFail();
 
             // Keputusan atas permohonan yang sudah diputus akan menghapus
             // alasan penolakan sebelumnya tanpa jejak. Untuk mengubah
@@ -64,7 +64,7 @@ class VerifikasiAdminController extends Controller
 
         // Keadaan diperiksa sebelum isi formulir: menolak permohonan yang sudah
         // terverifikasi tidak menjadi sah hanya karena alasannya cukup panjang.
-        $profil = ProviderProfile::findOrFail($id);
+        $profil = ProviderProfile::where('user_id', $id)->firstOrFail();
 
         abort_if(
             $profil->verification_status === ProviderProfile::STATUS_DISETUJUI,
@@ -80,7 +80,7 @@ class VerifikasiAdminController extends Controller
         ]);
 
         $profil = DB::transaction(function () use ($request, $id, $data) {
-            $profil = ProviderProfile::lockForUpdate()->findOrFail($id);
+            $profil = ProviderProfile::lockForUpdate()->where('user_id', $id)->firstOrFail();
 
             abort_if(
                 $profil->verification_status === ProviderProfile::STATUS_DISETUJUI,
@@ -112,7 +112,7 @@ class VerifikasiAdminController extends Controller
     {
         $this->authorize('aksesAdmin');
 
-        $profil = ProviderProfile::findOrFail($id);
+        $profil = ProviderProfile::where('user_id', $id)->firstOrFail();
 
         return response()->json([
             'data' => AuditLog::where('target_type', ProviderProfile::class)
