@@ -11,6 +11,7 @@ use App\Http\Controllers\Api\V1\Katalog\KatalogPublikController;
 use App\Http\Controllers\Api\V1\Katalog\ProfilPenyediaController;
 use App\Http\Controllers\Api\V1\Order\OrderController;
 use App\Http\Controllers\Api\V1\Provider\BukaJasaController;
+use App\Http\Controllers\Api\V1\Provider\LayananPenyediaController;
 use App\Http\Controllers\Api\V1\Provider\PortofolioPenyediaController;
 use App\Http\Controllers\Api\V1\Provider\ProviderController;
 use Illuminate\Support\Facades\Route;
@@ -69,6 +70,12 @@ Route::prefix('v1')->group(function () {
         Route::delete('/provider/portfolio/{karya}', [PortofolioPenyediaController::class, 'hapus']);
         Route::post('/provider/portfolio/{karya}/cover', [PortofolioPenyediaController::class, 'unggahSampul']);
         Route::post('/provider/cover', [PortofolioPenyediaController::class, 'unggahSampulProfil']);
+
+        // Layanan milik sendiri. Hapus = sembunyikan, bukan hapus baris.
+        Route::get('/provider/services', [LayananPenyediaController::class, 'daftar']);
+        Route::post('/provider/services', [LayananPenyediaController::class, 'simpan']);
+        Route::put('/provider/services/{layanan}', [LayananPenyediaController::class, 'ubah']);
+        Route::delete('/provider/services/{layanan}', [LayananPenyediaController::class, 'hapus']);
 
         // ---- admin ----
         Route::prefix('admin')->group(function () {
