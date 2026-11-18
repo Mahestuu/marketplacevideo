@@ -7,6 +7,7 @@ use App\Http\Controllers\Api\V1\Catalog\CatalogController;
 use App\Http\Controllers\Api\V1\Chat\ChatController;
 use App\Http\Controllers\Api\V1\Dispute\DisputeController;
 use App\Http\Controllers\Api\V1\HealthController;
+use App\Http\Controllers\Api\V1\Katalog\KatalogPublikController;
 use App\Http\Controllers\Api\V1\Order\OrderController;
 use App\Http\Controllers\Api\V1\Provider\BukaJasaController;
 use App\Http\Controllers\Api\V1\Provider\ProviderController;
@@ -19,6 +20,11 @@ Route::prefix('v1')->group(function () {
     Route::get('/categories', [CatalogController::class, 'categories']);
     Route::get('/services', [CatalogController::class, 'services']);
     Route::get('/services/{slug}', [CatalogController::class, 'service']);
+
+    // Katalog publik: pohon kategori dan daftar editor. Tanpa auth — halaman
+    // profil yang menuntut login membuat portofolio tidak berguna.
+    Route::get('/categories/{slug}', [KatalogPublikController::class, 'kategori']);
+    Route::get('/providers', [KatalogPublikController::class, 'editor']);
 
     Route::prefix('auth')->group(function () {
         Route::post('/register', [AuthController::class, 'register'])->middleware('throttle:6,1');
