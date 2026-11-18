@@ -21,7 +21,10 @@ class ConversationPolicy
 
     public function kirim(User $user, Conversation $conversation): bool
     {
-        return $this->view($user, $conversation)
-            && $conversation->status === Conversation::AKTIF;
+        // Status `ditutup` adalah penanda arsip, bukan kunci (spec 10.2 u).
+        // Memeriksanya di sini akan membuat percakapan yang diarsipkan command
+        // harian mati permanen — pesan pertama dari pihak mana pun harus
+        // membukanya kembali. Yang menentukan hanya keanggotaan thread.
+        return $this->view($user, $conversation);
     }
 }

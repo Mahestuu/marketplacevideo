@@ -6,6 +6,7 @@ use App\Http\Controllers\Api\V1\Auth\AuthController;
 use App\Http\Controllers\Api\V1\Auth\GoogleAuthController;
 use App\Http\Controllers\Api\V1\Catalog\CatalogController;
 use App\Http\Controllers\Api\V1\Chat\ChatController;
+use App\Http\Controllers\Api\V1\Chat\PesanController;
 use App\Http\Controllers\Api\V1\Dispute\DisputeController;
 use App\Http\Controllers\Api\V1\HealthController;
 use App\Http\Controllers\Api\V1\Katalog\KatalogPublikController;
@@ -54,6 +55,9 @@ Route::prefix('v1')->group(function () {
 
         Route::get('/conversations', [ChatController::class, 'conversations']);
         Route::get('/conversations/{code}', [ChatController::class, 'conversation']);
+        Route::post('/conversations/{code}/messages', [PesanController::class, 'kirim'])
+            ->middleware('throttle:30,1');
+        Route::post('/conversations/{code}/read', [PesanController::class, 'tandaiDibaca']);
         Route::get('/offers', [ChatController::class, 'offers']);
 
         Route::get('/disputes', [DisputeController::class, 'index']);

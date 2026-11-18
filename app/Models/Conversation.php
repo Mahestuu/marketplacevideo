@@ -20,11 +20,22 @@ class Conversation extends Model
     public const AKTIF = 'aktif';
     public const DITUTUP = 'ditutup';
 
-    protected $fillable = ['code', 'customer_id', 'provider_id', 'status', 'last_message_at'];
+    protected $fillable = ['code', 'customer_id', 'provider_id', 'status', 'last_message_at', 'last_message_preview'];
 
     protected function casts(): array
     {
         return ['last_message_at' => 'datetime'];
+    }
+
+    /**
+     * Arsip bukan kunci. Pesan baru dari pihak mana pun membuka kembali thread,
+     * jadi tidak ada percakapan yang mati permanen karena command arsip.
+     */
+    public function aktifkanKembali(): void
+    {
+        if ($this->status === self::DITUTUP) {
+            $this->status = self::AKTIF;
+        }
     }
 
     public function customer(): BelongsTo
