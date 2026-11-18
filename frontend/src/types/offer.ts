@@ -62,4 +62,14 @@ export interface Conversation {
   lastMessage?: Message | null
   unreadCount?: number
   messages?: Message[]
+  /** Pesan dan penawaran dijalin berdasarkan waktu — inilah urutan sebenarnya. */
+  linimasa?: LinimasaItem[]
 }
+
+/**
+ * Satu baris thread. `jenis` menentukan komponen mana yang dirender; `data`
+ * berisi bentuk asli pesan atau penawaran, bukan bentuk seragam.
+ */
+export type LinimasaItem =
+  | { jenis: 'pesan'; id: number; createdAt: string; data: Message }
+  | { jenis: 'penawaran'; id: number; createdAt: string; data: Offer }
