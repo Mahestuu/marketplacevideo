@@ -39,6 +39,17 @@ class OrderPolicy
         return $this->konfirmasiPembayaran($user, $order);
     }
 
+    /**
+     * Hanya customer pemilik order yang mentransfer. Editor yang mengunggah
+     * bukti berarti ia mengonfirmasi pembayarannya sendiri — persis celah yang
+     * ingin ditutup oleh pemisahan peran ini.
+     */
+    public function unggahBukti(User $user, Order $order): bool
+    {
+        return $order->customer_id === $user->id
+            && in_array($order->status, [Order::MENUNGGU_PEMBAYARAN, Order::MENUNGGU_KONFIRMASI], true);
+    }
+
     public function kirimHasil(User $user, Order $order): bool
     {
         return $order->provider_id === $user->id

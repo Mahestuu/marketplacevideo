@@ -14,6 +14,7 @@ use App\Http\Controllers\Api\V1\HealthController;
 use App\Http\Controllers\Api\V1\Katalog\KatalogPublikController;
 use App\Http\Controllers\Api\V1\Katalog\ProfilPenyediaController;
 use App\Http\Controllers\Api\V1\Order\OrderController;
+use App\Http\Controllers\Api\V1\Order\PembayaranController;
 use App\Http\Controllers\Api\V1\Provider\BukaJasaController;
 use App\Http\Controllers\Api\V1\Provider\LayananPenyediaController;
 use App\Http\Controllers\Api\V1\Provider\PortofolioPenyediaController;
@@ -54,6 +55,10 @@ Route::prefix('v1')->group(function () {
     Route::middleware('auth')->group(function () {
         Route::get('/orders', [OrderController::class, 'index']);
         Route::get('/orders/{code}', [OrderController::class, 'show']);
+        Route::post('/orders/{code}/payments', [PembayaranController::class, 'unggah']);
+        Route::post('/orders/{code}/confirm', [PembayaranController::class, 'konfirmasi']);
+        Route::post('/orders/{code}/reject-payment', [PembayaranController::class, 'tolak']);
+        Route::get('/orders/{code}/payments/{id}/proof', [PembayaranController::class, 'bukti']);
 
         Route::get('/conversations', [ChatController::class, 'conversations']);
         Route::get('/conversations/{code}', [ChatController::class, 'conversation']);

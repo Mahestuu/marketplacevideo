@@ -113,6 +113,21 @@ class Order extends Model
         return $q->whereIn('status', self::AKTIF);
     }
 
+    /**
+     * Total pembayaran yang sudah dikonfirmasi editor. Angka inilah yang
+     * menentukan order boleh masuk dikerjakan, bukan nominal yang diunggah.
+     */
+    public function totalTerkonfirmasi(): int
+    {
+        return (int) $this->payments()->whereNotNull('confirmed_at')->sum('amount');
+    }
+
+    /** Sisa tagihan setelah pembayaran terkonfirmasi. Tidak pernah negatif. */
+    public function sisaTagihan(): int
+    {
+        return max(0, (int) $this->price - $this->totalTerkonfirmasi());
+    }
+
     /** Terlambat = lewat tenggat dan masih dikerjakan. Tidak membatalkan apa pun. */
     public function scopeTerlambat(Builder $q): Builder
     {

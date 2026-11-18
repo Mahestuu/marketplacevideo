@@ -47,6 +47,17 @@ return [
             'report' => false,
         ],
 
+        // Bukti transfer dan berkas sengketa. Tidak pernah disajikan sebagai URL
+        // publik: berkas ini memuat nama pengirim, bank, dan nominal. Aksesnya
+        // lewat controller yang memeriksa kepemilikan order.
+        'privat' => [
+            'driver' => 'local',
+            'root' => storage_path('app/privat'),
+            'serve' => false,
+            'throw' => false,
+            'report' => false,
+        ],
+
         's3' => [
             'driver' => 's3',
             'key' => env('AWS_ACCESS_KEY_ID'),
