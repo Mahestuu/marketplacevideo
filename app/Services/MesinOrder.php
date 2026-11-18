@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Models\Offer;
 use App\Models\Order;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
@@ -86,6 +87,17 @@ class MesinOrder
             }
 
             $terkunci->save();
+
+            // Order selesai atau batal berarti percakapan tidak lagi menunggu
+            // jawaban apa pun. Penawaran yang masih terbuka akan tampil dengan
+            // tombol "Terima" di thread yang transaksinya sudah tuntas — dan
+            // satu klik di sana membentuk order kedua dari kesepakatan yang
+            // sama.
+            if (in_array($ke, [Order::SELESAI, Order::DIBATALKAN], true)) {
+                $terkunci->conversation?->offers()
+                    ->where('status', Offer::TERKIRIM)
+                    ->update(['status' => Offer::DITUTUP]);
+            }
 
             $terkunci->events()->create([
                 'from_status' => $pertama ? null : $dari,
