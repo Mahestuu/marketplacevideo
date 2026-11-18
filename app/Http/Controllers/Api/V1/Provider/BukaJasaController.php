@@ -25,6 +25,15 @@ class BukaJasaController extends Controller
             return response()->json(['message' => 'Anda sudah membuka jasa.'], 409);
         }
 
+        // Buka jasa hanya untuk akun yang mendaftar sebagai pembuat jasa.
+        // Tanpa gerbang ini, pelanggan bisa menjadi editor lewat satu tombol
+        // di dasbornya — dan dasbor pelanggan dipenuhi ajakan yang salah.
+        if (! $user->pembuatJasa()) {
+            return response()->json([
+                'message' => 'Akun ini terdaftar sebagai pelanggan. Daftar akun baru lewat tab "Saya pembuat jasa" untuk mulai menawarkan jasa.',
+            ], 403);
+        }
+
         $profil = ProviderProfile::create([
             'user_id' => $user->id,
             'username' => $this->usernameUnik($request->string('displayName')->value()),

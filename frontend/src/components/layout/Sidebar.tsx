@@ -124,30 +124,18 @@ export function Sidebar({ peran, statusVerifikasi, punyaProfilJasa, onNavigasi }
         onNavigasi={onNavigasi}
       />
 
-      {/* Kelompok jasa hanya muncul bila profilnya ada. Pelanggan murni yang
-          melihat menu "Layanan saya" akan mengira dirinya sudah terdaftar
-          sebagai editor padahal belum membuka jasa sama sekali. */}
-      {punyaProfilJasa ? (
+      {/* Kelompok jasa hanya muncul bila profilnya ada. Akun pelanggan tidak
+          diberi pintu menjadi editor sama sekali: niat akun dicatat saat
+          mendaftar, jadi yang ingin berjualan memakai tab "Saya pembuat jasa"
+          di halaman daftar. Tombol di dasbor pelanggan hanya membuat orang
+          mengira dirinya setengah terdaftar. */}
+      {punyaProfilJasa && (
         <Kelompok
           judul="Sebagai pembuat jasa"
           menu={menuPenyediaDenganLencana}
           akar="/penyedia/dashboard"
           onNavigasi={onNavigasi}
         />
-      ) : (
-        <div className="flex flex-col gap-0.5">
-          <p className="mt-2 mb-1 px-2.5 text-[10px] font-semibold tracking-[0.06em] text-teks-samar uppercase">
-            Untuk pembuat jasa
-          </p>
-          <NavLink
-            to="/penyedia/buka"
-            onClick={onNavigasi}
-            className="flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-[13px] font-medium text-teks-kedua transition-colors duration-200 hover:bg-teks/[0.04] hover:text-teks"
-          >
-            <Briefcase size={15} aria-hidden className="shrink-0" />
-            <span className="min-w-0 flex-1 truncate">Buka jasa</span>
-          </NavLink>
-        </div>
       )}
 
       <p className="mono mt-auto px-2.5 pt-3 text-[10px] leading-relaxed text-teks-samar">

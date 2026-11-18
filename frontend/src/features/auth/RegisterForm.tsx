@@ -53,6 +53,9 @@ export function RegisterForm({ peran = 'customer', onSuccess }: Props) {
         email: nilai.email,
         password: nilai.password,
         password_confirmation: nilai.passwordConfirmation,
+        // Niat akun dicatat saat mendaftar. Server memetakan ini ke
+        // `account_type`; pelanggan tidak bisa menjadi editor belakangan.
+        accountType: peran === 'penyedia' ? 'provider' : 'customer',
       })
       onSuccess?.(pengguna)
     } catch (e) {

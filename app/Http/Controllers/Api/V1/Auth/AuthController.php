@@ -28,6 +28,11 @@ class AuthController extends Controller
             'password' => Hash::make($data['password']),
             // Peran TIDAK PERNAH dibaca dari masukan. Pendaftaran selalu user biasa.
             'role' => User::ROLE_USER,
+            // Niatnya dibaca dari tab yang dipilih: "Saya pembuat jasa" atau
+            // "Saya pemesan". Bukan dari masukan bebas — hanya dua nilai sah.
+            'account_type' => $request->input('accountType') === 'provider'
+                ? User::TIPE_PROVIDER
+                : User::TIPE_CUSTOMER,
             'status' => User::STATUS_AKTIF,
             'email_verified_at' => now(),
         ]);
@@ -111,6 +116,7 @@ class AuthController extends Controller
             'email' => $user->email,
             'role' => $user->role,
             'status' => $user->status,
+            'accountType' => $user->account_type,
             'avatarUrl' => $user->avatar,
             'phone' => $user->phone,
             'inisial' => $user->inisial,

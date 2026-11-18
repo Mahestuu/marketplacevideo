@@ -51,6 +51,8 @@ export interface PenggunaMasuk {
   phone: string | null
   inisial: string
   bisaJual: boolean
+  /** Niat akun saat mendaftar. Pelanggan tidak bisa membuka jasa. */
+  accountType: 'customer' | 'provider'
   providerProfile: ProviderProfileRingkas | null
 }
 

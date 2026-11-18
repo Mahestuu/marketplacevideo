@@ -1,5 +1,4 @@
-import { ArrowRight, Bell, ClipboardList } from 'lucide-react'
-import { Link } from 'react-router'
+import { Bell, ClipboardList } from 'lucide-react'
 import { ShellSesi } from '@/components/layout/ShellSesi'
 import { Card } from '@/components/ui/Card'
 import { ActiveOrders } from '@/features/customer/ActiveOrders'
@@ -73,22 +72,6 @@ export function CustomerDashboardPage() {
           )}
         </Card>
 
-        {!pengguna?.providerProfile && (
-          <Card className="p-4">
-            <h3 className="text-[13px] font-bold text-teks">Ingin menawarkan jasa?</h3>
-            <p className="mt-1 text-[12.5px] leading-relaxed text-teks-kedua">
-              Buka profil editor, pasang karya, lalu tampil di katalog. Verifikasi diperiksa
-              terpisah dan hanya dibutuhkan untuk menerima order.
-            </p>
-            <Link
-              to="/penyedia/buka"
-              className="mt-3 inline-flex min-h-10 items-center gap-1.5 rounded-xl bg-utama px-4 text-sm font-semibold text-white dark:bg-cyan dark:text-slate-950"
-            >
-              Buka jasa
-              <ArrowRight size={14} aria-hidden />
-            </Link>
-          </Card>
-        )}
       </div>
     </ShellSesi>
   )

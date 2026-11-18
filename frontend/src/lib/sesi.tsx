@@ -11,7 +11,13 @@ interface NilaiSesi {
   pengguna: PenggunaMasuk | null
   memuat: boolean
   masuk: (email: string, password: string) => Promise<PenggunaMasuk>
-  daftar: (data: { name: string; email: string; password: string; password_confirmation: string }) => Promise<PenggunaMasuk>
+  daftar: (data: {
+    name: string
+    email: string
+    password: string
+    password_confirmation: string
+    accountType?: 'customer' | 'provider'
+  }) => Promise<PenggunaMasuk>
   keluar: () => Promise<void>
   galat: ApiError | null
 }
@@ -44,8 +50,13 @@ export function PenyediaSesi({ children }: { children: ReactNode }) {
   })
 
   const daftarMut = useMutation({
-    mutationFn: (v: { name: string; email: string; password: string; password_confirmation: string }) =>
-      api<JawabanAuth>('/api/v1/auth/register', { body: v }),
+    mutationFn: (v: {
+      name: string
+      email: string
+      password: string
+      password_confirmation: string
+      accountType?: 'customer' | 'provider'
+    }) => api<JawabanAuth>('/api/v1/auth/register', { body: v }),
     onSuccess: (res) => qc.setQueryData(['sesi'], res.user),
   })
 

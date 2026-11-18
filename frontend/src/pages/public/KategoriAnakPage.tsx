@@ -110,10 +110,10 @@ export function KategoriAnakPage() {
           aksi={
             tab === 'semua' ? (
               <Link
-                to="/penyedia/buka"
+                to="/daftar?peran=penyedia"
                 className="inline-flex min-h-10 items-center rounded-xl bg-utama px-4 text-sm font-semibold text-white dark:bg-cyan dark:text-slate-950"
               >
-                Jadi editor pertama
+                Daftar sebagai editor
               </Link>
             ) : (
               <button

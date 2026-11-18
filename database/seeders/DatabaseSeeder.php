@@ -59,12 +59,20 @@ class DatabaseSeeder extends Seeder
         ];
 
         foreach ($daftar as [$kode, $nama, $email, $peran, $status, $hari]) {
+            // Akun yang punya profil jasa adalah pembuat jasa; sisanya pelanggan.
+            // Ditentukan dari kode, bukan dari isi tabel, supaya seeder tetap
+            // idempoten tanpa membaca ulang hasilnya sendiri.
+            $tipe = in_array($kode, ['u-3', 'u-4', 'u-5', 'u-6', 'u-7'], true)
+                ? User::TIPE_PROVIDER
+                : User::TIPE_CUSTOMER;
+
             User::updateOrCreate(
                 ['email' => $email],
                 [
                     'name' => $nama,
                     'password' => $kode === 'u-9' ? null : $hash,
                     'role' => $peran,
+                    'account_type' => $tipe,
                     'status' => $status,
                     'email_verified_at' => now()->subDays($hari),
                     'created_at' => now()->subDays($hari),

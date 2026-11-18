@@ -20,8 +20,17 @@ class User extends Authenticatable
     public const STATUS_TERTUNDA = 'tertunda';
     public const STATUS_DITANGGUHKAN = 'ditangguhkan';
 
+    /**
+     * Niat akun, dicatat saat mendaftar. Berbeda dari `role`: `role` soal hak
+     * akses (user/admin), `account_type` soal apa yang orang ini datang untuk
+     * lakukan. Pelanggan yang ingin berjualan mendaftar ulang lewat tab
+     * "Saya pembuat jasa" — bukan menekan tombol di dasbor pelanggan.
+     */
+    public const TIPE_CUSTOMER = 'customer';
+    public const TIPE_PROVIDER = 'provider';
+
     protected $fillable = [
-        'name', 'email', 'password', 'role', 'google_id', 'avatar',
+        'name', 'email', 'password', 'role', 'account_type', 'google_id', 'avatar',
         'phone', 'status', 'email_verified_at', 'last_seen_at',
     ];
 
@@ -95,6 +104,12 @@ class User extends Authenticatable
         $status = $this->providerProfile?->verification_status;
 
         return $status !== null && $status !== ProviderProfile::STATUS_DITOLAK;
+    }
+
+    /** Akun ini mendaftar sebagai pembuat jasa, bukan pelanggan. */
+    public function pembuatJasa(): bool
+    {
+        return $this->account_type === self::TIPE_PROVIDER;
     }
 
     public function getInisialAttribute(): string

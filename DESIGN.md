@@ -123,3 +123,12 @@ Satu baris per keputusan, sesuai R-31.
 - **Tombol simpan pengaturan mati sampai nilainya berubah.** Tombol hidup yang menyimpan nilai yang sama menulis baris audit palsu — jejak yang berbohong tentang apa yang terjadi.
 - **Alasan keputusan sengketa minimum 20 karakter, bukan 10.** Keputusan ini memindahkan uang dan status order; alasan yang terlalu pendek tidak bisa dipakai saat banding.
 - **Hanya nilai pengaturan yang benar-benar dibaca kode yang di-seed.** Baris pengaturan yang tidak pernah dibaca siapa pun mengisi tabel dan menipu admin yang mengira mengubahnya berpengaruh.
+
+## Tipe akun — pelanggan dan pembuat jasa
+
+- **Niat akun dicatat saat mendaftar (`users.account_type`), bukan ditebak dari ada tidaknya profil jasa.** Tombol "Buka jasa" di dasbor pelanggan membuat orang mengira dirinya setengah terdaftar; yang ingin berjualan memakai tab "Saya pembuat jasa" di halaman daftar.
+- **`role` dan `account_type` memikul beban berbeda.** `role` soal hak akses (user/admin/super_admin); `account_type` soal apa yang orang datang untuk lakukan. Menggabungkannya berarti setiap pelanggan membawa izin jual yang tidak pernah dipakai.
+- **Dasbor pelanggan tidak memuat satu pun pintu menjadi editor.** Bukan sekadar menyembunyikan tombol: server menolak `POST /provider/profile` dengan 403 untuk akun pelanggan, supaya jalan pintas lewat API juga tertutup.
+- **Ajakan di katalog publik mengantar ke `/daftar?peran=penyedia`, bukan ke `/penyedia/buka`.** Pengunjung yang belum punya akun tidak bisa "membuka jasa" — yang dia butuhkan adalah formulir daftar.
+- **`accountType` hanya dua nilai sah; selain `provider` jatuh ke `customer`.** Masukan bebas tidak boleh membuka jalan menjadi editor, sama seperti `role` yang tidak pernah dibaca dari masukan.
+- **Seeder menetapkan tipe dari kode akun, bukan dari isi tabel.** Idempoten tanpa membaca ulang hasilnya sendiri; akun yang sudah punya profil jasa tetap dicap pembuat jasa oleh migrasi.

@@ -13,7 +13,8 @@ class BukaJasaTest extends TestCase
 
     private function masuk(): User
     {
-        $u = User::factory()->create();
+        // Buka jasa hanya untuk akun yang mendaftar sebagai pembuat jasa.
+        $u = User::factory()->create(['account_type' => User::TIPE_PROVIDER]);
         $this->actingAs($u);
 
         return $u;

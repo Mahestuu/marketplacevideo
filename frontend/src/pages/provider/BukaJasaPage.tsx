@@ -37,6 +37,7 @@ export function BukaJasaPage() {
   const [sampul, setSampul] = useState<File | null>(null)
 
   const sudahPunya = Boolean(pengguna?.providerProfile)
+  const pembuatJasa = pengguna?.accountType === 'provider'
 
   const {
     register,
@@ -83,6 +84,26 @@ export function BukaJasaPage() {
           <p className="mt-1 text-sm text-teks-kedua">
             Profil editor hanya bisa dibuat sekali. Kelola karya dan layanan dari menu penyedia.
           </p>
+        </Card>
+      ) : !pembuatJasa ? (
+        // Akun pelanggan tidak bisa menjadi editor belakangan. Server juga
+        // menolak dengan 403, jadi halaman ini tidak menawarkan formulir yang
+        // pasti gagal saat dikirim.
+        <Card className="max-w-xl p-5">
+          <p className="text-[15px] font-semibold text-teks">
+            Akun ini terdaftar sebagai pelanggan.
+          </p>
+          <p className="mt-1 text-sm leading-relaxed text-teks-kedua">
+            Jasa hanya bisa dibuka dari akun yang mendaftar lewat tab{' '}
+            <span className="font-semibold text-teks">Saya pembuat jasa</span>. Daftar akun baru
+            dengan email lain untuk mulai menawarkan jasa — akun ini tetap bisa dipakai memesan.
+          </p>
+          <a
+            href="/daftar?peran=penyedia"
+            className="mt-3 inline-flex min-h-10 items-center rounded-xl bg-utama px-4 text-sm font-semibold text-white dark:bg-cyan dark:text-slate-950"
+          >
+            Daftar sebagai pembuat jasa
+          </a>
         </Card>
       ) : (
         <div className="max-w-xl">

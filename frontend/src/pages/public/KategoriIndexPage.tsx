@@ -88,11 +88,14 @@ export function KategoriIndexPage() {
             Pasang karya dan layanan supaya customer bisa menemukan Anda.
           </p>
         </div>
+        {/* Niat akun dicatat saat mendaftar, jadi ajakan ini mengantar ke
+            formulir daftar tab pembuat jasa — bukan ke halaman buka jasa yang
+            menuntut akun pembuat jasa lebih dulu. */}
         <Link
-          to="/penyedia/buka"
+          to="/daftar?peran=penyedia"
           className="inline-flex min-h-10 items-center rounded-xl bg-utama px-4 text-sm font-semibold text-white transition-colors hover:bg-utama/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-utama dark:bg-cyan dark:text-slate-950"
         >
-          Buka jasa
+          Daftar sebagai editor
         </Link>
       </Card>
     </div>
