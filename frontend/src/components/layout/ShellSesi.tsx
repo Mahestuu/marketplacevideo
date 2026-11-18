@@ -69,6 +69,8 @@ export function ShellSesi({
         }}
         statusVerifikasi={pengguna.providerProfile?.verificationStatus ?? null}
         punyaProfilJasa={Boolean(pengguna.providerProfile)}
+
+        tipeAkun={pengguna.accountType}
       >
         <Card className="p-4">
           <EmptyState
@@ -101,6 +103,8 @@ export function ShellSesi({
       }}
       statusVerifikasi={pengguna.providerProfile?.verificationStatus ?? null}
       punyaProfilJasa={Boolean(pengguna.providerProfile)}
+
+      tipeAkun={pengguna.accountType}
     >
       {children}
     </AppShell>

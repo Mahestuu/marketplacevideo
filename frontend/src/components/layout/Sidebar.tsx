@@ -38,6 +38,7 @@ const menuPelanggan: Menu[] = [
 
 const menuPenyedia: Menu[] = [
   { to: '/penyedia/dashboard', label: 'Ringkasan', Ikon: LayoutDashboard },
+  { to: '/pesan', label: 'Percakapan', Ikon: MessageSquare },
   { to: '/penyedia/layanan', label: 'Layanan saya', Ikon: Briefcase },
   { to: '/penyedia/portofolio', label: 'Portofolio', Ikon: Images },
   { to: '/penyedia/verifikasi', label: 'Verifikasi', Ikon: ShieldCheck },
@@ -49,6 +50,12 @@ interface Props {
   statusVerifikasi?: string | null
   /** Ada tidaknya profil jasa. Menentukan kelompok menu mana yang muncul. */
   punyaProfilJasa?: boolean
+  /**
+   * Niat akun saat mendaftar. Sidebar dirender dari ini, bukan dari `peran`:
+   * `role` selalu `user` untuk pelanggan maupun pembuat jasa, jadi memakai
+   * `role` membuat kedua jenis akun melihat menu yang sama persis.
+   */
+  tipeAkun?: 'customer' | 'provider'
   onNavigasi?: () => void
 }
 
@@ -98,13 +105,24 @@ function Kelompok({
   )
 }
 
-export function Sidebar({ peran, statusVerifikasi, punyaProfilJasa, onNavigasi }: Props) {
+export function Sidebar({
+  peran,
+  statusVerifikasi,
+  punyaProfilJasa,
+  tipeAkun,
+  onNavigasi,
+}: Props) {
   const menu = menuAdmin.filter((m) => !m.hanyaSuperAdmin || peran === 'super_admin')
   const perluVerifikasi = statusVerifikasi !== 'disetujui'
 
   const menuPenyediaDenganLencana = menuPenyedia.map((m) =>
     m.to === '/penyedia/verifikasi' && perluVerifikasi ? { ...m, lencana: 'Perlu' } : m,
   )
+
+  // Penjual = akun yang mendaftar sebagai pembuat jasa ATAU yang sudah punya
+  // profil jasa. Pemeriksaan profil menampung akun lama yang dibuat sebelum
+  // tipe akun dicatat.
+  const penjual = tipeAkun === 'provider' || punyaProfilJasa === true
 
   return (
     <nav aria-label="Menu dasbor" className="flex h-full flex-col gap-1 overflow-y-auto p-3">
@@ -117,31 +135,29 @@ export function Sidebar({ peran, statusVerifikasi, punyaProfilJasa, onNavigasi }
         />
       )}
 
-      <Kelompok
-        judul="Sebagai pelanggan"
-        menu={menuPelanggan}
-        akar="/dashboard"
-        onNavigasi={onNavigasi}
-      />
-
-      {/* Kelompok jasa hanya muncul bila profilnya ada. Akun pelanggan tidak
-          diberi pintu menjadi editor sama sekali: niat akun dicatat saat
-          mendaftar, jadi yang ingin berjualan memakai tab "Saya pembuat jasa"
-          di halaman daftar. Tombol di dasbor pelanggan hanya membuat orang
-          mengira dirinya setengah terdaftar. */}
-      {punyaProfilJasa && (
+      {/* Satu kelompok saja, ditentukan tipe akun. Sebelumnya kelompok pelanggan
+          selalu dirender, jadi akun pembuat jasa melihat dua kelompok sekaligus
+          dan sidebar kedua jenis akun terlihat sama. */}
+      {penjual ? (
         <Kelompok
           judul="Sebagai pembuat jasa"
           menu={menuPenyediaDenganLencana}
           akar="/penyedia/dashboard"
           onNavigasi={onNavigasi}
         />
+      ) : (
+        <Kelompok
+          judul="Sebagai pelanggan"
+          menu={menuPelanggan}
+          akar="/dashboard"
+          onNavigasi={onNavigasi}
+        />
       )}
 
       <p className="mono mt-auto px-2.5 pt-3 text-[10px] leading-relaxed text-teks-samar">
-        Gelombang 2
+        {penjual ? 'Akun pembuat jasa' : 'Akun pelanggan'}
         <br />
-        API nyata
+        Gelombang 2 · API nyata
       </p>
     </nav>
   )

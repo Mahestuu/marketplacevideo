@@ -4,13 +4,19 @@ import { MemoryRouter } from 'react-router'
 import { Sidebar } from '@/components/layout/Sidebar'
 import type { Role } from '@/types'
 
-const renderSidebar = (peran: Role, statusVerifikasi?: string | null, punyaProfilJasa = true) =>
+const renderSidebar = (
+  peran: Role,
+  statusVerifikasi?: string | null,
+  punyaProfilJasa = true,
+  tipeAkun?: 'customer' | 'provider',
+) =>
   render(
     <MemoryRouter>
       <Sidebar
         peran={peran}
         statusVerifikasi={statusVerifikasi}
         punyaProfilJasa={punyaProfilJasa}
+        tipeAkun={tipeAkun}
       />
     </MemoryRouter>,
   )
@@ -59,6 +65,35 @@ describe('Sidebar', () => {
     expect(screen.queryByRole('link', { name: /Buka jasa/ })).toBeNull()
     expect(screen.queryByText(/Untuk pembuat jasa/)).toBeNull()
     expect(screen.getByRole('link', { name: /Percakapan/ })).toBeInTheDocument()
+  })
+
+  it('sidebar pelanggan dan pembuat jasa berbeda isinya', () => {
+    const { unmount } = renderSidebar('user', null, false, 'customer')
+    expect(screen.getByRole('link', { name: /Ringkasan/ })).toHaveAttribute('href', '/dashboard')
+    expect(screen.getByRole('link', { name: /Percakapan/ })).toBeInTheDocument()
+    // Pelanggan tidak melihat satu pun menu jual.
+    for (const label of [/Layanan saya/, /Portofolio/, /Verifikasi/]) {
+      expect(screen.queryByRole('link', { name: label })).toBeNull()
+    }
+    unmount()
+
+    renderSidebar('user', 'disetujui', true, 'provider')
+    expect(screen.getByRole('link', { name: /Ringkasan/ })).toHaveAttribute(
+      'href',
+      '/penyedia/dashboard',
+    )
+    for (const label of [/Layanan saya/, /Portofolio/, /Verifikasi/]) {
+      expect(screen.getByRole('link', { name: label })).toBeInTheDocument()
+    }
+    // Percakapan ada di kedua menu, tapi tujuannya tetap sama — editor
+    // menerima penawaran lewat thread yang sama dengan pelanggan.
+    expect(screen.getByRole('link', { name: /Percakapan/ })).toBeInTheDocument()
+  })
+
+  it('hanya satu kelompok menu yang dirender, bukan dua sekaligus', () => {
+    renderSidebar('user', 'disetujui', true, 'provider')
+    expect(screen.queryByText('Sebagai pelanggan')).toBeNull()
+    expect(screen.getByText('Sebagai pembuat jasa')).toBeInTheDocument()
   })
 
   it('lencana Perlu muncul saat verifikasi belum disetujui', () => {

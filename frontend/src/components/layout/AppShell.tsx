@@ -12,6 +12,8 @@ interface Props {
   statusVerifikasi?: string | null
   /** Ada tidaknya profil jasa; menentukan menu mana yang muncul. */
   punyaProfilJasa?: boolean
+  /** Tipe akun saat mendaftar; menentukan menu mana yang dirender. */
+  tipeAkun?: 'customer' | 'provider'
   children: ReactNode
 }
 
@@ -21,6 +23,7 @@ export function AppShell({
   user,
   statusVerifikasi,
   punyaProfilJasa,
+  tipeAkun,
   children,
 }: Props) {
   const [laciBuka, setLaciBuka] = useState(false)
@@ -43,6 +46,7 @@ export function AppShell({
             peran={peran}
             statusVerifikasi={statusVerifikasi}
             punyaProfilJasa={punyaProfilJasa}
+            tipeAkun={tipeAkun}
           />
         </div>
       </aside>
@@ -72,6 +76,7 @@ export function AppShell({
               peran={peran}
               statusVerifikasi={statusVerifikasi}
               punyaProfilJasa={punyaProfilJasa}
+              tipeAkun={tipeAkun}
               onNavigasi={() => setLaciBuka(false)}
             />
           </div>

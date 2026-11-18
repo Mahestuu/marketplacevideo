@@ -132,3 +132,11 @@ Satu baris per keputusan, sesuai R-31.
 - **Ajakan di katalog publik mengantar ke `/daftar?peran=penyedia`, bukan ke `/penyedia/buka`.** Pengunjung yang belum punya akun tidak bisa "membuka jasa" — yang dia butuhkan adalah formulir daftar.
 - **`accountType` hanya dua nilai sah; selain `provider` jatuh ke `customer`.** Masukan bebas tidak boleh membuka jalan menjadi editor, sama seperti `role` yang tidak pernah dibaca dari masukan.
 - **Seeder menetapkan tipe dari kode akun, bukan dari isi tabel.** Idempoten tanpa membaca ulang hasilnya sendiri; akun yang sudah punya profil jasa tetap dicap pembuat jasa oleh migrasi.
+
+## Sidebar — dua akun, dua bentuk
+
+- **Satu kelompok menu, bukan dua.** Sebelumnya kelompok "Sebagai pelanggan" selalu dirender dan kelompok jasa ditambahkan di bawahnya, jadi akun pembuat jasa melihat lima menu sekaligus dan sidebar kedua jenis akun terlihat sama. Sekarang dipilih salah satu berdasarkan tipe akun.
+- **Tipe akun datang dari sesi, bukan dari `role`.** `role` selalu `user` untuk pelanggan maupun pembuat jasa; memakainya untuk memilih menu membuat kedua sidebar identik.
+- **Akun lama yang sudah punya profil jasa tetap dianggap penjual.** Tipe akun baru dicatat pada migrasi ini, jadi akun yang dibuat sebelumnya tidak boleh tiba-tiba kehilangan menunya.
+- **"Percakapan" ada di kedua menu.** Penawaran dan negosiasi berjalan di thread yang sama untuk kedua pihak; menyembunyikannya dari penjual berarti dia tidak punya jalan membalas.
+- **Kaki sidebar menyebut jenis akun.** Satu baris teks yang menjawab "kenapa menu saya berbeda" tanpa perlu membuka halaman pengaturan.
