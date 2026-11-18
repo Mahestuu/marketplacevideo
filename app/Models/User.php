@@ -89,7 +89,12 @@ class User extends Authenticatable
     /** Bisa berjualan hanya bila punya profil penyedia DAN sudah disetujui. */
     public function bisaJual(): bool
     {
-        return $this->providerProfile?->verification_status === 'disetujui';
+        // Editor boleh memasang karya dan layanan sejak profilnya dibuat.
+        // Verifikasi adalah syarat MENERIMA order, bukan syarat memasang —
+        // kalau tidak, katalog kosong sampai Gelombang 5 selesai.
+        $status = $this->providerProfile?->verification_status;
+
+        return $status !== null && $status !== ProviderProfile::STATUS_DITOLAK;
     }
 
     public function getInisialAttribute(): string

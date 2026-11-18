@@ -151,7 +151,9 @@ class SeederTest extends TestCase
 
         $this->assertSame(ProviderProfile::STATUS_MENUNGGU, $profil->verification_status);
         $this->assertNull($profil->verified_at);
-        $this->assertFalse($ayu->bisaJual());
+        // Boleh memasang layanan & karya selama belum ditolak — verifikasi
+        // adalah syarat menerima order, bukan syarat memasang (Gelombang 3).
+        $this->assertTrue($ayu->bisaJual());
     }
 
     public function test_penyedia_disetujui_bisa_jual(): void

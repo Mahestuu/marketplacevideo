@@ -8,6 +8,7 @@ use App\Http\Controllers\Api\V1\Chat\ChatController;
 use App\Http\Controllers\Api\V1\Dispute\DisputeController;
 use App\Http\Controllers\Api\V1\HealthController;
 use App\Http\Controllers\Api\V1\Order\OrderController;
+use App\Http\Controllers\Api\V1\Provider\BukaJasaController;
 use App\Http\Controllers\Api\V1\Provider\ProviderController;
 use Illuminate\Support\Facades\Route;
 
@@ -45,6 +46,11 @@ Route::prefix('v1')->group(function () {
 
         Route::get('/disputes', [DisputeController::class, 'index']);
         Route::get('/provider/summary', [ProviderController::class, 'summary']);
+
+        // Mengubah user biasa menjadi editor. Profil tidak dibuat saat daftar:
+        // sebagian besar pengguna adalah customer, dan profil kosong mengotori
+        // katalog.
+        Route::post('/provider/profile', [BukaJasaController::class, 'simpan']);
 
         // ---- admin ----
         Route::prefix('admin')->group(function () {
