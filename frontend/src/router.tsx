@@ -5,6 +5,10 @@ import { LoginPage } from '@/pages/public/LoginPage'
 import { RegisterPage } from '@/pages/public/RegisterPage'
 import { NotFoundPage } from '@/pages/public/NotFoundPage'
 import { PlaceholderPage } from '@/pages/public/PlaceholderPage'
+import { KategoriIndexPage } from '@/pages/public/KategoriIndexPage'
+import { KategoriIndukPage } from '@/pages/public/KategoriIndukPage'
+import { KategoriAnakPage } from '@/pages/public/KategoriAnakPage'
+import { ProfilEditorPage } from '@/pages/public/ProfilEditorPage'
 
 /**
  * Dasbor admin dipecah jadi chunk sendiri. Pengunjung beranda tidak perlu
@@ -102,13 +106,19 @@ export const router = createBrowserRouter([
       },
       {
         path: 'kategori',
-        element: (
-          <PlaceholderPage
-            gelombang="Gelombang 3"
-            judul="Jelajahi kategori"
-            keterangan="Daftar layanan dengan penyaring kategori dua tingkat akan muncul di sini."
-          />
-        ),
+        element: <KategoriIndexPage />,
+      },
+      {
+        path: 'kategori/:induk',
+        element: <KategoriIndukPage />,
+      },
+      {
+        path: 'kategori/:induk/:anak',
+        element: <KategoriAnakPage />,
+      },
+      {
+        path: 'penyedia/:username',
+        element: <ProfilEditorPage />,
       },
       { path: '*', element: <NotFoundPage /> },
     ],
