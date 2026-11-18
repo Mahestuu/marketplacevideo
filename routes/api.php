@@ -8,6 +8,7 @@ use App\Http\Controllers\Api\V1\Chat\ChatController;
 use App\Http\Controllers\Api\V1\Dispute\DisputeController;
 use App\Http\Controllers\Api\V1\HealthController;
 use App\Http\Controllers\Api\V1\Katalog\KatalogPublikController;
+use App\Http\Controllers\Api\V1\Katalog\ProfilPenyediaController;
 use App\Http\Controllers\Api\V1\Order\OrderController;
 use App\Http\Controllers\Api\V1\Provider\BukaJasaController;
 use App\Http\Controllers\Api\V1\Provider\ProviderController;
@@ -25,6 +26,8 @@ Route::prefix('v1')->group(function () {
     // profil yang menuntut login membuat portofolio tidak berguna.
     Route::get('/categories/{slug}', [KatalogPublikController::class, 'kategori']);
     Route::get('/providers', [KatalogPublikController::class, 'editor']);
+    Route::get('/providers/{username}', [ProfilPenyediaController::class, 'tampil']);
+    Route::get('/providers/{username}/portfolio', [ProfilPenyediaController::class, 'portofolio']);
 
     Route::prefix('auth')->group(function () {
         Route::post('/register', [AuthController::class, 'register'])->middleware('throttle:6,1');
