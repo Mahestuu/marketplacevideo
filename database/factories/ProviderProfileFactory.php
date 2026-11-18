@@ -15,6 +15,7 @@ class ProviderProfileFactory extends Factory
     {
         return [
             'user_id' => User::factory(),
+            'username' => fake()->unique()->slug(3),
             'display_name' => fake('id_ID')->firstName().' Edit',
             'bio' => fake('id_ID')->sentence(12),
             'skills' => ['Premiere Pro', 'CapCut'],
@@ -44,6 +45,14 @@ class ProviderProfileFactory extends Factory
         return $this->state(fn () => [
             'verification_status' => ProviderProfile::STATUS_DITOLAK,
             'verification_note' => 'Dokumen tidak terbaca. Silakan ajukan ulang.',
+            'verified_at' => null,
+        ]);
+    }
+
+    public function belumDiajukan(): static
+    {
+        return $this->state(fn () => [
+            'verification_status' => ProviderProfile::STATUS_BELUM_DIAJUKAN,
             'verified_at' => null,
         ]);
     }

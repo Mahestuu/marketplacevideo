@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -36,5 +37,11 @@ class Category extends Model
     public function isInduk(): bool
     {
         return $this->parent_id === null;
+    }
+
+    /** Kategori dua tingkat: hanya baris tanpa induk yang jadi akar pohon. */
+    public function scopeInduk(Builder $q): Builder
+    {
+        return $q->whereNull('parent_id');
     }
 }

@@ -17,8 +17,12 @@ class Service extends Model
     public const STATUS_AKTIF = 'aktif';
     public const STATUS_DISEMBUNYIKAN = 'disembunyikan';
 
+    public const FORMAT_SHORT = 'short';
+    public const FORMAT_LONG = 'long';
+    public const FORMAT_KEDUANYA = 'keduanya';
+
     protected $fillable = [
-        'provider_id', 'category_id', 'title', 'slug', 'description',
+        'provider_id', 'category_id', 'format', 'title', 'slug', 'description',
         'price_from', 'currency', 'delivery_days', 'revisions', 'includes',
         'cover_path', 'status', 'views',
     ];
@@ -57,5 +61,18 @@ class Service extends Model
     public function scopeAktif(Builder $q): Builder
     {
         return $q->where('status', self::STATUS_AKTIF);
+    }
+
+    /**
+     * Saringan tab format. Layanan "keduanya" ikut muncul di tab short
+     * maupun long — itu sebabnya ia bukan sekadar nilai ketiga.
+     */
+    public function scopeFormat(Builder $q, ?string $format): Builder
+    {
+        if (blank($format)) {
+            return $q;
+        }
+
+        return $q->whereIn('format', [$format, self::FORMAT_KEDUANYA]);
     }
 }

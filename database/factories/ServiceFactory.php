@@ -21,6 +21,7 @@ class ServiceFactory extends Factory
         return [
             'provider_id' => User::factory(),
             'category_id' => Category::factory(),
+            'format' => Service::FORMAT_KEDUANYA,
             'title' => fake()->sentence(4),
             'slug' => fake()->unique()->slug(4),
             'description' => fake()->paragraph(),
