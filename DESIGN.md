@@ -110,3 +110,16 @@ Satu baris per keputusan, sesuai R-31.
 - **Bukti transfer disimpan di disk privat, disajikan lewat controller.** Berkasnya memuat nama pengirim, bank, dan nominal. URL publik untuk berkas seperti ini adalah kebocoran yang menunggu ditemukan.
 - **Ulasan hanya dalam 7 hari setelah selesai.** Tanpa batas waktu, order setahun lalu bisa dinilai hari ini dan seluruh angka kepercayaan kehilangan arti.
 - **Rating dihitung ulang dari baris ulasan, bukan ditambah ke angka lama.** Angka lama bisa melenceng karena ulasan yang dihapus admin; rata-rata yang salah lebih buruk daripada tidak ada rata-rata.
+
+## Gelombang 5 — verifikasi, sengketa, penangguhan
+
+- **Penolakan verifikasi meminta alasan di tempat, bukan lewat modal.** Admin memutuskan sambil membaca profil; modal menutupi profil yang jadi dasar keputusannya. Alasan minimum 10 karakter karena "tidak" tanpa sebab tidak bisa ditindaklanjuti editor.
+- **Keputusan sengketa memakai tiga pilihan bersanding, bukan menu tarik.** Tiga kemungkinan saja; menu tarik menyembunyikan dua di antaranya dan membuat admin membuka kontrol untuk melihat pilihannya.
+- **Penanda "sedang disengketakan" amber, bukan merah.** Merah berarti bahaya yang harus dihentikan; ini keadaan yang sedang menunggu keputusan. Amber adalah warna menunggu di seluruh situs.
+- **Tombol aksi order disembunyikan seluruhnya saat beku.** Server menolak setiap transisi; menampilkan tombol yang pasti gagal hanya menghasilkan galat yang membuat orang mengira situsnya rusak.
+- **Penangguhan meminta alasan di panel bawah tabel, bukan modal.** Admin memilih dari baris yang terlihat; panel di bawah menjaga baris itu tetap di layar saat alasan ditulis.
+- **Tombol berubah jadi "Pulihkan" pada akun yang sudah ditangguhkan.** Satu sel satu tindakan; dua tombol berdampingan membuat orang menebak mana yang berlaku.
+- **Pengaturan dan audit di satu halaman.** Keduanya menjawab "siapa mengubah apa". Memisahkannya membuat orang mengubah nilai lalu pindah halaman untuk memeriksa jejaknya sendiri.
+- **Tombol simpan pengaturan mati sampai nilainya berubah.** Tombol hidup yang menyimpan nilai yang sama menulis baris audit palsu — jejak yang berbohong tentang apa yang terjadi.
+- **Alasan keputusan sengketa minimum 20 karakter, bukan 10.** Keputusan ini memindahkan uang dan status order; alasan yang terlalu pendek tidak bisa dipakai saat banding.
+- **Hanya nilai pengaturan yang benar-benar dibaca kode yang di-seed.** Baris pengaturan yang tidak pernah dibaca siapa pun mengisi tabel dan menipu admin yang mengira mengubahnya berpengaruh.
