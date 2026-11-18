@@ -17,6 +17,9 @@ class ProfilPenyediaResource extends JsonResource
     {
         return [
             'username' => $this->username,
+            // Dibutuhkan tombol "Mulai percakapan": percakapan dibuka per orang,
+            // bukan per layanan, jadi halaman profil harus menyebut orangnya.
+            'userId' => $this->user_id,
             'displayName' => $this->display_name,
             'bio' => $this->bio,
             'city' => $this->city,

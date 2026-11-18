@@ -41,6 +41,7 @@ export interface Karya {
 
 export interface ProfilEditor {
   username: string
+  userId: number
   displayName: string
   bio: string | null
   city: string | null

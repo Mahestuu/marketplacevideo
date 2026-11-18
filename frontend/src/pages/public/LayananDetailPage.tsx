@@ -1,7 +1,10 @@
-import { Link, useParams } from 'react-router'
+import { useState } from 'react'
+import { Link, useNavigate, useParams } from 'react-router'
 import { Clock, RefreshCw, Check, MessageSquare, ChevronRight } from 'lucide-react'
 import { useLayananSatu } from '@/lib/data'
 import { useKaryaEditor, useProfilEditor } from '@/lib/usePenyedia'
+import { useMulaiPercakapan } from '@/lib/usePercakapan'
+import { useSesi } from '@/lib/sesi'
 import { DindingKarya } from '@/features/katalog/DindingKarya'
 import { rupiah } from '@/features/katalog/KartuEditor'
 import { Badge } from '@/components/ui/Badge'
@@ -20,9 +23,16 @@ export function LayananDetailPage() {
   const { slug } = useParams<{ slug: string }>()
   const { data: layanan, isLoading, isError } = useLayananSatu(slug)
 
+  const [galat, setGalat] = useState<string | null>(null)
+  const { pengguna } = useSesi()
+  const mulai = useMulaiPercakapan()
+  const pindah = useNavigate()
+
   const username = layanan?.provider?.username ?? undefined
   const { data: profil } = useProfilEditor(username)
   const { data: karya } = useKaryaEditor(username)
+
+  const sayaSendiri = Boolean(pengguna && profil && pengguna.id === profil.userId)
 
   if (isLoading) {
     return (
@@ -134,16 +144,54 @@ export function LayananDetailPage() {
               </span>
             </div>
 
-            <button
-              type="button"
-              disabled
-              title="Percakapan dibuka di Gelombang 4"
-              className="mt-4 inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-xl bg-utama px-4 text-sm font-semibold text-white opacity-60 disabled:cursor-not-allowed dark:bg-cyan dark:text-slate-950"
-            >
-              <MessageSquare size={15} aria-hidden />
-              Mulai percakapan
-            </button>
-            <p className="mt-1.5 text-center text-[11px] text-teks-samar">Gelombang 4</p>
+            {sayaSendiri ? (
+              <p className="mt-4 text-[11.5px] leading-relaxed text-teks-samar">
+                Ini layanan Anda. Percakapan dibuka dari sisi pelanggan.
+              </p>
+            ) : (
+              <>
+                <button
+                  type="button"
+                  onClick={() =>
+                    mulai.mutate(
+                      { serviceId: layanan.id },
+                      {
+                        onSuccess: (hasil) =>
+                          // Thread lama tidak menambah pesan sistem; layanan yang
+                          // diklik dikirim sebagai draft supaya tetap ada
+                          // konteks di kotak tulis tanpa memenuhi thread.
+                          pindah(`/pesan/${hasil.code}`, {
+                            state: { draft: hasil.draft },
+                          }),
+                        onError: (e) =>
+                          setGalat(e instanceof Error ? e.message : 'Percakapan gagal dibuka.'),
+                      },
+                    )
+                  }
+                  disabled={mulai.isPending || !pengguna}
+                  title={pengguna ? undefined : 'Masuk dulu untuk memulai percakapan'}
+                  className="mt-4 inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-xl bg-utama px-4 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-60 dark:bg-cyan dark:text-slate-950"
+                >
+                  <MessageSquare size={15} aria-hidden />
+                  {mulai.isPending ? 'Membuka…' : 'Mulai percakapan'}
+                </button>
+
+                {!pengguna && (
+                  <p className="mt-1.5 text-center text-[11px] text-teks-samar">
+                    <Link to="/masuk" className="font-semibold text-utama-teks underline">
+                      Masuk
+                    </Link>{' '}
+                    untuk mengobrol
+                  </p>
+                )}
+
+                {galat && (
+                  <p role="alert" className="mt-1.5 text-[11px] text-red-700 dark:text-red-400">
+                    {galat}
+                  </p>
+                )}
+              </>
+            )}
 
             {profil && (
               <Link

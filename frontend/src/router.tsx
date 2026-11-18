@@ -5,6 +5,7 @@ import { LoginPage } from '@/pages/public/LoginPage'
 import { RegisterPage } from '@/pages/public/RegisterPage'
 import { NotFoundPage } from '@/pages/public/NotFoundPage'
 import { PlaceholderPage } from '@/pages/public/PlaceholderPage'
+import { KetentuanPage } from '@/pages/public/KetentuanPage'
 import { KategoriIndexPage } from '@/pages/public/KategoriIndexPage'
 import { KategoriIndukPage } from '@/pages/public/KategoriIndukPage'
 import { KategoriAnakPage } from '@/pages/public/KategoriAnakPage'
@@ -96,13 +97,7 @@ export const router = createBrowserRouter([
       },
       {
         path: 'ketentuan',
-        element: (
-          <PlaceholderPage
-            gelombang="Gelombang 4"
-            judul="Ketentuan layanan"
-            keterangan="Aturan penawaran, pembayaran, revisi, dan sengketa ditulis di sini sebelum situs dibuka untuk umum."
-          />
-        ),
+        element: <KetentuanPage />,
       },
       {
         path: 'privasi',

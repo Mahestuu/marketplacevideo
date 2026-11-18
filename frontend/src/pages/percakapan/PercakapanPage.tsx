@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { Link, useParams } from 'react-router'
+import { Link, useLocation, useParams } from 'react-router'
 import { ArrowLeft, FilePlus2, Send } from 'lucide-react'
 import { ShellSesi } from '@/components/layout/ShellSesi'
 import { useSesi } from '@/lib/sesi'
@@ -30,6 +30,7 @@ import { useState } from 'react'
  */
 export function PercakapanPage() {
   const { code } = useParams<{ code: string }>()
+  const { state } = useLocation() as { state: { draft?: string | null } | null }
   const { pengguna } = useSesi()
   const { data: percakapan, isLoading, isError } = usePercakapanSatu(code)
   const kirim = useKirimPesan(code ?? '')
@@ -223,6 +224,7 @@ export function PercakapanPage() {
 
         <div className="sticky bottom-0 bg-latar-ke/80 pt-1 pb-2 backdrop-blur-sm">
           <KotakTulis
+            nilaiAwal={state?.draft ?? undefined}
             onKirim={(isi) => {
               setGalat(null)
               kirim.mutate(isi, {

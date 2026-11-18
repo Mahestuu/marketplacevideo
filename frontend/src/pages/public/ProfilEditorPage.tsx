@@ -1,7 +1,9 @@
 import { useState } from 'react'
-import { Link, useParams } from 'react-router'
+import { Link, useNavigate, useParams } from 'react-router'
 import { BadgeCheck, MapPin, Star, MessageSquare, AlertTriangle } from 'lucide-react'
 import { useKaryaEditor, useProfilEditor } from '@/lib/usePenyedia'
+import { useMulaiPercakapan } from '@/lib/usePercakapan'
+import { useSesi } from '@/lib/sesi'
 import { DindingKarya } from '@/features/katalog/DindingKarya'
 import { TabFormat, type NilaiTab } from '@/features/katalog/TabFormat'
 import { rupiah } from '@/features/katalog/KartuEditor'
@@ -19,9 +21,18 @@ import { EmptyState } from '@/components/ui/EmptyState'
 export function ProfilEditorPage() {
   const { username } = useParams<{ username: string }>()
   const [tab, setTab] = useState<NilaiTab>('semua')
+  const [galat, setGalat] = useState<string | null>(null)
+
+  const { pengguna } = useSesi()
+  const mulai = useMulaiPercakapan()
+  const pindah = useNavigate()
 
   const { data: profil, isLoading, isError } = useProfilEditor(username)
   const { data: karya } = useKaryaEditor(username, tab === 'semua' ? undefined : tab)
+
+  // Membuka percakapan dengan diri sendiri ditolak server; menyembunyikan
+  // tombolnya di sini hanya menghindarkan satu putaran yang pasti gagal.
+  const sayaSendiri = Boolean(pengguna && profil && pengguna.id === profil.userId)
 
   if (isLoading) {
     return (
@@ -134,16 +145,49 @@ export function ProfilEditorPage() {
               mulai <span className="mono font-semibold text-teks">{rupiah(profil.hargaMulai)}</span>
             </p>
           )}
-          <button
-            type="button"
-            disabled
-            title="Percakapan dibuka di Gelombang 4"
-            className="inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-xl bg-utama px-4 text-sm font-semibold text-white opacity-60 disabled:cursor-not-allowed sm:w-auto dark:bg-cyan dark:text-slate-950"
-          >
-            <MessageSquare size={15} aria-hidden />
-            Mulai percakapan
-          </button>
-          <p className="mt-1.5 text-center text-[11px] text-teks-samar">Gelombang 4</p>
+
+          {sayaSendiri ? (
+            <p className="max-w-[18rem] text-[11.5px] leading-relaxed text-teks-samar">
+              Ini profil publik Anda. Percakapan dibuka dari sisi pelanggan.
+            </p>
+          ) : (
+            <>
+              <button
+                type="button"
+                onClick={() =>
+                  mulai.mutate(
+                    { providerId: profil.userId },
+                    {
+                      onSuccess: (hasil) => pindah(`/pesan/${hasil.code}`),
+                      onError: (e) =>
+                        setGalat(e instanceof Error ? e.message : 'Percakapan gagal dibuka.'),
+                    },
+                  )
+                }
+                disabled={mulai.isPending || !pengguna}
+                title={pengguna ? undefined : 'Masuk dulu untuk memulai percakapan'}
+                className="inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-xl bg-utama px-4 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto dark:bg-cyan dark:text-slate-950"
+              >
+                <MessageSquare size={15} aria-hidden />
+                {mulai.isPending ? 'Membuka…' : 'Mulai percakapan'}
+              </button>
+
+              {!pengguna && (
+                <p className="mt-1.5 text-center text-[11px] text-teks-samar">
+                  <Link to="/masuk" className="font-semibold text-utama-teks underline">
+                    Masuk
+                  </Link>{' '}
+                  untuk mengobrol
+                </p>
+              )}
+
+              {galat && (
+                <p role="alert" className="mt-1.5 max-w-[18rem] text-[11px] text-red-700 dark:text-red-400">
+                  {galat}
+                </p>
+              )}
+            </>
+          )}
         </div>
       </header>
 
