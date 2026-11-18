@@ -131,8 +131,9 @@ class AuthController extends Controller
                 'bankAccountMasked' => $profil->bank_account
                     ? str_repeat('•', max(strlen($profil->bank_account) - 4, 0)).substr($profil->bank_account, -4)
                     : null,
-                'submittedAt' => $profil->created_at?->toIso8601String(),
+                'submittedAt' => $profil->verification_submitted_at?->toIso8601String(),
                 'verifiedAt' => $profil->verified_at?->toIso8601String(),
+                'portfolioUrl' => $profil->portfolio_url,
             ] : null,
         ];
     }

@@ -15,10 +15,17 @@ import type { Role } from '@/types'
 export function ShellSesi({
   judul,
   hanya,
+  perluProfilJasa,
   children,
 }: {
   judul: string
   hanya?: Role[]
+  /**
+   * Halaman milik pembuat jasa. Tanpa profil jasa, orangnya diantar ke
+   * formulir buka jasa — bukan dibiarkan melihat dasbor penyedia kosong yang
+   * membuatnya mengira sudah terdaftar sebagai editor.
+   */
+  perluProfilJasa?: boolean
   children: ReactNode
 }) {
   const { pengguna, memuat } = useSesi()
@@ -37,6 +44,13 @@ export function ShellSesi({
   if (!pengguna) {
     const tujuan = encodeURIComponent(lokasi.pathname + lokasi.search)
     return <Navigate to={`/masuk?lanjut=${tujuan}`} replace />
+  }
+
+  // Halaman jasa menuntut profil jasa. Gerbang ini sengaja terpisah dari
+  // `hanya`: `role` selalu `user` untuk pelanggan maupun editor, jadi peran
+  // tidak bisa dipakai membedakan keduanya.
+  if (perluProfilJasa && !pengguna.providerProfile) {
+    return <Navigate to="/penyedia/buka" replace />
   }
 
   // Peran yang tidak berhak tidak dibiarkan melihat kerangka kosong: mereka

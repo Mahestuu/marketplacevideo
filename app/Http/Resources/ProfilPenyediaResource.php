@@ -32,12 +32,29 @@ class ProfilPenyediaResource extends JsonResource
             'disputesLost' => $this->disputes_lost,
             'terverifikasi' => $this->verification_status === ProviderProfile::STATUS_DISETUJUI,
             'verificationStatus' => $this->verification_status,
+            'verificationNote' => $this->verification_note,
+            'submittedAt' => $this->verification_submitted_at?->toIso8601String(),
             'verifiedAt' => $this->verified_at?->toIso8601String(),
+            'portfolioUrl' => $this->portfolio_url,
+            // Rekening hanya untuk pemilik profil. Resource ini juga menyajikan
+            // halaman publik `/penyedia/{username}`; mengirim rekening ke sana
+            // berarti membocorkan tujuan pembayaran editor ke siapa pun.
+            'bankName' => $this->when($this->milikPemilik($request), fn () => $this->bank_name),
+            'bankAccount' => $this->when($this->milikPemilik($request), fn () => $this->getBankAccountMaskedAttribute()),
             'jumlahKarya' => $this->whenCounted('portfolio'),
             'hargaMulai' => $this->when(
                 isset($this->harga_mulai),
                 fn () => $this->harga_mulai !== null ? (int) $this->harga_mulai : null,
             ),
         ];
+    }
+
+    /** Pemilik profil atau admin — bukan pengunjung halaman publik. */
+    private function milikPemilik(Request $request): bool
+    {
+        $user = $request->user();
+
+        return $user !== null
+            && ($user->id === $this->user_id || in_array($user->role, ['admin', 'super_admin'], true));
     }
 }

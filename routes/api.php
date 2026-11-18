@@ -8,6 +8,7 @@ use App\Http\Controllers\Api\V1\Admin\VerifikasiAdminController;
 use App\Http\Controllers\Api\V1\Auth\AuthController;
 use App\Http\Controllers\Api\V1\Auth\GoogleAuthController;
 use App\Http\Controllers\Api\V1\Catalog\CatalogController;
+use App\Http\Controllers\Api\V1\Provider\PengajuanVerifikasiController;
 use App\Http\Controllers\Api\V1\Chat\ChatController;
 use App\Http\Controllers\Api\V1\Chat\MulaiPercakapanController;
 use App\Http\Controllers\Api\V1\Chat\PesanController;
@@ -94,7 +95,11 @@ Route::prefix('v1')->group(function () {
         // Mengubah user biasa menjadi editor. Profil tidak dibuat saat daftar:
         // sebagian besar pengguna adalah customer, dan profil kosong mengotori
         // katalog.
-        Route::post('/provider/profile', [BukaJasaController::class, 'simpan']);
+Route::post('/provider/profile', [BukaJasaController::class, 'simpan']);
+
+        // Pengajuan verifikasi dari sisi editor. Verifikasi syarat menerima
+        // order, bukan syarat memasang karya.
+        Route::post('/provider/verification', [PengajuanVerifikasiController::class, 'ajukan']);
 
         // Portofolio milik sendiri. provider_id selalu dari sesi.
         Route::get('/provider/portfolio', [PortofolioPenyediaController::class, 'daftar']);

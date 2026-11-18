@@ -1,6 +1,9 @@
-import { CheckCircle2, Clock, FileText, Link2, ShieldAlert, Upload } from 'lucide-react'
+import { CheckCircle2, Clock, Link2, ShieldAlert, Upload } from 'lucide-react'
+import { useState } from 'react'
+import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { ShellSesi } from '@/components/layout/ShellSesi'
 import { useSesi } from '@/lib/sesi'
+import { api, ApiError } from '@/lib/api'
 import { Card } from '@/components/ui/Card'
 import { StatusBadge } from '@/components/ui/StatusBadge'
 import { Button } from '@/components/ui/Button'
@@ -16,6 +19,43 @@ export function ProviderVerificationPage() {
   const { pengguna } = useSesi()
   const profil = pengguna?.providerProfile
   const verifikasi = profil?.verificationStatus ?? 'belum'
+  const qc = useQueryClient()
+
+  const [ktp, setKtp] = useState<File | null>(null)
+  const [tautan, setTautan] = useState(profil?.portfolioUrl ?? '')
+  const [bankNama, setBankNama] = useState(profil?.bankName ?? '')
+  const [bankNomor, setBankNomor] = useState('')
+  const [bankPemilik, setBankPemilik] = useState('')
+  const [galat, setGalat] = useState<string | null>(null)
+
+  // Mengajukan hanya masuk akal saat belum ada pengajuan berjalan atau
+  // pengajuan sebelumnya ditolak. Saat menunggu, formulir diganti keterangan —
+  // mengirim ulang hanya membuat antrean admin berisi pengajuan kembar.
+  const bisaMengajukan = verifikasi === 'belum' || verifikasi === 'belum_diajukan' || verifikasi === 'ditolak'
+  const sudahMengajukan = verifikasi === 'menunggu' || verifikasi === 'disetujui'
+
+  const ajukan = useMutation({
+    mutationFn: () => {
+      const fd = new FormData()
+      fd.append('portfolioUrl', tautan)
+      fd.append('bankName', bankNama)
+      fd.append('bankAccount', bankNomor)
+      fd.append('bankHolder', bankPemilik)
+      if (ktp) fd.append('ktp', ktp)
+      return api('/api/v1/provider/verification', { method: 'POST', body: fd })
+    },
+    onSuccess: async () => {
+      setGalat(null)
+      setKtp(null)
+      // Kunci sesi bernama `sesi` (lihat lib/sesi.tsx). Invalidasi kunci lain
+      // tidak menyentuh cache yang dibaca halaman ini, jadi status verifikasi
+      // tetap "Belum diajukan" padahal server sudah menyimpan pengajuannya.
+      await qc.invalidateQueries({ queryKey: ['sesi'] })
+    },
+    onError: (e) => {
+      setGalat(e instanceof ApiError ? e.message : 'Pengajuan gagal dikirim.')
+    },
+  })
 
   // Riwayat hanya memuat kejadian yang benar-benar tercatat di profil.
   const riwayat = [
@@ -44,7 +84,7 @@ export function ProviderVerificationPage() {
   ]
 
   return (
-    <ShellSesi judul="Verifikasi" hanya={['user', 'admin', 'super_admin']}>
+    <ShellSesi judul="Verifikasi" hanya={['user', 'admin', 'super_admin']} perluProfilJasa>
       <div className="flex flex-col gap-4">
         <Card className="p-4">
           <div className="flex flex-wrap items-start justify-between gap-2">
@@ -125,49 +165,125 @@ export function ProviderVerificationPage() {
           </Card>
 
           <Card className="p-4">
-            <h3 className="mb-2.5 text-[13px] font-bold text-teks">Cara mengajukan</h3>
+            <h3 className="mb-2.5 text-[13px] font-bold text-teks">
+              {sudahMengajukan ? 'Pengajuan Anda' : 'Cara mengajukan'}
+            </h3>
 
-            <div className="flex flex-col gap-2.5">
-              <div className="rounded-lg border border-kaca-garis p-2.5">
-                <p className="flex items-center gap-1.5 text-[11.5px] font-semibold text-teks">
-                  <Upload size={12} aria-hidden className="text-teks-samar" />
-                  Unggah dokumen
-                </p>
-                <p className="mt-0.5 text-[10.5px] text-teks-samar">
-                  KTP dan buku rekening. Hanya admin yang bisa membuka berkas ini.
-                </p>
-                {/* GELOMBANG 3: unggah belum tersambung */}
-                <Button varian="kedua" ukuran="sm" disabled className="mt-2" aria-label="Pilih berkas, belum aktif">
-                  <FileText size={12} aria-hidden />
-                  Pilih berkas
+            {bisaMengajukan ? (
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault()
+                  ajukan.mutate()
+                }}
+                className="flex flex-col gap-2.5"
+              >
+                {galat && (
+                  <p
+                    role="alert"
+                    className="rounded-lg bg-red-500/10 px-2.5 py-2 text-[11.5px] text-red-700 dark:text-red-400"
+                  >
+                    {galat}
+                  </p>
+                )}
+
+                <div className="rounded-lg border border-kaca-garis p-2.5">
+                  <label
+                    htmlFor="ktp"
+                    className="flex items-center gap-1.5 text-[11.5px] font-semibold text-teks"
+                  >
+                    <Upload size={12} aria-hidden className="text-teks-samar" />
+                    Foto KTP
+                  </label>
+                  <p className="mt-0.5 text-[10.5px] text-teks-samar">
+                    Hanya admin yang bisa membuka berkas ini. JPG atau PNG, maks 5 MB.
+                  </p>
+                  <input
+                    id="ktp"
+                    type="file"
+                    accept="image/*"
+                    onChange={(e) => setKtp(e.target.files?.[0] ?? null)}
+                    className="mt-2 w-full text-[11px] text-teks-kedua file:mr-2 file:rounded-md file:border-0 file:bg-utama/10 file:px-2.5 file:py-1.5 file:text-[11px] file:font-semibold file:text-utama-teks"
+                  />
+                </div>
+
+                <div className="rounded-lg border border-kaca-garis p-2.5">
+                  <label
+                    htmlFor="tautan-portofolio"
+                    className="flex items-center gap-1.5 text-[11.5px] font-semibold text-teks"
+                  >
+                    <Link2 size={12} aria-hidden className="text-teks-samar" />
+                    Tautan portofolio
+                  </label>
+                  <p className="mt-0.5 text-[10.5px] text-teks-samar">
+                    Tiga karya minimal, bisa dibuka tanpa login.
+                  </p>
+                  <input
+                    id="tautan-portofolio"
+                    type="url"
+                    value={tautan}
+                    onChange={(e) => setTautan(e.target.value)}
+                    placeholder="https://"
+                    className="mt-2 h-9 w-full rounded-lg border border-kaca-garis bg-transparent px-2.5 text-[11.5px] text-teks placeholder:text-teks-samar focus:border-utama focus:outline-2 focus:outline-offset-2 focus:outline-utama dark:focus:border-cyan dark:focus:outline-cyan"
+                  />
+                </div>
+
+                <div className="grid grid-cols-2 gap-2">
+                  <div className="col-span-2">
+                    <label htmlFor="bank-nama" className="text-[11px] font-medium text-teks-kedua">
+                      Nama bank
+                    </label>
+                    <input
+                      id="bank-nama"
+                      value={bankNama}
+                      onChange={(e) => setBankNama(e.target.value)}
+                      placeholder="BCA"
+                      className="mt-1 h-9 w-full rounded-lg border border-kaca-garis bg-transparent px-2.5 text-[11.5px] text-teks placeholder:text-teks-samar focus:border-utama focus:outline-2 focus:outline-offset-2 focus:outline-utama dark:focus:border-cyan dark:focus:outline-cyan"
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="bank-nomor" className="text-[11px] font-medium text-teks-kedua">
+                      Nomor rekening
+                    </label>
+                    <input
+                      id="bank-nomor"
+                      inputMode="numeric"
+                      value={bankNomor}
+                      onChange={(e) => setBankNomor(e.target.value.replace(/\D/g, ''))}
+                      placeholder="1234567890"
+                      className="mono mt-1 h-9 w-full rounded-lg border border-kaca-garis bg-transparent px-2.5 text-[11.5px] text-teks placeholder:text-teks-samar focus:border-utama focus:outline-2 focus:outline-offset-2 focus:outline-utama dark:focus:border-cyan dark:focus:outline-cyan"
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="bank-pemilik" className="text-[11px] font-medium text-teks-kedua">
+                      Atas nama
+                    </label>
+                    <input
+                      id="bank-pemilik"
+                      value={bankPemilik}
+                      onChange={(e) => setBankPemilik(e.target.value)}
+                      placeholder="Nama sesuai buku tabungan"
+                      className="mt-1 h-9 w-full rounded-lg border border-kaca-garis bg-transparent px-2.5 text-[11.5px] text-teks placeholder:text-teks-samar focus:border-utama focus:outline-2 focus:outline-offset-2 focus:outline-utama dark:focus:border-cyan dark:focus:outline-cyan"
+                    />
+                  </div>
+                </div>
+
+                <Button
+                  type="submit"
+                  disabled={ajukan.isPending || !ktp || !tautan || !bankNama || !bankNomor || !bankPemilik}
+                  className="mt-1 self-start"
+                >
+                  {ajukan.isPending ? 'Mengirim…' : 'Ajukan verifikasi'}
                 </Button>
-              </div>
-
-              <div className="rounded-lg border border-kaca-garis p-2.5">
-                <p className="flex items-center gap-1.5 text-[11.5px] font-semibold text-teks">
-                  <Link2 size={12} aria-hidden className="text-teks-samar" />
-                  Tautan portofolio
-                </p>
-                <p className="mt-0.5 text-[10.5px] text-teks-samar">
-                  Tiga karya minimal, bisa dibuka tanpa login.
-                </p>
-                <label htmlFor="tautan-portofolio" className="sr-only">
-                  Tautan portofolio
-                </label>
-                <input
-                  id="tautan-portofolio"
-                  type="url"
-                  disabled
-                  placeholder="https://"
-                  className="mt-2 h-10 w-full rounded-lg border border-kaca-garis bg-transparent px-2.5 text-[11.5px] text-teks placeholder:text-teks-samar focus:border-utama focus:outline-2 focus:outline-offset-2 focus:outline-utama disabled:cursor-not-allowed disabled:opacity-60 dark:focus:border-cyan dark:focus:outline-cyan"
-                />
-              </div>
-            </div>
-
-            <p className="mt-2.5 text-[10.5px] leading-relaxed text-teks-samar">
-              Pengajuan dan unggahan tersambung di Gelombang 3. Halaman ini menampilkan bentuknya,
-              bukan menerima berkas.
-            </p>
+              </form>
+            ) : (
+              <p className="text-[11.5px] leading-relaxed text-teks-kedua">
+                {verifikasi === 'menunggu'
+                  ? 'Pengajuan Anda sedang diperiksa admin. Anda akan melihat hasilnya di halaman ini.'
+                  : verifikasi === 'disetujui'
+                    ? 'Akun Anda sudah terverifikasi. Penawaran Anda bisa diterima pelanggan.'
+                    : 'Ajukan ulang setelah memperbaiki dokumen yang ditolak.'}
+              </p>
+            )}
           </Card>
         </div>
 

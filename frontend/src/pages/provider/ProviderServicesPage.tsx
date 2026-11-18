@@ -15,7 +15,7 @@ export function ProviderServicesPage() {
   const { data: ringkas } = useRingkasanPenyedia()
 
   return (
-    <ShellSesi judul="Layanan saya" hanya={['user', 'admin', 'super_admin']}>
+    <ShellSesi judul="Layanan saya" hanya={['user', 'admin', 'super_admin']} perluProfilJasa>
       <div className="flex flex-col gap-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <p className="max-w-xl text-[12.5px] leading-relaxed text-teks-kedua">

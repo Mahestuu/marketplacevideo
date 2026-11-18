@@ -67,7 +67,7 @@ export function BukaJasaPage() {
           // Sampul gagal bukan alasan menggagalkan pembuatan profil.
         }
       }
-      await qc.invalidateQueries({ queryKey: ['pengguna'] })
+      await qc.invalidateQueries({ queryKey: ['sesi'] })
       navigate('/penyedia/portofolio')
     },
     onError: (e) => {

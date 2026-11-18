@@ -21,7 +21,7 @@ class ProviderProfile extends Model
     protected $fillable = [
         'user_id', 'username', 'display_name', 'bio', 'cover_path', 'skills', 'city',
         'bank_name', 'bank_account', 'bank_holder',
-        'verification_status', 'verification_note', 'verified_at', 'verified_by',
+        'verification_status', 'verification_note', 'verification_submitted_at', 'portfolio_url', 'verified_at', 'verified_by',
         'rating_avg', 'review_count', 'orders_done', 'disputes_lost',
     ];
 
@@ -30,6 +30,7 @@ class ProviderProfile extends Model
         return [
             'skills' => 'array',
             'verified_at' => 'datetime',
+            'verification_submitted_at' => 'datetime',
             'rating_avg' => 'decimal:2',
         ];
     }
@@ -64,6 +65,18 @@ class ProviderProfile extends Model
     public function verifier(): BelongsTo
     {
         return $this->belongsTo(User::class, 'verified_by');
+    }
+
+    /**
+     * Order berjalan milik editor ini. Dipakai untuk mengunci rekening:
+     * mengubah tujuan pembayaran di tengah order membuat bukti transfer
+     * pelanggan menunjuk rekening yang tidak lagi ada.
+     */
+    public function punyaOrderAktif(): bool
+    {
+        return Order::where('provider_id', $this->user_id)
+            ->whereNotIn('status', [Order::SELESAI, Order::DIBATALKAN])
+            ->exists();
     }
 
     /** Nomor rekening disamarkan untuk tampilan; yang utuh hanya di berkas admin. */

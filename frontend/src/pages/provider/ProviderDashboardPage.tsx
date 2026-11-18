@@ -59,7 +59,7 @@ export function ProviderDashboardPage() {
             }
 
   return (
-    <ShellSesi judul="Dasbor pembuat jasa" hanya={['user', 'admin', 'super_admin']}>
+    <ShellSesi judul="Dasbor pembuat jasa" hanya={['user', 'admin', 'super_admin']} perluProfilJasa>
       <div className="flex flex-col gap-4">
         <div className={`flex items-start gap-2.5 rounded-xl border p-3 ${spanduk.kelas}`}>
           <spanduk.Ikon size={15} aria-hidden className={`mt-0.5 shrink-0 ${spanduk.warnaIkon}`} />

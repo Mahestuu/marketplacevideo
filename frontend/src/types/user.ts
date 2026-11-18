@@ -2,7 +2,7 @@ export type Role = 'user' | 'admin' | 'super_admin'
 
 export type UserStatus = 'aktif' | 'tertunda' | 'ditangguhkan'
 
-export type VerificationStatus = 'belum' | 'menunggu' | 'disetujui' | 'ditolak'
+export type VerificationStatus = 'belum' | 'belum_diajukan' | 'menunggu' | 'disetujui' | 'ditolak'
 
 /** Profil penyedia ringkas — bentuk yang dikirim /auth/me. */
 export interface ProviderProfileRingkas {
@@ -21,6 +21,7 @@ export interface ProviderProfileRingkas {
   bankAccountMasked?: string | null
   submittedAt?: string | null
   verifiedAt?: string | null
+  portfolioUrl?: string | null
 }
 
 export interface ProviderProfile {
