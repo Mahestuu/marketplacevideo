@@ -44,7 +44,10 @@ export function useKirimPesan(kode: string) {
 
     onMutate: async (body) => {
       await qc.cancelQueries({ queryKey: ['percakapan-satu', kode] })
-      const sebelumnya = qc.getQueryData<{ data: Conversation }>(['percakapan-satu', kode])
+      // Nilai tersimpan adalah Conversation itu sendiri, bukan { data: ... } —
+      // queryFn sudah membuka bungkusnya. Membacanya sebagai berlapis membuat
+      // pembaruan optimistis melempar galat tepat saat pesan dikirim.
+      const sebelumnya = qc.getQueryData<Conversation>(['percakapan-satu', kode])
 
       if (sebelumnya) {
         const sementara: LinimasaItem = {
@@ -61,11 +64,9 @@ export function useKirimPesan(kode: string) {
           },
         }
 
-        qc.setQueryData<{ data: Conversation }>(['percakapan-satu', kode], {
-          data: {
-            ...sebelumnya.data,
-            linimasa: [...(sebelumnya.data.linimasa ?? []), sementara],
-          },
+        qc.setQueryData<Conversation>(['percakapan-satu', kode], {
+          ...sebelumnya,
+          linimasa: [...(sebelumnya.linimasa ?? []), sementara],
         })
       }
 
