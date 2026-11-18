@@ -2,6 +2,9 @@
 
 use App\Http\Controllers\Api\V1\Admin\AdminController;
 use App\Http\Controllers\Api\V1\Admin\KategoriAdminController;
+use App\Http\Controllers\Api\V1\Admin\SengketaAdminController;
+use App\Http\Controllers\Api\V1\Admin\TindakanAdminController;
+use App\Http\Controllers\Api\V1\Admin\VerifikasiAdminController;
 use App\Http\Controllers\Api\V1\Auth\AuthController;
 use App\Http\Controllers\Api\V1\Auth\GoogleAuthController;
 use App\Http\Controllers\Api\V1\Catalog\CatalogController;
@@ -10,6 +13,7 @@ use App\Http\Controllers\Api\V1\Chat\MulaiPercakapanController;
 use App\Http\Controllers\Api\V1\Chat\PesanController;
 use App\Http\Controllers\Api\V1\Chat\PenawaranController;
 use App\Http\Controllers\Api\V1\Dispute\DisputeController;
+use App\Http\Controllers\Api\V1\Dispute\SengketaTulisController;
 use App\Http\Controllers\Api\V1\HealthController;
 use App\Http\Controllers\Api\V1\Katalog\KatalogPublikController;
 use App\Http\Controllers\Api\V1\Katalog\ProfilPenyediaController;
@@ -80,6 +84,11 @@ Route::prefix('v1')->group(function () {
         Route::get('/offers', [ChatController::class, 'offers']);
 
         Route::get('/disputes', [DisputeController::class, 'index']);
+
+        // Sengketa. Membuka membekukan order; percakapan tetap terbuka.
+        Route::post('/orders/{code}/disputes', [SengketaTulisController::class, 'buka']);
+        Route::get('/disputes/{code}', [DisputeController::class, 'satu']);
+        Route::post('/disputes/{code}/reply', [SengketaTulisController::class, 'balas']);
         Route::get('/provider/summary', [ProviderController::class, 'summary']);
 
         // Mengubah user biasa menjadi editor. Profil tidak dibuat saat daftar:
@@ -106,13 +115,29 @@ Route::prefix('v1')->group(function () {
             Route::get('/summary', [AdminController::class, 'summary']);
             Route::get('/verifications', [AdminController::class, 'verifications']);
             Route::get('/disputes', [AdminController::class, 'disputes']);
+            Route::post('/disputes/{code}/decide', [SengketaAdminController::class, 'putuskan']);
             Route::get('/users', [AdminController::class, 'users']);
+            Route::post('/users/{id}/suspend', [TindakanAdminController::class, 'tangguhkan']);
+            Route::post('/users/{id}/reinstate', [TindakanAdminController::class, 'pulihkan']);
+
+            // Eskalasi pembayaran yang lewat 3×24 jam tanpa konfirmasi.
+            Route::post('/escalations/{id}/resolve', [TindakanAdminController::class, 'tutupEskalasi']);
+
+            // Pengaturan platform dan jejak audit.
+            Route::get('/settings', [TindakanAdminController::class, 'daftarPengaturan']);
+            Route::put('/settings/{key}', [TindakanAdminController::class, 'ubahPengaturan']);
+            Route::get('/audit', [TindakanAdminController::class, 'audit']);
 
             // Pohon kategori: dua tingkat, tanpa hapus baris.
             Route::get('/categories', [KategoriAdminController::class, 'daftar']);
             Route::post('/categories', [KategoriAdminController::class, 'simpan']);
             Route::put('/categories/{kategori}', [KategoriAdminController::class, 'ubah']);
             Route::delete('/categories/{kategori}', [KategoriAdminController::class, 'hapus']);
+
+            // Keputusan verifikasi. Setiap keputusan menulis baris audit.
+            Route::post('/verifications/{id}/approve', [VerifikasiAdminController::class, 'setujui']);
+            Route::post('/verifications/{id}/reject', [VerifikasiAdminController::class, 'tolak']);
+            Route::get('/verifications/{id}/history', [VerifikasiAdminController::class, 'riwayat']);
         });
     });
 });

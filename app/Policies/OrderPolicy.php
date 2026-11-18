@@ -52,8 +52,12 @@ class OrderPolicy
 
     public function kirimHasil(User $user, Order $order): bool
     {
+        // Order yang sedang disengketakan tidak menerima hasil baru. Policy
+        // memeriksanya lebih dulu supaya editor melihat penolakan izin, bukan
+        // galat transisi yang tidak menjelaskan apa pun.
         return $order->provider_id === $user->id
-            && in_array($order->status, [Order::DIKERJAKAN, Order::REVISI], true);
+            && in_array($order->status, [Order::DIKERJAKAN, Order::REVISI], true)
+            && ! $order->dibekukan();
     }
 
     public function setujuiHasil(User $user, Order $order): bool
@@ -71,11 +75,22 @@ class OrderPolicy
 
     public function bukaSengketa(User $user, Order $order): bool
     {
-        if ($order->customer_id !== $user->id) {
+        // Kedua pihak boleh membuka sengketa. Editor yang hasilnya tidak
+        // dibayar, atau yang pelanggannya hilang, tidak punya jalan lain.
+        if ($order->customer_id !== $user->id && $order->provider_id !== $user->id) {
             return false;
         }
 
-        if (! in_array($order->status, Order::AKTIF, true)) {
+        // `selesai` masih bisa disengketakan dalam 7 hari. Tanpa batas ini,
+        // order bisa dibuka ulang setahun kemudian dan seluruh angka
+        // kepercayaan kehilangan arti (spec 10.2 o).
+        if ($order->status === Order::SELESAI) {
+            if ($order->completed_at === null || $order->completed_at->lt(now()->subDays(7))) {
+                return false;
+            }
+        } elseif (! in_array($order->status, Order::AKTIF, true)) {
+            // `dibatalkan` tidak bisa disengketakan — tidak ada yang bisa
+            // dipulihkan dari transaksi yang tidak pernah berjalan.
             return false;
         }
 

@@ -17,3 +17,4 @@ Artisan::command('inspire', function () {
 Schedule::command('penawaran:kedaluwarsa')->daily();
 Schedule::command('order:selesaikan-terlantar')->daily();
 Schedule::command('percakapan:arsipkan')->daily();
+Schedule::command('order:eskalasi-pembayaran')->daily();

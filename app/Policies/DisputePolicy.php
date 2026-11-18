@@ -20,4 +20,14 @@ class DisputePolicy
         return $user->isAdmin()
             && in_array($dispute->status, [Dispute::TERBUKA, Dispute::DIPERIKSA], true);
     }
+
+    /**
+     * Tanggapan di dalam sengketa hanya untuk dua pihak yang bertransaksi.
+     * Admin memutuskan, tidak ikut berdebat — kalau admin ikut menulis di
+     * thread, keputusannya tidak lagi terbaca sebagai keputusan.
+     */
+    public function balasSengketa(User $user, Dispute $dispute): bool
+    {
+        return $this->view($user, $dispute) && ! $user->isAdmin();
+    }
 }

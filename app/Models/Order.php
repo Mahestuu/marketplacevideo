@@ -34,7 +34,7 @@ class Order extends Model
         'code', 'customer_id', 'provider_id', 'service_id', 'offer_id',
         'conversation_id', 'parent_order_id', 'snapshot', 'price',
         'amount_paid', 'status', 'deadline_at', 'revision_limit',
-        'revision_used', 'completed_at',
+        'revision_used', 'completed_at', 'payment_uploaded_at', 'escalated_at',
     ];
 
     protected function casts(): array
@@ -44,6 +44,8 @@ class Order extends Model
             'price' => 'decimal:2',
             'amount_paid' => 'decimal:2',
             'deadline_at' => 'datetime',
+            'payment_uploaded_at' => 'datetime',
+            'escalated_at' => 'datetime',
             'completed_at' => 'datetime',
         ];
     }
@@ -108,6 +110,11 @@ class Order extends Model
         return $this->hasMany(Dispute::class);
     }
 
+    public function escalations(): HasMany
+    {
+        return $this->hasMany(Escalation::class);
+    }
+
     public function scopeAktif(Builder $q): Builder
     {
         return $q->whereIn('status', self::AKTIF);
@@ -126,6 +133,21 @@ class Order extends Model
     public function sisaTagihan(): int
     {
         return max(0, (int) $this->price - $this->totalTerkonfirmasi());
+    }
+
+    /**
+     * Order dibekukan bila ada sengketa yang belum diputus.
+     *
+     * Sengketa tidak menciptakan status order baru — ia menghentikan kemajuan.
+     * Statusnya tetap, tapi tidak ada transisi yang diizinkan sampai admin
+     * memutuskan (spec 10.2 n). Percakapan tetap terbuka: di sanalah damai
+     * dinegosiasikan, dan catatan damai itu yang jadi bukti.
+     */
+    public function dibekukan(): bool
+    {
+        return $this->disputes()
+            ->whereIn('status', [Dispute::TERBUKA, Dispute::DIPERIKSA])
+            ->exists();
     }
 
     /** Terlambat = lewat tenggat dan masih dikerjakan. Tidak membatalkan apa pun. */

@@ -60,8 +60,9 @@ class MesinOrder
         string $ke,
         ?User $oleh = null,
         ?string $catatan = null,
+        bool $putusan = false,
     ): Order {
-        return DB::transaction(function () use ($order, $ke, $oleh, $catatan) {
+        return DB::transaction(function () use ($order, $ke, $oleh, $catatan, $putusan) {
             /** @var Order $terkunci */
             $terkunci = Order::whereKey($order->getKey())->lockForUpdate()->firstOrFail();
             $dari = $terkunci->status;
@@ -72,7 +73,21 @@ class MesinOrder
             // pertama, dan tanpanya riwayat setiap transaksi bolong di awal.
             $pertama = $dari === $ke && $terkunci->events()->doesntExist();
 
-            if (! $pertama && ! self::boleh($terkunci, $ke)) {
+            // Order yang sedang disengketakan tidak bergerak. Yang dibekukan
+            // adalah transisi, bukan percakapan — damai dinegosiasikan di chat.
+            if (! $pertama && ! $putusan && $terkunci->dibekukan()) {
+                throw TransisiTidakSah::dari($dari ?? 'baru', $ke);
+            }
+
+            // Putusan admin atas sengketa berhak menutup order ke ujung mana pun:
+            // pelanggan menang → batal, penyedia menang → selesai. Peta transisi
+            // biasa tidak memuat jalur itu karena jalur itu bukan keputusan
+            // sehari-hari, ia putusan.
+            if ($putusan) {
+                if (! in_array($ke, [Order::DIBATALKAN, Order::SELESAI], true)) {
+                    throw TransisiTidakSah::dari($dari ?? 'baru', $ke);
+                }
+            } elseif (! $pertama && ! self::boleh($terkunci, $ke)) {
                 throw TransisiTidakSah::dari($dari ?? 'baru', $ke);
             }
 

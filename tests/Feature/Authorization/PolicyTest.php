@@ -110,12 +110,14 @@ class PolicyTest extends TestCase
         $this->assertFalse($this->izin($this->pelanggan, 'setujuiHasil', $this->order->fresh()));
     }
 
-    public function test_hanya_pelanggan_boleh_membuka_sengketa_dan_hanya_sekali(): void
+    public function test_kedua_pihak_boleh_membuka_sengketa_tapi_hanya_sekali(): void
     {
         $this->order->update(['status' => Order::DIKERJAKAN]);
 
+        // Spec 10.2 o: kedua pihak boleh membuka. Editor yang pelanggannya
+        // hilang tidak punya jalan lain selain sengketa.
         $this->assertTrue($this->izin($this->pelanggan, 'bukaSengketa', $this->order->fresh()));
-        $this->assertFalse($this->izin($this->penyedia, 'bukaSengketa', $this->order->fresh()));
+        $this->assertTrue($this->izin($this->penyedia, 'bukaSengketa', $this->order->fresh()));
 
         Dispute::factory()->create([
             'order_id' => $this->order->id,
