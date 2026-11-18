@@ -57,7 +57,16 @@ export async function api<T>(path: string, opsi: Opsi = {}): Promise<T> {
     ...(headers as Record<string, string> | undefined),
   }
 
-  if (body !== undefined) {
+  // FormData dikirim apa adanya: browser yang menyusun boundary multipart.
+  // JSON.stringify pada FormData menghasilkan "{}" dan seluruh berkas hilang
+  // tanpa satu pun galat di sisi klien.
+  const kirimBadan = (b: unknown): BodyInit | undefined => {
+    if (b === undefined) return undefined
+    if (b instanceof FormData) return b
+    return JSON.stringify(b)
+  }
+
+  if (body !== undefined && !(body instanceof FormData)) {
     h['Content-Type'] = 'application/json'
   }
 
@@ -71,7 +80,7 @@ export async function api<T>(path: string, opsi: Opsi = {}): Promise<T> {
     method: metode,
     headers: h,
     credentials: 'include',
-    body: body === undefined ? undefined : JSON.stringify(body),
+    body: kirimBadan(body),
   })
 
   // Token CSRF bisa basi setelah sesi berakhir (mis. keluar lalu masuk lagi).
@@ -87,7 +96,7 @@ export async function api<T>(path: string, opsi: Opsi = {}): Promise<T> {
       method: metode,
       headers: h,
       credentials: 'include',
-      body: body === undefined ? undefined : JSON.stringify(body),
+      body: kirimBadan(body),
     })
     return olah(ulang)
   }

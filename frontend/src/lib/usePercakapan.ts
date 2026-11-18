@@ -16,7 +16,7 @@ function saatTerlihat(): number | false {
 
 export function usePercakapanSatu(kode: string | undefined) {
   return useQuery({
-    queryKey: ['percakapan', kode],
+    queryKey: ['percakapan-satu', kode],
     enabled: Boolean(kode),
     refetchInterval: saatTerlihat,
     queryFn: () => api<{ data: Conversation }>(`/api/v1/conversations/${kode}`).then((r) => r.data),
@@ -25,7 +25,7 @@ export function usePercakapanSatu(kode: string | undefined) {
 
 export function useDaftarPercakapan() {
   return useQuery({
-    queryKey: ['percakapan-daftar'],
+    queryKey: ['percakapan'],
     refetchInterval: saatTerlihat,
     queryFn: () => api<{ data: Conversation[] }>('/api/v1/conversations').then((r) => r.data),
   })
@@ -43,8 +43,8 @@ export function useKirimPesan(kode: string) {
       }),
 
     onMutate: async (body) => {
-      await qc.cancelQueries({ queryKey: ['percakapan', kode] })
-      const sebelumnya = qc.getQueryData<{ data: Conversation }>(['percakapan', kode])
+      await qc.cancelQueries({ queryKey: ['percakapan-satu', kode] })
+      const sebelumnya = qc.getQueryData<{ data: Conversation }>(['percakapan-satu', kode])
 
       if (sebelumnya) {
         const sementara: LinimasaItem = {
@@ -61,7 +61,7 @@ export function useKirimPesan(kode: string) {
           },
         }
 
-        qc.setQueryData<{ data: Conversation }>(['percakapan', kode], {
+        qc.setQueryData<{ data: Conversation }>(['percakapan-satu', kode], {
           data: {
             ...sebelumnya.data,
             linimasa: [...(sebelumnya.data.linimasa ?? []), sementara],
@@ -74,13 +74,13 @@ export function useKirimPesan(kode: string) {
 
     onError: (_e, _v, konteks) => {
       if (konteks?.sebelumnya) {
-        qc.setQueryData(['percakapan', kode], konteks.sebelumnya)
+        qc.setQueryData(['percakapan-satu', kode], konteks.sebelumnya)
       }
     },
 
     onSettled: () => {
-      void qc.invalidateQueries({ queryKey: ['percakapan', kode] })
-      void qc.invalidateQueries({ queryKey: ['percakapan-daftar'] })
+      void qc.invalidateQueries({ queryKey: ['percakapan-satu', kode] })
+      void qc.invalidateQueries({ queryKey: ['percakapan'] })
     },
   })
 }
@@ -92,7 +92,7 @@ export function useTandaiDibaca(kode: string) {
     mutationFn: () =>
       api<{ dibaca: number }>(`/api/v1/conversations/${kode}/read`, { method: 'POST' }),
     onSuccess: () => {
-      void qc.invalidateQueries({ queryKey: ['percakapan-daftar'] })
+      void qc.invalidateQueries({ queryKey: ['percakapan'] })
     },
   })
 }
@@ -113,7 +113,7 @@ export function useKirimPenawaran(kode: string) {
       api(`/api/v1/conversations/${kode}/offers`, { method: 'POST', body: nilai }),
 
     onSuccess: () => {
-      void qc.invalidateQueries({ queryKey: ['percakapan', kode] })
+      void qc.invalidateQueries({ queryKey: ['percakapan-satu', kode] })
       void qc.invalidateQueries({ queryKey: ['penawaran'] })
     },
   })
@@ -127,7 +127,7 @@ export function useTerimaPenawaran(kode: string) {
       api<{ orderCode: string }>(`/api/v1/offers/${kodePenawaran}/accept`, { method: 'POST' }),
 
     onSuccess: () => {
-      void qc.invalidateQueries({ queryKey: ['percakapan', kode] })
+      void qc.invalidateQueries({ queryKey: ['percakapan-satu', kode] })
       void qc.invalidateQueries({ queryKey: ['penawaran'] })
       void qc.invalidateQueries({ queryKey: ['order'] })
     },
@@ -145,7 +145,7 @@ export function useTolakPenawaran(kode: string) {
       }),
 
     onSuccess: () => {
-      void qc.invalidateQueries({ queryKey: ['percakapan', kode] })
+      void qc.invalidateQueries({ queryKey: ['percakapan-satu', kode] })
       void qc.invalidateQueries({ queryKey: ['penawaran'] })
     },
   })

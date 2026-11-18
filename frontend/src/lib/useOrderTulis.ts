@@ -7,8 +7,10 @@ import { api } from '@/lib/api'
  * ditekan adalah kebohongan yang paling cepat terlihat.
  */
 function segarkan(qc: ReturnType<typeof useQueryClient>, kode?: string) {
+  void qc.invalidateQueries({ queryKey: ['order-satu'] })
   void qc.invalidateQueries({ queryKey: ['order'] })
-  if (kode) void qc.invalidateQueries({ queryKey: ['order', kode] })
+  void qc.invalidateQueries({ queryKey: ['order-aktif'] })
+  if (kode) void qc.invalidateQueries({ queryKey: ['order-satu', kode] })
 }
 
 export function useUnggahBukti(kode: string) {

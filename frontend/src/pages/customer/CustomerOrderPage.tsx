@@ -129,11 +129,21 @@ export function CustomerOrderPage() {
                       <FileVideo size={13} aria-hidden className="mt-0.5 shrink-0 text-teks-samar" />
                       <div className="min-w-0">
                         <p className="truncate text-[11.5px] font-semibold text-teks">
-                          {d.files[0] ?? `Pengiriman revisi ${d.revisionNumber}`}
+                          Versi {d.revisionNumber}
                         </p>
                         <p className="text-[10px] text-teks-samar">
-                          versi {d.revisionNumber} · {formatTanggal(d.createdAt)}
+                          dikirim {formatTanggal(d.createdAt)}
                         </p>
+                        {d.files[0] && (
+                          <a
+                            href={d.files[0]}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="mt-1 inline-block text-[11px] font-semibold text-utama-teks underline"
+                          >
+                            Buka hasil
+                          </a>
+                        )}
                         {d.note && (
                           <p className="mt-0.5 text-[10.5px] text-teks-kedua">{d.note}</p>
                         )}
