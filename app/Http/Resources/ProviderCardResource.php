@@ -14,6 +14,7 @@ class ProviderCardResource extends JsonResource
     {
         return [
             'id' => $this->user_id,
+            'username' => $this->username,
             'displayName' => $this->display_name,
             'bio' => $this->bio,
             'skills' => $this->skills ?? [],

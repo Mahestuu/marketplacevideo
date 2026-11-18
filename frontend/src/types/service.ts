@@ -17,6 +17,7 @@ export type ServiceStatus = 'draft' | 'aktif' | 'disembunyikan'
 /** Kartu penyedia di dalam layanan. Tidak memuat rekening atau email. */
 export interface ProviderCard {
   id: number
+  username?: string | null
   displayName: string
   bio: string
   skills: string[]
@@ -44,6 +45,7 @@ export interface Service {
   slug: string
   title: string
   description: string
+  format?: 'short' | 'long' | 'keduanya'
   priceFrom: number
   currency: 'IDR'
   deliveryDays: number

@@ -77,3 +77,17 @@ Satu baris per keputusan, sesuai R-31.
 - **Kontrol nonaktif dikecualikan dari uji kontras** (WCAG 1.4.3): `Layanan baru` 4.19:1 dan `Pilih berkas` 4.04:1 sengaja dibiarkan redup, karena meredupkan adalah cara mengatakan "belum bisa dipakai". Keduanya sudah berlabel gelombang.
 - **`ShellSesi` menolak peran yang tidak berhak dengan kalimat**, bukan dengan kerangka kosong: pengguna biasa yang membuka `/admin` melihat alasan dan tautan ke dasbornya.
 - **Pagar peran di klien bukan pengganti pagar di server.** Policy Laravel tetap memutuskan; `ShellSesi` hanya mencegah orang menatap layar kosong.
+
+---
+
+## Gelombang 3 — katalog dan portofolio
+
+- **Kartu editor tidak memakai kaca.** Kaca disimpan untuk panel besar; kartu muncul berderet sepuluh sekaligus, dan sepuluh lapisan `backdrop-blur` membuat gulir di ponsel tersendat. Garis tipis sudah cukup memisahkan.
+- **Lencana "BARU" menggantikan `★ 0.0 (0)`.** Bintang nol adalah hukuman untuk editor yang belum punya order; teks "BARU" adalah keterangan. Warna lencana abu-abu karena belum ada bukti, bukan karena buruk.
+- **Aksen membawa arti, bukan dekorasi.** Cyan hanya untuk terverifikasi, emerald hanya untuk selesai, amber hanya untuk menunggu. Editor belum terverifikasi tidak boleh mendapat cyan meski tampilannya jadi lebih menarik.
+- **Sampul karya selalu 16:9 dan dipotong di tengah.** Dinding karya bergaya Instagram butuh tinggi seragam; rasio berbeda membuat baris bergerigi. Potongan tengah dipilih karena wajah dan subjek biasanya di tengah frame video.
+- **Tab format selalu dua, meski satu kosong.** Backend belum mengirim format tersedia per subkategori. Menyembunyikan tab yang isinya tidak diketahui lebih buruk daripada menampilkan tab yang mungkin kosong — dan halaman menyebutkan bila kosong, bukan berpura-pura.
+- **`/layanan/{slug}` menyebut harga sebagai jangkar, di badan halaman.** Customer yang datang dari marketplace lain mengharapkan tombol pesan dengan harga patok. Menyembunyikan fakta negosiasi sampai setelah klik adalah bentuk lain dari berbohong.
+- **Tombol "Mulai percakapan" nonaktif dan berlabel "Gelombang 4".** Percakapan belum ada; tombol yang tampak berfungsi lalu tidak melakukan apa pun merusak kepercayaan lebih cepat daripada tombol redup yang jujur.
+- **Kategori wajib saat menambah karya.** Karya tanpa kategori tidak muncul di katalog mana pun — ia hanya hidup di profil. Membiarkannya opsional berarti editor bisa mengisi portofolio berjam-jam lalu tetap tak terlihat.
+- **Tautan video divalidasi sebagai URL di klien dan server.** Portofolio yang seluruh isinya tautan rusak adalah portofolio yang tidak berguna; ini satu-satunya bidang yang kesalahannya langsung terlihat customer.

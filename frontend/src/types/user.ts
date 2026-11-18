@@ -6,6 +6,7 @@ export type VerificationStatus = 'belum' | 'menunggu' | 'disetujui' | 'ditolak'
 
 /** Profil penyedia ringkas — bentuk yang dikirim /auth/me. */
 export interface ProviderProfileRingkas {
+  username?: string | null
   displayName: string
   verificationStatus: VerificationStatus
   verificationNote?: string | null
@@ -23,6 +24,7 @@ export interface ProviderProfileRingkas {
 }
 
 export interface ProviderProfile {
+  username: string | null
   displayName: string
   bio: string
   skills: string[]

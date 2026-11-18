@@ -116,6 +116,7 @@ class AuthController extends Controller
             'inisial' => $user->inisial,
             'bisaJual' => $user->bisaJual(),
             'providerProfile' => $profil ? [
+                'username' => $profil->username,
                 'displayName' => $profil->display_name,
                 'bio' => $profil->bio,
                 'skills' => $profil->skills ?? [],

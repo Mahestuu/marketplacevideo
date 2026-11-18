@@ -3,6 +3,7 @@ import {
   AlertTriangle,
   Briefcase,
   FolderTree,
+  Images,
   LayoutDashboard,
   MessageSquare,
   Settings,
@@ -38,6 +39,7 @@ const menuPelanggan: Menu[] = [
 const menuPenyedia: Menu[] = [
   { to: '/penyedia/dashboard', label: 'Ringkasan', Ikon: LayoutDashboard },
   { to: '/penyedia/layanan', label: 'Layanan saya', Ikon: Briefcase },
+  { to: '/penyedia/portofolio', label: 'Portofolio', Ikon: Images },
   { to: '/penyedia/verifikasi', label: 'Verifikasi', Ikon: ShieldCheck },
 ]
 

@@ -9,6 +9,7 @@ import { KategoriIndexPage } from '@/pages/public/KategoriIndexPage'
 import { KategoriIndukPage } from '@/pages/public/KategoriIndukPage'
 import { KategoriAnakPage } from '@/pages/public/KategoriAnakPage'
 import { ProfilEditorPage } from '@/pages/public/ProfilEditorPage'
+import { LayananDetailPage } from '@/pages/public/LayananDetailPage'
 
 /**
  * Dasbor admin dipecah jadi chunk sendiri. Pengunjung beranda tidak perlu
@@ -30,10 +31,14 @@ const muatPesan = () => import('@/pages/customer/CustomerConversationPage')
 const muatPenyedia = () => import('@/pages/provider/ProviderDashboardPage')
 const muatLayanan = () => import('@/pages/provider/ProviderServicesPage')
 const muatVerifikasiPenyedia = () => import('@/pages/provider/ProviderVerificationPage')
+const muatPortofolio = () => import('@/pages/provider/ProviderPortfolioPage')
+const muatBukaJasa = () => import('@/pages/provider/BukaJasaPage')
 
 const rutePenyedia: RouteObject[] = [
   { path: 'dashboard', lazy: async () => ({ Component: (await muatPenyedia()).ProviderDashboardPage }) },
   { path: 'layanan', lazy: async () => ({ Component: (await muatLayanan()).ProviderServicesPage }) },
+  { path: 'portofolio', lazy: async () => ({ Component: (await muatPortofolio()).ProviderPortfolioPage }) },
+  { path: 'buka', lazy: async () => ({ Component: (await muatBukaJasa()).BukaJasaPage }) },
   { path: 'verifikasi', lazy: async () => ({ Component: (await muatVerifikasiPenyedia()).ProviderVerificationPage }) },
 ]
 
@@ -119,6 +124,10 @@ export const router = createBrowserRouter([
       {
         path: 'penyedia/:username',
         element: <ProfilEditorPage />,
+      },
+      {
+        path: 'layanan/:slug',
+        element: <LayananDetailPage />,
       },
       { path: '*', element: <NotFoundPage /> },
     ],
