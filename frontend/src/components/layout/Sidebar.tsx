@@ -33,7 +33,7 @@ const menuAdmin: Menu[] = [
 
 const menuPelanggan: Menu[] = [
   { to: '/dashboard', label: 'Ringkasan', Ikon: LayoutDashboard },
-  { to: '/pesan/C1', label: 'Percakapan', Ikon: MessageSquare },
+  { to: '/pesan', label: 'Percakapan', Ikon: MessageSquare },
 ]
 
 const menuPenyedia: Menu[] = [

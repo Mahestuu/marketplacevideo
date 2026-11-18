@@ -25,7 +25,8 @@ const muatPengaturan = () => import('@/pages/admin/AdminSettingsPage')
 /** Dasbor pelanggan juga dipecah: pengunjung beranda tidak perlu mengunduhnya. */
 const muatDasbor = () => import('@/pages/customer/CustomerDashboardPage')
 const muatOrder = () => import('@/pages/customer/CustomerOrderPage')
-const muatPesan = () => import('@/pages/customer/CustomerConversationPage')
+const muatPesan = () => import('@/pages/percakapan/PercakapanPage')
+const muatPesanIndex = () => import('@/pages/percakapan/PercakapanIndexPage')
 
 /** Dasbor pembuat jasa. */
 const muatPenyedia = () => import('@/pages/provider/ProviderDashboardPage')
@@ -69,8 +70,12 @@ export const router = createBrowserRouter([
     lazy: async () => ({ Component: (await muatOrder()).CustomerOrderPage }),
   },
   {
+    path: '/pesan',
+    lazy: async () => ({ Component: (await muatPesanIndex()).PercakapanIndexPage }),
+  },
+  {
     path: '/pesan/:code',
-    lazy: async () => ({ Component: (await muatPesan()).CustomerConversationPage }),
+    lazy: async () => ({ Component: (await muatPesan()).PercakapanPage }),
   },
   {
     path: '/',

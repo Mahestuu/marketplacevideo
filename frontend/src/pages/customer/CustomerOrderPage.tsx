@@ -5,6 +5,7 @@ import { Card } from '@/components/ui/Card'
 import { StatusBadge } from '@/components/ui/StatusBadge'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { OrderTimeline } from '@/features/customer/OrderTimeline'
+import { PanelAksiOrder } from '@/features/order/PanelAksiOrder'
 import { useOrderSatu } from '@/lib/data'
 import { formatRupiah, formatTanggal } from '@/lib/format'
 
@@ -103,6 +104,11 @@ export function CustomerOrderPage() {
           </Card>
 
           <div className="flex flex-col gap-4">
+            <Card className="p-4">
+              <h3 className="mb-2.5 text-[13px] font-bold text-teks">Tindakan</h3>
+              <PanelAksiOrder order={order} sisi={order.sisi} />
+            </Card>
+
             <Card className="p-4">
               <h3 className="mb-2.5 flex items-center gap-1.5 text-[13px] font-bold text-teks">
                 <FileVideo size={13} aria-hidden className="text-emerald-teks" />

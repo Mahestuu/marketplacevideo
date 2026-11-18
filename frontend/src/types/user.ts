@@ -60,6 +60,12 @@ export interface User {
   inisial: string
   avatarUrl: string | null
   email?: string
+  /**
+   * Ringkasan profil editor bila orang ini membuka jasa. Dipakai percakapan
+   * untuk menentukan apakah tombol kirim penawaran terbuka — verifikasi
+   * adalah syarat berkomitmen harga, bukan syarat mengobrol.
+   */
+  providerProfile?: ProviderProfileRingkas | null
 }
 
 export interface UserAdmin extends User {

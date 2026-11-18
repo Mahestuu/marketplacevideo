@@ -27,7 +27,7 @@ class ChatController extends Controller
     public function conversation(Request $request, string $code): ConversationResource
     {
         $cv = Conversation::where('code', $code)
-            ->with(['customer', 'provider', 'messages.sender'])
+            ->with(['customer.providerProfile', 'provider.providerProfile', 'messages.sender'])
             ->firstOrFail();
 
         $this->authorize('view', $cv);
