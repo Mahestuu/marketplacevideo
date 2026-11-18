@@ -32,6 +32,8 @@ class ChatController extends Controller
 
         $this->authorize('view', $cv);
 
+        $cv->linimasa = app(\App\Services\LinimasaPercakapan::class)->untuk($cv);
+
         return new ConversationResource($cv);
     }
 

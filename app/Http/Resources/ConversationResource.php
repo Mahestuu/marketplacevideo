@@ -19,6 +19,10 @@ class ConversationResource extends JsonResource
             'lastMessage' => new MessageResource($this->whenLoaded('lastMessage')),
             'unreadCount' => (int) ($this->unread_count ?? 0),
             'messages' => MessageResource::collection($this->whenLoaded('messages')),
+            // Urutan percakapan yang sebenarnya: pesan dan penawaran dijalin
+            // berdasarkan waktu. `messages` di atas tetap ada untuk pemanggil
+            // lama; UI baru membaca `linimasa`.
+            'linimasa' => $this->linimasa ?? [],
         ];
     }
 }
