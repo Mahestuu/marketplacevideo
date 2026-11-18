@@ -16,7 +16,7 @@ interface Props {
 export function GelembungPesan({ pesan, sendiri, namaPengirim }: Props) {
   if (pesan.type === 'sistem') {
     return (
-      <p className="mono px-2 py-1 text-center text-[10.5px] leading-relaxed text-teks-samar">
+      <p className="mono px-2 py-1 text-center text-[10.5px] leading-relaxed text-teks-kedua">
         {pesan.body}
       </p>
     )
@@ -26,7 +26,7 @@ export function GelembungPesan({ pesan, sendiri, namaPengirim }: Props) {
     <div className={cn('flex w-full', sendiri ? 'justify-end' : 'justify-start')}>
       <div className={cn('max-w-[85%] sm:max-w-[70%]', sendiri ? 'items-end' : 'items-start')}>
         {!sendiri && (
-          <p className="mb-0.5 px-1 text-[10.5px] text-teks-samar">{namaPengirim}</p>
+          <p className="mb-0.5 px-1 text-[10.5px] text-teks-kedua">{namaPengirim}</p>
         )}
 
         <div

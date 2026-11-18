@@ -51,7 +51,7 @@ export function KartuPenawaran({
           <p className="text-[10px] font-semibold tracking-[0.06em] text-purple-teks uppercase">
             Penawaran
           </p>
-          <p className="mono text-[10px] text-teks-samar">{LABEL[penawaran.status]}</p>
+          <p className="mono text-[10px] text-teks-kedua">{LABEL[penawaran.status]}</p>
         </div>
 
         <p className="mono mt-1.5 text-xl leading-none font-bold text-teks">
@@ -107,7 +107,7 @@ export function KartuPenawaran({
             </div>
 
             {!bisaTerima && alasanTidakBisa && (
-              <p className="text-[10.5px] leading-relaxed text-teks-samar">{alasanTidakBisa}</p>
+              <p className="text-[10.5px] leading-relaxed text-teks-kedua">{alasanTidakBisa}</p>
             )}
           </div>
         )}

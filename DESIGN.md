@@ -91,3 +91,22 @@ Satu baris per keputusan, sesuai R-31.
 - **Tombol "Mulai percakapan" nonaktif dan berlabel "Gelombang 4".** Percakapan belum ada; tombol yang tampak berfungsi lalu tidak melakukan apa pun merusak kepercayaan lebih cepat daripada tombol redup yang jujur.
 - **Kategori wajib saat menambah karya.** Karya tanpa kategori tidak muncul di katalog mana pun — ia hanya hidup di profil. Membiarkannya opsional berarti editor bisa mengisi portofolio berjam-jam lalu tetap tak terlihat.
 - **Tautan video divalidasi sebagai URL di klien dan server.** Portofolio yang seluruh isinya tautan rusak adalah portofolio yang tidak berguna; ini satu-satunya bidang yang kesalahannya langsung terlihat customer.
+
+---
+
+## Gelombang 4 — percakapan dan transaksi
+
+- **Gelembung pesan tidak memakai kaca.** Satu thread bisa berisi ratusan gelembung; `backdrop-blur` bertumpuk membuat gulir tersendat di ponsel kelas menengah. Kaca disimpan untuk panel percakapan, bukan tiap barisnya.
+- **Pesan sistem tampil di tengah, mono, 10.5px.** Ia bukan percakapan — ia penanda konteks ("percakapan dibuka"). Menggayakannya seperti pesan orang membuat thread terbaca seolah ada pihak ketiga yang ikut bicara.
+- **Penawaran tampil sebagai kartu ungu, bukan gelembung teks.** Angka yang mengikat dua orang tidak boleh terbaca sebagai kalimat yang bisa ditafsirkan berbeda. Ungu adalah aksen uang; cyan sudah dipakai bukti.
+- **Tombol "Terima" hanya hidup untuk pelanggan, dan alasannya tertulis.** Editor melihat tombol mati dengan keterangan "Hanya pelanggan yang bisa menerima penawaran." Tombol mati tanpa alasan adalah teka-teki, bukan antarmuka.
+- **Satu halaman percakapan dipakai dua sisi.** Yang membedakan hanya `sisi` dan tombol yang dirender. Dua halaman terpisah untuk pelanggan dan editor cepat berbeda perilaku di satu tempat yang tidak dilihat siapa pun.
+- **Banner bukti menyebut penyimpanan, bukan larangan.** Platform tidak memblokir nomor telepon atau tautan luar. Memblokir hanya membuat orang pindah lebih diam-diam, dan percakapan yang pindah ke WhatsApp menghilangkan satu-satunya bukti yang dimiliki platform.
+- **Hitungan karakter muncul hanya di 200 karakter terakhir.** Angka yang selalu tampil membuat orang menulis lebih pendek dari yang perlu.
+- **Enter mengirim, Shift+Enter membuat baris baru.** Kebiasaan yang sudah tertanam di semua aplikasi chat; membaliknya membuat orang mengirim pesan setengah jadi.
+- **Panel tindakan order merender tombol yang berlaku saja, bukan menonaktifkan yang tidak.** Tombol mati di samping tombol hidup membuat orang menebak kenapa. Yang tidak berlaku disembunyikan sampai statusnya tiba.
+- **"Konfirmasi pembayaran" didahului peringatan memeriksa mutasi.** Ini satu-satunya tombol di situs yang memindahkan uang sungguhan tanpa bukti platform. Peringatannya amber — warna menunggu — bukan merah, karena mengonfirmasi bukan perbuatan berbahaya.
+- **Batal order hilang begitu bukti transfer diunggah.** Uang sudah keluar; batal di titik itu menyembunyikan transfer yang sudah terjadi. Jalurnya percakapan atau sengketa, bukan tombol yang membuat jejak uang menghilang.
+- **Bukti transfer disimpan di disk privat, disajikan lewat controller.** Berkasnya memuat nama pengirim, bank, dan nominal. URL publik untuk berkas seperti ini adalah kebocoran yang menunggu ditemukan.
+- **Ulasan hanya dalam 7 hari setelah selesai.** Tanpa batas waktu, order setahun lalu bisa dinilai hari ini dan seluruh angka kepercayaan kehilangan arti.
+- **Rating dihitung ulang dari baris ulasan, bukan ditambah ke angka lama.** Angka lama bisa melenceng karena ulasan yang dihapus admin; rata-rata yang salah lebih buruk daripada tidak ada rata-rata.

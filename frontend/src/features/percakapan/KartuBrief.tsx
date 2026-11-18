@@ -29,7 +29,7 @@ export function KartuBrief({ isi }: Props) {
         <dl className="mono flex flex-col gap-1 text-[10.5px]">
           {baris.map(([k, v]) => (
             <div key={k} className="flex items-baseline justify-between gap-3">
-              <dt className="text-teks-samar">{k}</dt>
+              <dt className="text-teks-kedua">{k}</dt>
               <dd className="text-right text-teks">{v}</dd>
             </div>
           ))}

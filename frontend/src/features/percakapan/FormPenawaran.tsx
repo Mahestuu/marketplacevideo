@@ -114,7 +114,7 @@ export function FormPenawaran({ onKirim, sedangKirim, onBatal }: Props) {
         </Button>
       </div>
 
-      <p className="text-[10.5px] leading-relaxed text-teks-samar">
+      <p className="text-[10.5px] leading-relaxed text-teks-kedua">
         Penawaran berlaku 7 hari. Mengirim penawaran baru menggantikan yang masih terbuka.
       </p>
     </div>
