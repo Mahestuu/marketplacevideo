@@ -1,5 +1,9 @@
 # Deploy — VPS Sumopod `43.173.37.163`
 
+**Situs hidup di `https://shortvideo.web.id`.** Domain `vidara.biz.id` sudah
+didaftarkan di nginx tetapi DNS-nya masih menunjuk IP instance lama
+(`43.128.118.55`), jadi belum membuka apa pun.
+
 Catatan ini ditulis setelah deploy nyata, bukan rencana. Angka di bawah adalah
 keadaan server saat deploy, bukan target.
 
@@ -78,12 +82,34 @@ DB_DATABASE=videomarket
 DB_USERNAME=vidara
 SESSION_DRIVER=database
 SESSION_DOMAIN=          # kosong
-SANCTUM_STATEFUL_DOMAINS=43.173.37.163,43.173.37.163:80
+SANCTUM_STATEFUL_DOMAINS=shortvideo.web.id,www.shortvideo.web.id,43.173.37.163
 ```
 
 `SESSION_DOMAIN` sengaja kosong: cookie ber-domain `localhost` dibuang browser
 saat halaman dibuka dari host lain. Aturan yang sama berlaku setelah domain
 dipasang.
+
+## Domain dan HTTPS
+
+Domain produksi **`shortvideo.web.id`**, dikelola di Sumopod. Zona awalnya kosong
+(`Query refused` dari `ns1.sumopod.com`) meski delegasi di `web.id` sudah
+mengarah ke sana — A record `@` dibuat lewat dasbor Sumopod → Domains →
+DNS Management.
+
+| Record | Nilai | Status |
+|---|---|---|
+| A `@` | 43.173.37.163 | aktif, resolve |
+| A `www` | 43.173.37.163 | **belum dibuat** |
+
+Sertifikat Let's Encrypt terbit 11 Des 2026, berlaku sampai 11 Mar 2027,
+perpanjangan otomatis lewat timer certbot:
+
+```bash
+sudo certbot --nginx -d shortvideo.web.id --non-interactive --agree-tos \
+  --register-unsafely-without-email --redirect
+```
+
+`http://` dialihkan `301` ke `https://`.
 
 ## Batas unggah
 
@@ -115,9 +141,13 @@ setiap profil 302 ke halaman masuk dan mematikan katalog.
 
 ## Yang belum selesai
 
-- **DNS `vidara.biz.id` masih menunjuk `43.128.118.55`.** Setelah A record
-  diarahkan ke `43.173.37.163`, perbarui `APP_URL` dan `SANCTUM_STATEFUL_DOMAINS`,
-  lalu jalankan `certbot --nginx -d vidara.biz.id -d www.vidara.biz.id`.
+- **A record `www` belum ada.** `www.shortvideo.web.id` gagal resolve. Buat A
+  record `www` → `43.173.37.163` di dasbor Sumopod, lalu
+  `certbot --nginx -d www.shortvideo.web.id` supaya sertifikatnya mencakup
+  keduanya.
+- **DNS `vidara.biz.id` masih menunjuk `43.128.118.55`** (instance lama yang
+  mati). `server_name` untuk domain itu sudah terpasang, jadi cukup arahkan A
+  record ke `43.173.37.163` lalu terbitkan sertifikatnya.
 - Belum ada backup otomatis database.
 - Belum ada `queue:work` sebagai service — antrean memakai driver `database`,
   dan saat ini tidak ada job yang butuh worker.
