@@ -1,0 +1,123 @@
+# Deploy — VPS Sumopod `43.173.37.163`
+
+Catatan ini ditulis setelah deploy nyata, bukan rencana. Angka di bawah adalah
+keadaan server saat deploy, bukan target.
+
+## Akses
+
+```bash
+ssh sumopod2        # alias di ~/.ssh/config, user ubuntu, key id_ed25519_sumopod
+```
+
+Alias `sumopod` masih menunjuk instance lama `43.128.118.55` (mati) dan sengaja
+tidak diubah supaya tetap bisa dipakai bila instance itu hidup lagi.
+
+Sandia database root VPS disimpan di `~/.dbpass` (mode 600) di server, bukan di
+repo. Sandi akun `ubuntu` diberikan lewat chat saat deploy dan tidak dicatat di
+sini.
+
+## Keadaan server
+
+| Komponen | Versi |
+|---|---|
+| OS | Ubuntu 26.04 LTS (`VM-8-117-ubuntu`) |
+| PHP | 8.5.4 (fpm + cli), ekstensi mysql/mbstring/xml/curl/zip/gd/intl/bcmath/sqlite3 |
+| nginx | 1.28.3 |
+| MariaDB | 11.8.6 |
+| Composer | 2.9.5 |
+| RAM / disk | 1,9 GB / 39 GB (terpakai 6,8 GB) |
+
+IP privat `10.11.8.117`.
+
+## Letak berkas
+
+| Hal | Letak |
+|---|---|
+| Aplikasi | `/var/www/vidara` (bukan `/home/ubuntu/app` — lihat catatan izin) |
+| Repo asal | `~/app` (klon; sumber `rsync` ke `/var/www/vidara`) |
+| nginx conf | `/etc/nginx/sites-available/vidara` |
+| Log | `/var/www/vidara/storage/logs/laravel.log` |
+| Database | `videomarket`, user `vidara` |
+| SPA | `/var/www/vidara/public/app/` (hasil build lokal, diunggah sebagai tar) |
+
+`/home/ubuntu` bermode 750, jadi `www-data` tidak bisa menembusnya. Itu sebabnya
+aplikasi tidak diletakkan di bawah home. Kalau memindahkan lagi, ingat hal ini.
+
+## Langkah deploy ulang
+
+```bash
+# dari lokal
+cd /c/laragon/www/videomarket
+git push origin main
+cd frontend && npx vite build          # hasil ke ../public/app
+cd .. && tar -czf /tmp/app-build.tgz -C public app
+scp /tmp/app-build.tgz sumopod2:/tmp/
+
+# di server
+ssh sumopod2
+cd ~/app && git pull
+sudo rsync -a --delete ~/app/ /var/www/vidara/ --exclude .env --exclude storage
+sudo rm -rf /var/www/vidara/public/app && sudo tar -xzf /tmp/app-build.tgz -C /var/www/vidara/public/
+cd /var/www/vidara
+php artisan migrate --force
+php artisan config:cache && php artisan route:cache
+sudo chown -R ubuntu:www-data storage bootstrap/cache
+```
+
+`rsync` mengecualikan `.env` dan `storage` supaya kunci aplikasi dan berkas
+unggahan tidak tertimpa.
+
+## Konfigurasi `.env` produksi
+
+```
+APP_ENV=production
+APP_DEBUG=false
+APP_URL=http://43.173.37.163
+DB_CONNECTION=mysql
+DB_DATABASE=videomarket
+DB_USERNAME=vidara
+SESSION_DRIVER=database
+SESSION_DOMAIN=          # kosong
+SANCTUM_STATEFUL_DOMAINS=43.173.37.163,43.173.37.163:80
+```
+
+`SESSION_DOMAIN` sengaja kosong: cookie ber-domain `localhost` dibuang browser
+saat halaman dibuka dari host lain. Aturan yang sama berlaku setelah domain
+dipasang.
+
+## Batas unggah
+
+`/etc/php/8.5/fpm/php.ini`: `upload_max_filesize = 100M`, `post_max_size = 110M`,
+`memory_limit = 256M`, `max_execution_time = 120`. `client_max_body_size 110M`
+di nginx. Diverifikasi lewat `ini_get()` dari FPM, bukan dari CLI — CLI punya
+`php.ini` sendiri dan akan menampilkan angka lama.
+
+## Scheduler
+
+Empat pekerjaan harian lewat cron `ubuntu`:
+
+```
+* * * * * cd /var/www/vidara && php artisan schedule:run
+```
+
+Isi jadwal: `penawaran:kedaluwarsa`, `order:selesaikan-terlantar`,
+`percakapan:arsipkan`, `order:eskalasi-pembayaran`.
+
+## Rute publik vs terkunci
+
+`routes/web.php` mengunci `/dashboard`, `/admin`, `/pesan`, `/order/*`, dan lima
+sub-rute dasbor penyedia (`dashboard`, `layanan`, `portofolio`, `buka`,
+`verifikasi`).
+
+`/penyedia/{username}` **publik** — itu profil editor, pusat situs, dibuka calon
+pelanggan yang belum punya akun. Mengunci seluruh awalan `/penyedia` membuat
+setiap profil 302 ke halaman masuk dan mematikan katalog.
+
+## Yang belum selesai
+
+- **DNS `vidara.biz.id` masih menunjuk `43.128.118.55`.** Setelah A record
+  diarahkan ke `43.173.37.163`, perbarui `APP_URL` dan `SANCTUM_STATEFUL_DOMAINS`,
+  lalu jalankan `certbot --nginx -d vidara.biz.id -d www.vidara.biz.id`.
+- Belum ada backup otomatis database.
+- Belum ada `queue:work` sebagai service — antrean memakai driver `database`,
+  dan saat ini tidak ada job yang butuh worker.
