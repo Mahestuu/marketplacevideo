@@ -18,6 +18,9 @@ return Application::configure(basePath: dirname(__DIR__))
         // SPA satu domain: sesi cookie Sanctum, bukan token Bearer.
         $middleware->statefulApi();
 
+        $middleware->redirectGuestsTo('/masuk');
+        $middleware->redirectUsersTo('/dashboard');
+
         // Frontend Vite memanggil dari origin berbeda saat pengembangan.
         $middleware->validateCsrfTokens(except: [
             'api/v1/auth/google/callback',

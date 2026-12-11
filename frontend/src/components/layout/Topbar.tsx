@@ -1,8 +1,10 @@
-import { Link } from 'react-router'
-import { LogOut, Menu } from 'lucide-react'
+import { useState } from 'react'
+import { useNavigate } from 'react-router'
+import { Loader2, LogOut, Menu } from 'lucide-react'
 import type { User } from '@/types'
 import { ThemeToggle } from '@/components/ui/ThemeToggle'
 import { Avatar } from '@/components/ui/Avatar'
+import { useSesi } from '@/lib/sesi'
 
 interface Props {
   judul: string
@@ -11,6 +13,22 @@ interface Props {
 }
 
 export function Topbar({ judul, user, onBukaLaci }: Props) {
+  const { keluar } = useSesi()
+  const navigate = useNavigate()
+  const [sedangKeluar, setSedangKeluar] = useState(false)
+
+  const tanganiKeluar = async () => {
+    try {
+      setSedangKeluar(true)
+      await keluar()
+      navigate('/masuk')
+    } catch {
+      navigate('/masuk')
+    } finally {
+      setSedangKeluar(false)
+    }
+  }
+
   return (
     <header className="flex items-center gap-3 border-b border-kaca-garis px-3 py-2.5 sm:px-5">
       <button
@@ -36,13 +54,20 @@ export function Topbar({ judul, user, onBukaLaci }: Props) {
         </div>
       </div>
 
-      <Link
-        to="/"
+      <button
+        type="button"
+        onClick={tanganiKeluar}
+        disabled={sedangKeluar}
         aria-label="Keluar dari dasbor"
-        className="grid h-9 w-9 shrink-0 place-items-center rounded-lg text-teks-samar transition-colors hover:bg-teks/5 hover:text-teks"
+        title="Keluar dari akun"
+        className="grid h-9 w-9 shrink-0 place-items-center rounded-lg text-teks-samar transition-colors hover:bg-teks/5 hover:text-teks disabled:opacity-50"
       >
-        <LogOut size={15} aria-hidden />
-      </Link>
+        {sedangKeluar ? (
+          <Loader2 size={15} className="animate-spin" aria-hidden />
+        ) : (
+          <LogOut size={15} aria-hidden />
+        )}
+      </button>
     </header>
   )
 }

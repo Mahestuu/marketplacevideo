@@ -62,7 +62,9 @@ export function PenyediaSesi({ children }: { children: ReactNode }) {
 
   const keluarMut = useMutation({
     mutationFn: () => api<{ message: string }>('/api/v1/auth/logout', { body: {} }),
-    onSuccess: () => qc.setQueryData(['sesi'], null),
+    onSuccess: () => {
+      qc.setQueryData(['sesi'], null)
+    },
   })
 
   const masuk = useCallback(
@@ -77,8 +79,15 @@ export function PenyediaSesi({ children }: { children: ReactNode }) {
   )
 
   const keluar = useCallback(async () => {
-    await keluarMut.mutateAsync()
-    qc.clear()
+    try {
+      await keluarMut.mutateAsync()
+    } catch {
+      // Abaikan bila server mengembalikan galat atau sesi sudah kedaluwarsa.
+    } finally {
+      qc.setQueryData(['sesi'], null)
+      qc.removeQueries({ queryKey: ['sesi'] })
+      qc.clear()
+    }
   }, [keluarMut, qc])
 
   const nilai = useMemo<NilaiSesi>(

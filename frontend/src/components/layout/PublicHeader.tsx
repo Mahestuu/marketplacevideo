@@ -1,10 +1,12 @@
 import { useState } from 'react'
-import { Link, NavLink } from 'react-router'
-import { Menu, X, Clapperboard } from 'lucide-react'
+import { Link, NavLink, useNavigate } from 'react-router'
+import { Menu, X, Clapperboard, LogOut } from 'lucide-react'
 import { appName } from '@/config/app'
 import { ThemeToggle } from '@/components/ui/ThemeToggle'
 import { ButtonLink } from '@/components/ui/ButtonLink'
 import { cn } from '@/lib/cn'
+import { useSesi } from '@/lib/sesi'
+import { tujuanSetelahMasuk } from '@/lib/rute'
 
 const tautanJangkar = [
   { href: '/#jelajahi', label: 'Jelajahi' },
@@ -14,6 +16,14 @@ const tautanJangkar = [
 
 export function PublicHeader() {
   const [buka, setBuka] = useState(false)
+  const { pengguna, keluar } = useSesi()
+  const navigate = useNavigate()
+
+  const tanganiKeluar = async () => {
+    setBuka(false)
+    await keluar()
+    navigate('/masuk')
+  }
 
   return (
     <header className="fixed top-4 left-1/2 z-50 w-[calc(100%-2rem)] max-w-3xl -translate-x-1/2 sm:top-6">
@@ -46,16 +56,35 @@ export function PublicHeader() {
         <div className="ml-auto flex items-center gap-2">
           <ThemeToggle className="hidden sm:inline-flex" />
 
-          <NavLink
-            to="/masuk"
-            className="hidden rounded-full px-3 py-1.5 text-[13px] font-semibold text-teks-kedua transition-colors hover:text-teks sm:inline-flex"
-          >
-            Masuk
-          </NavLink>
+          {pengguna ? (
+            <>
+              <ButtonLink ukuran="sm" to={tujuanSetelahMasuk(pengguna)} className="hidden sm:inline-flex">
+                Dasbor
+              </ButtonLink>
+              <button
+                type="button"
+                onClick={tanganiKeluar}
+                aria-label="Keluar akun"
+                title="Keluar akun"
+                className="hidden h-8 w-8 items-center justify-center rounded-full text-teks-samar hover:bg-teks/5 hover:text-teks sm:inline-flex"
+              >
+                <LogOut size={14} aria-hidden />
+              </button>
+            </>
+          ) : (
+            <>
+              <NavLink
+                to="/masuk"
+                className="hidden rounded-full px-3 py-1.5 text-[13px] font-semibold text-teks-kedua transition-colors hover:text-teks sm:inline-flex"
+              >
+                Masuk
+              </NavLink>
 
-          <ButtonLink ukuran="sm" to="/daftar" className="hidden sm:inline-flex">
-            Mulai
-          </ButtonLink>
+              <ButtonLink ukuran="sm" to="/daftar" className="hidden sm:inline-flex">
+                Mulai
+              </ButtonLink>
+            </>
+          )}
 
           <button
             type="button"
@@ -86,20 +115,41 @@ export function PublicHeader() {
           </a>
         ))}
         <div className="my-1 h-px bg-kaca-garis" />
-        <Link
-          to="/masuk"
-          onClick={() => setBuka(false)}
-          className="rounded-xl px-3 py-2.5 text-sm font-medium text-teks-kedua hover:bg-teks/5 hover:text-teks"
-        >
-          Masuk
-        </Link>
-        <Link
-          to="/daftar"
-          onClick={() => setBuka(false)}
-          className="rounded-xl bg-utama px-3 py-2.5 text-center text-sm font-semibold text-white dark:bg-cyan dark:text-slate-950"
-        >
-          Mulai
-        </Link>
+        {pengguna ? (
+          <>
+            <Link
+              to={tujuanSetelahMasuk(pengguna)}
+              onClick={() => setBuka(false)}
+              className="rounded-xl bg-utama px-3 py-2.5 text-center text-sm font-semibold text-white dark:bg-cyan dark:text-slate-950"
+            >
+              Ke Dasbor
+            </Link>
+            <button
+              type="button"
+              onClick={tanganiKeluar}
+              className="rounded-xl px-3 py-2.5 text-left text-sm font-medium text-red-500 hover:bg-teks/5"
+            >
+              Keluar
+            </button>
+          </>
+        ) : (
+          <>
+            <Link
+              to="/masuk"
+              onClick={() => setBuka(false)}
+              className="rounded-xl px-3 py-2.5 text-sm font-medium text-teks-kedua hover:bg-teks/5 hover:text-teks"
+            >
+              Masuk
+            </Link>
+            <Link
+              to="/daftar"
+              onClick={() => setBuka(false)}
+              className="rounded-xl bg-utama px-3 py-2.5 text-center text-sm font-semibold text-white dark:bg-cyan dark:text-slate-950"
+            >
+              Mulai
+            </Link>
+          </>
+        )}
         <div className="flex items-center justify-between px-3 py-2">
           <span className="text-sm text-teks-kedua">Tema</span>
           <ThemeToggle />
