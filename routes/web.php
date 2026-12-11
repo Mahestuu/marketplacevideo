@@ -47,9 +47,6 @@ Route::middleware('auth')->group(function () use ($halaman) {
     Route::get('/dashboard', $halaman);
     Route::get('/dashboard/{any}', $halaman)->where('any', '.*');
 
-    Route::get('/penyedia', $halaman);
-    Route::get('/penyedia/{any}', $halaman)->where('any', '.*');
-
     Route::get('/admin', $halaman);
     Route::get('/admin/{any}', $halaman)->where('any', '.*');
 
@@ -57,7 +54,25 @@ Route::middleware('auth')->group(function () use ($halaman) {
     Route::get('/pesan/{any}', $halaman)->where('any', '.*');
 
     Route::get('/order/{any}', $halaman)->where('any', '.*');
+
+    /*
+     * Hanya sub-rute DASBOR penyedia yang dikunci. `/penyedia/{username}` adalah
+     * profil publik — halaman yang justru jadi pusat situs, dibuka calon
+     * pelanggan yang belum punya akun. Mengunci seluruh awalan `/penyedia`
+     * membuat setiap profil editor 302 ke halaman masuk, dan itu mematikan
+     * katalognya.
+     */
+    foreach (['dashboard', 'layanan', 'portofolio', 'buka', 'verifikasi'] as $sub) {
+        Route::get("/penyedia/{$sub}", $halaman);
+        Route::get("/penyedia/{$sub}/{any}", $halaman)->where('any', '.*');
+    }
 });
+
+// Profil editor publik. Didaftarkan SETELAH grup auth supaya nama sub-rute
+// dasbor (dashboard, layanan, portofolio, buka, verifikasi) tidak tertangkap
+// pola ini lebih dulu.
+Route::get('/penyedia/{username}', $halaman)
+    ->where('username', '^(?!dashboard$|layanan$|portofolio$|buka$|verifikasi$)[A-Za-z0-9_-]+$');
 
 // Rute publik lainnya (katalog, profil, ketentuan, dll.)
 Route::get('/{rute}', $halaman)

@@ -77,4 +77,18 @@ class AuthMiddlewareTest extends TestCase
         $response->assertRedirect('/masuk');
         $this->assertGuest();
     }
+
+    /** Profil editor adalah halaman publik — bukan halaman yang dikunci login. */
+    public function test_profil_editor_publik_dapat_dibuka_tanpa_masuk(): void
+    {
+        $this->get('/penyedia/budi-edit')->assertOk();
+    }
+
+    /** Sub-rute dasbor penyedia tetap dijaga. */
+    public function test_sub_rute_dasbor_penyedia_dijaga_login(): void
+    {
+        foreach (['dashboard', 'layanan', 'portofolio', 'buka', 'verifikasi'] as $sub) {
+            $this->get("/penyedia/{$sub}")->assertRedirect('/masuk');
+        }
+    }
 }
