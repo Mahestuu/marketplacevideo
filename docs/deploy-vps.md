@@ -151,3 +151,33 @@ setiap profil 302 ke halaman masuk dan mematikan katalog.
 - Belum ada backup otomatis database.
 - Belum ada `queue:work` sebagai service — antrean memakai driver `database`,
   dan saat ini tidak ada job yang butuh worker.
+
+## Deploy ulang (diverifikasi 11 Des 2026)
+
+Urutan yang benar-benar dijalankan, bukan usulan:
+
+```bash
+ssh shortvideo
+cd /var/www/shortvideo
+sudo -u ubuntu git fetch -q origin main
+sudo -u ubuntu git reset -q --hard origin/main
+composer install --no-dev --optimize-autoloader --no-interaction
+php artisan migrate --force
+php artisan config:clear && php artisan route:clear && php artisan view:clear
+php artisan config:cache && php artisan route:cache && php artisan view:cache
+sudo chown -R ubuntu:www-data storage bootstrap/cache public/app
+sudo chmod -R 775 storage bootstrap/cache && sudo chmod -R g+rX public/app
+```
+
+`git reset --hard` dipakai, bukan `pull`, karena berkas `.gitignore` di
+`storage/` dan `bootstrap/cache/` selalu tampak berubah setelah Laravel menulis
+ke sana — `pull` akan menolak jalan. `.env` dan `storage/` tidak ikut kembali
+karena keduanya di-gitignore.
+
+Setelah deploy, periksa:
+
+```bash
+curl -s https://shortvideo.web.id/api/v1/health     # {"status":"ok","database":"ok"}
+curl -sI https://shortvideo.web.id/ | head -1       # HTTP/1.1 200 OK
+curl -so /dev/null -w '%{http_code}' https://shortvideo.web.id/dashboard  # 302
+```
