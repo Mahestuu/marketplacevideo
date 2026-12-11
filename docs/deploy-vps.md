@@ -1,6 +1,6 @@
 # Deploy — VPS Sumopod `43.173.37.163`
 
-**Situs hidup di `https://shortvideo.web.id`.** Domain `vidara.biz.id` sudah
+**VPS bernama `shortvideo`.** Situs hidup di `https://shortvideo.web.id`. Domain `vidara.biz.id` sudah
 didaftarkan di nginx tetapi DNS-nya masih menunjuk IP instance lama
 (`43.128.118.55`), jadi belum membuka apa pun.
 
@@ -10,7 +10,7 @@ keadaan server saat deploy, bukan target.
 ## Akses
 
 ```bash
-ssh sumopod2        # alias di ~/.ssh/config, user ubuntu, key id_ed25519_sumopod
+ssh shortvideo        # alias di ~/.ssh/config, user ubuntu, key id_ed25519_sumopod
 ```
 
 Alias `sumopod` masih menunjuk instance lama `43.128.118.55` (mati) dan sengaja
@@ -37,12 +37,12 @@ IP privat `10.11.8.117`.
 
 | Hal | Letak |
 |---|---|
-| Aplikasi | `/var/www/vidara` (bukan `/home/ubuntu/app` — lihat catatan izin) |
-| Repo asal | `~/app` (klon; sumber `rsync` ke `/var/www/vidara`) |
-| nginx conf | `/etc/nginx/sites-available/vidara` |
-| Log | `/var/www/vidara/storage/logs/laravel.log` |
-| Database | `videomarket`, user `vidara` |
-| SPA | `/var/www/vidara/public/app/` (hasil build lokal, diunggah sebagai tar) |
+| Aplikasi | `/var/www/shortvideo` (bukan `/home/ubuntu/app` — lihat catatan izin) |
+| Repo asal | `~/app` (klon; sumber `rsync` ke `/var/www/shortvideo`) |
+| nginx conf | `/etc/nginx/sites-available/shortvideo` |
+| Log | `/var/www/shortvideo/storage/logs/laravel.log` |
+| Database | `videomarket`, user `vidara` (nama DB lama; sengaja tidak diubah agar kredensial yang sudah ada tetap jalan) |
+| SPA | `/var/www/shortvideo/public/app/` (hasil build lokal, diunggah sebagai tar) |
 
 `/home/ubuntu` bermode 750, jadi `www-data` tidak bisa menembusnya. Itu sebabnya
 aplikasi tidak diletakkan di bawah home. Kalau memindahkan lagi, ingat hal ini.
@@ -55,14 +55,14 @@ cd /c/laragon/www/videomarket
 git push origin main
 cd frontend && npx vite build          # hasil ke ../public/app
 cd .. && tar -czf /tmp/app-build.tgz -C public app
-scp /tmp/app-build.tgz sumopod2:/tmp/
+scp /tmp/app-build.tgz shortvideo:/tmp/
 
 # di server
-ssh sumopod2
+ssh shortvideo
 cd ~/app && git pull
-sudo rsync -a --delete ~/app/ /var/www/vidara/ --exclude .env --exclude storage
-sudo rm -rf /var/www/vidara/public/app && sudo tar -xzf /tmp/app-build.tgz -C /var/www/vidara/public/
-cd /var/www/vidara
+sudo rsync -a --delete ~/app/ /var/www/shortvideo/ --exclude .env --exclude storage
+sudo rm -rf /var/www/shortvideo/public/app && sudo tar -xzf /tmp/app-build.tgz -C /var/www/shortvideo/public/
+cd /var/www/shortvideo
 php artisan migrate --force
 php artisan config:cache && php artisan route:cache
 sudo chown -R ubuntu:www-data storage bootstrap/cache
@@ -123,7 +123,7 @@ di nginx. Diverifikasi lewat `ini_get()` dari FPM, bukan dari CLI — CLI punya
 Empat pekerjaan harian lewat cron `ubuntu`:
 
 ```
-* * * * * cd /var/www/vidara && php artisan schedule:run
+* * * * * cd /var/www/shortvideo && php artisan schedule:run
 ```
 
 Isi jadwal: `penawaran:kedaluwarsa`, `order:selesaikan-terlantar`,
