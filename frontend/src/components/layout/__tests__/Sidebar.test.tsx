@@ -56,6 +56,19 @@ describe('Sidebar', () => {
     expect(screen.getByRole('link', { name: /Layanan saya/ })).toBeInTheDocument()
   })
 
+  it('staf tidak melihat kelompok pelanggan maupun pembuat jasa', () => {
+    // Akun admin dicatat `account_type=customer` dan tanpa profil jasa, jadi
+    // tanpa gerbang khusus sidebar-nya ikut menampilkan "Sebagai pelanggan".
+    for (const peran of ['admin', 'super_admin'] as const) {
+      const { unmount } = renderSidebar(peran, null, false, 'customer')
+      expect(screen.queryByText('Sebagai pelanggan')).toBeNull()
+      expect(screen.queryByText('Sebagai pembuat jasa')).toBeNull()
+      expect(screen.queryByRole('link', { name: /^Percakapan$/ })).toBeNull()
+      expect(screen.getByText((isi) => isi.startsWith('Akun staf'))).toBeInTheDocument()
+      unmount()
+    }
+  })
+
   it('pelanggan tanpa profil jasa tidak melihat satu pun pintu jadi editor', () => {
     renderSidebar('user', null, false)
     // Niat akun dicatat saat mendaftar. Dasbor pelanggan tidak menawarkan

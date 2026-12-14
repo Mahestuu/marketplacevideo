@@ -124,9 +124,15 @@ export function Sidebar({
   // tipe akun dicatat.
   const penjual = tipeAkun === 'provider' || punyaProfilJasa === true
 
+  // Staf (admin/super admin) hanya melihat menu admin. Akun admin dicatat
+  // sebagai `account_type=customer` dan tidak punya profil jasa, jadi tanpa
+  // gerbang ini sidebar-nya ikut menampilkan kelompok "Sebagai pelanggan" —
+  // menu yang bukan pekerjaannya.
+  const staf = peran === 'admin' || peran === 'super_admin'
+
   return (
     <nav aria-label="Menu dasbor" className="flex h-full flex-col gap-1 overflow-y-auto p-3">
-      {(peran === 'admin' || peran === 'super_admin') && (
+      {staf && (
         <Kelompok
           judul={peran === 'super_admin' ? 'Super admin' : 'Admin'}
           menu={menu}
@@ -138,24 +144,25 @@ export function Sidebar({
       {/* Satu kelompok saja, ditentukan tipe akun. Sebelumnya kelompok pelanggan
           selalu dirender, jadi akun pembuat jasa melihat dua kelompok sekaligus
           dan sidebar kedua jenis akun terlihat sama. */}
-      {penjual ? (
-        <Kelompok
-          judul="Sebagai pembuat jasa"
-          menu={menuPenyediaDenganLencana}
-          akar="/penyedia/dashboard"
-          onNavigasi={onNavigasi}
-        />
-      ) : (
-        <Kelompok
-          judul="Sebagai pelanggan"
-          menu={menuPelanggan}
-          akar="/dashboard"
-          onNavigasi={onNavigasi}
-        />
-      )}
+      {!staf &&
+        (penjual ? (
+          <Kelompok
+            judul="Sebagai pembuat jasa"
+            menu={menuPenyediaDenganLencana}
+            akar="/penyedia/dashboard"
+            onNavigasi={onNavigasi}
+          />
+        ) : (
+          <Kelompok
+            judul="Sebagai pelanggan"
+            menu={menuPelanggan}
+            akar="/dashboard"
+            onNavigasi={onNavigasi}
+          />
+        ))}
 
       <p className="mono mt-auto px-2.5 pt-3 text-[10px] leading-relaxed text-teks-samar">
-        {penjual ? 'Akun pembuat jasa' : 'Akun pelanggan'}
+        {staf ? 'Akun staf' : penjual ? 'Akun pembuat jasa' : 'Akun pelanggan'}
         <br />
         Gelombang 2 · API nyata
       </p>
