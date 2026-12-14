@@ -5,6 +5,7 @@ namespace Tests\Feature\Database;
 use App\Models\PortfolioItem;
 use App\Models\ProviderProfile;
 use App\Models\Service;
+use Database\Seeders\DemoSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -15,7 +16,7 @@ class SeederKatalogTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        $this->seed();
+        $this->seed(DemoSeeder::class);
     }
 
     public function test_semua_penyedia_punya_username(): void
@@ -54,7 +55,7 @@ class SeederKatalogTest extends TestCase
     public function test_seeder_idempoten(): void
     {
         $sebelum = [ProviderProfile::count(), Service::count(), PortfolioItem::count()];
-        $this->seed();
+        $this->seed(DemoSeeder::class);
         $this->assertSame($sebelum, [ProviderProfile::count(), Service::count(), PortfolioItem::count()]);
     }
 }

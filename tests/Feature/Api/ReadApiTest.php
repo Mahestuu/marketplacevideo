@@ -11,6 +11,7 @@ use App\Models\Order;
 use App\Models\ProviderProfile;
 use App\Models\Service;
 use App\Models\User;
+use Database\Seeders\DemoSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -28,7 +29,7 @@ class ReadApiTest extends TestCase
 
         config(['sanctum.stateful' => ['localhost:5173']]);
         $this->withHeader('Origin', 'http://localhost:5173');
-        $this->seed();
+        $this->seed(DemoSeeder::class);
     }
 
     private function masuk(string $email = 'rani@contoh.id'): User

@@ -32,7 +32,7 @@ export function AdminCategoryPage() {
         ) : induk.length === 0 ? (
           <Card className="p-4">
             <p className="text-[12.5px] text-teks-kedua">
-              Belum ada kategori. Kategori baru dibuat di Gelombang 5.
+              Belum ada kategori. Tambahkan lewat formulir di atas.
             </p>
           </Card>
         ) : (

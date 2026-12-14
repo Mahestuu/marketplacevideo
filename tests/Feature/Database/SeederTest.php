@@ -9,6 +9,7 @@ use App\Models\Order;
 use App\Models\ProviderProfile;
 use App\Models\Service;
 use App\Models\User;
+use Database\Seeders\DemoSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -23,7 +24,7 @@ class SeederTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        $this->seed();
+        $this->seed(DemoSeeder::class);
     }
 
     public function test_jumlah_baris_sama_dengan_data_contoh_frontend(): void
@@ -41,7 +42,7 @@ class SeederTest extends TestCase
     {
         $sebelum = [User::count(), Order::count(), Service::count(), Category::count()];
 
-        $this->seed();
+        $this->seed(DemoSeeder::class);
 
         $this->assertSame($sebelum, [User::count(), Order::count(), Service::count(), Category::count()]);
     }

@@ -89,9 +89,8 @@ export const router = createBrowserRouter([
         path: 'lupa-sandi',
         element: (
           <PlaceholderPage
-            gelombang="Gelombang 4"
             judul="Lupa kata sandi"
-            keterangan="Pemulihan kata sandi lewat surel belum dipasang. Untuk sekarang, hubungi dukungan bila akun Anda terkunci."
+            keterangan="Pemulihan kata sandi lewat surel belum tersedia. Hubungi dukungan untuk membuka akun yang terkunci."
           />
         ),
       },
@@ -103,7 +102,6 @@ export const router = createBrowserRouter([
         path: 'privasi',
         element: (
           <PlaceholderPage
-            gelombang="Gelombang 4"
             judul="Kebijakan privasi"
             keterangan="Apa yang disimpan, berapa lama, dan siapa yang bisa melihatnya. Percakapan disimpan sebagai bukti sengketa."
           />

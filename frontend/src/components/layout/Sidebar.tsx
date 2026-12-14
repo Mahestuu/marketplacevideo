@@ -163,8 +163,6 @@ export function Sidebar({
 
       <p className="mono mt-auto px-2.5 pt-3 text-[10px] leading-relaxed text-teks-samar">
         {staf ? 'Akun staf' : penjual ? 'Akun pembuat jasa' : 'Akun pelanggan'}
-        <br />
-        Gelombang 2 · API nyata
       </p>
     </nav>
   )
