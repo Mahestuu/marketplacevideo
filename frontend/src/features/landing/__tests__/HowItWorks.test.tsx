@@ -6,6 +6,6 @@ describe('HowItWorks', () => {
   it('menampilkan tiga langkah berurutan', () => {
     render(<HowItWorks />)
     expect(screen.getAllByTestId('langkah')).toHaveLength(3)
-    expect(screen.getByText('Sepakati lewat penawaran')).toBeInTheDocument()
+    expect(screen.getByText('Minta penawaran, lalu setujui')).toBeInTheDocument()
   })
 })

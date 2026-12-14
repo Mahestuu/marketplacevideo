@@ -11,7 +11,7 @@ const skema = z.object({
   videoUrl: z
     .string()
     .min(1, 'Tautan video wajib diisi.')
-    .url('Tautan video harus berupa alamat yang sah.'),
+    .url('Tautan videonya harus alamat yang valid.'),
   format: z.enum(['short', 'long']),
   categoryId: z.string().min(1, 'Kategori wajib dipilih.'),
   durationSeconds: z
@@ -111,7 +111,7 @@ export function FormKarya({ onKirim, opsiKategori, galatServer, sedangKirim, nil
       <Textarea
         label="Deskripsi"
         rows={3}
-        petunjuk="Opsional, maksimal 300 karakter."
+        petunjuk="Boleh dikosongkan, maksimal 300 karakter."
         galat={errors.description?.message}
         {...register('description')}
       />

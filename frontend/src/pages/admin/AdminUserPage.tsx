@@ -147,8 +147,8 @@ export function AdminUserPage() {
               Tangguhkan {tangguh.name}?
             </p>
             <p className="mt-0.5 text-[11px] leading-relaxed text-teks-kedua">
-              Jasa yang aktif disembunyikan dan order berjalan dibekukan. Tindakan ini tercatat
-              di audit dan bisa dipulihkan.
+              Layanan yang aktif disembunyikan dan order yang berjalan dibekukan. Tindakan ini
+              masuk audit dan bisa dicabut lagi.
             </p>
 
             <label htmlFor="alasan-tangguh" className="mt-2 block text-[11px] font-semibold text-teks-kedua">
@@ -174,7 +174,7 @@ export function AdminUserPage() {
                 type="button"
                 onClick={() => {
                   if (alasan.trim().length < 20) {
-                    setGalat('Tulis alasan minimal 20 karakter. Pemilik akun berhak tahu.')
+                    setGalat('Tulis minimal 20 karakter. Pemilik akun berhak tahu alasannya.')
                     return
                   }
                   setGalat(null)

@@ -10,8 +10,8 @@ export function AdminDisputePage() {
     <ShellSesi judul="Sengketa" hanya={['admin', 'super_admin']}>
       <div className="flex flex-col gap-4">
         <p className="max-w-2xl text-[12.5px] leading-relaxed text-teks-kedua">
-          Sengketa membekukan order, bukan percakapan. Perdamaian dinegosiasikan di chat
-          sebelum admin memutuskan.
+          Sengketa membekukan order, bukan chat. Kedua pihak masih bisa berdamai di
+          percakapan sebelum admin memutuskan.
         </p>
 
         <Card className="p-4">

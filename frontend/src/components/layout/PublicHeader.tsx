@@ -9,9 +9,9 @@ import { useSesi } from '@/lib/sesi'
 import { tujuanSetelahMasuk } from '@/lib/rute'
 
 const tautanJangkar = [
-  { href: '/#jelajahi', label: 'Jelajahi' },
-  { href: '/#cara-kerja', label: 'Cara kerja' },
-  { href: '/#kenapa', label: 'Kenapa di sini' },
+  { href: '/#jelajahi', label: 'Kategori' },
+  { href: '/#cara-kerja', label: 'Alurnya' },
+  { href: '/#kenapa', label: 'Bedanya' },
 ]
 
 export function PublicHeader() {

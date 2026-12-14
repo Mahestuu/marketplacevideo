@@ -23,8 +23,8 @@ export function ProviderServicesPage() {
       <div className="flex flex-col gap-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <p className="max-w-xl text-[12.5px] leading-relaxed text-teks-kedua">
-            Harga di sini hanya jangkar. Angka final tetap disepakati lewat penawaran di
-            percakapan.
+            Angka di sini cuma pembuka. Harga final dibicarakan lewat penawaran di
+            chat.
           </p>
           <Button
             varian="kedua"
@@ -53,8 +53,8 @@ export function ProviderServicesPage() {
           ) : layanan.length === 0 ? (
             <div className="p-4">
               <EmptyState
-                judul="Anda belum membuka layanan"
-                keterangan="Layanan adalah pintu masuk pelanggan. Tanpa layanan aktif, Anda tidak muncul di pencarian."
+                judul="Belum ada layanan"
+                keterangan="Layanan adalah pintu masuk pelanggan. Tanpa layanan aktif, nama Anda tidak muncul di pencarian."
               />
             </div>
           ) : (

@@ -36,10 +36,10 @@ export function CategoryStrip() {
       <div className="mb-8 flex flex-wrap items-end justify-between gap-3">
         <div>
           <p className="mb-2 text-[11px] font-semibold tracking-[0.06em] text-teks-samar uppercase">
-            Jelajahi
+            Kategori
           </p>
           <h2 className="text-[clamp(1.35rem,4vw,2rem)] leading-tight font-extrabold tracking-[-0.02em] text-balance text-teks">
-            Mulai dari jenis video yang Anda butuhkan
+            Pilih jenis video yang mau dikerjakan
           </h2>
         </div>
         <Link
@@ -67,7 +67,7 @@ export function CategoryStrip() {
         </div>
       ) : induk.length === 0 ? (
         <p className="text-sm text-teks-kedua">
-          Kategori belum tersedia. Admin perlu menambahkannya lebih dulu.
+          Belum ada kategori yang dipasang. Pengelola situs perlu menambahkannya dulu.
         </p>
       ) : (
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">

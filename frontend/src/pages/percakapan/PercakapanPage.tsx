@@ -70,8 +70,8 @@ export function PercakapanPage() {
     return (
       <ShellSesi judul="Percakapan">
         <EmptyState
-          judul="Percakapan tidak ditemukan"
-          keterangan="Alamat ini mungkin salah, atau Anda tidak terlibat dalam percakapan ini."
+          judul="Percakapan ini tidak ada"
+          keterangan="Alamatnya mungkin salah, atau Anda bukan bagian dari percakapan ini."
           aksi={
             <Link to="/pesan" className="text-sm font-semibold text-utama-teks underline">
               Kembali ke daftar pesan
@@ -122,7 +122,7 @@ export function PercakapanPage() {
         <Card className="flex min-h-[50vh] flex-col gap-2.5 overflow-y-auto p-3">
           {linimasa.length === 0 && (
             <p className="py-10 text-center text-[12.5px] text-teks-samar">
-              Belum ada pesan. Mulai dengan menanyakan ketersediaan atau mengirim brief.
+              Belum ada pesan. Tanyakan ketersediaan editornya, atau langsung kirim brief.
             </p>
           )}
 
@@ -153,9 +153,9 @@ export function PercakapanPage() {
                 bisaTerima={sayaCustomer && item.data.status === 'terkirim'}
                 alasanTidakBisa={
                   sayaPenyedia
-                    ? 'Hanya pelanggan yang bisa menerima penawaran.'
+                    ? 'Yang bisa menerima penawaran cuma pelanggan.'
                     : item.data.status !== 'terkirim'
-                      ? 'Penawaran ini sudah tidak berlaku.'
+                      ? 'Penawaran ini sudah kedaluwarsa.'
                       : undefined
                 }
                 sedangKirim={terima.isPending || tolak.isPending}
@@ -197,7 +197,7 @@ export function PercakapanPage() {
                   kirimPenawaran.mutate(nilai, {
                     onSuccess: () => setFormPenawaran(false),
                     onError: (e) =>
-                      setGalat(e instanceof Error ? e.message : 'Penawaran gagal dikirim.'),
+                      setGalat(e instanceof Error ? e.message : 'Penawaran gagal terkirim.'),
                   })
                 }
               />
@@ -215,8 +215,8 @@ export function PercakapanPage() {
 
             {!terverifikasi && (
               <p className="text-[11px] leading-relaxed text-teks-samar">
-                Penawaran terbuka setelah akun terverifikasi admin. Percakapan tetap bisa
-                berjalan. Anda masih bisa menjelaskan kemampuan dan mengirim contoh karya.
+                Anda baru bisa mengirim penawaran setelah diverifikasi admin. Sementara itu
+                chat tetap jalan: jelaskan kemampuan Anda dan kirim contoh karya.
               </p>
             )}
           </div>
@@ -238,7 +238,7 @@ export function PercakapanPage() {
         {penawaranAktif && sayaCustomer && (
           <p className="flex items-center gap-1.5 text-[11px] text-teks-samar">
             <Send size={10} aria-hidden />
-            Penawaran di atas menunggu jawaban Anda.
+            Penawaran di atas menunggu keputusan Anda.
           </p>
         )}
       </div>

@@ -51,7 +51,7 @@ it('tautan membuka tab baru', () => {
 
 it('keadaan kosong punya pesan', () => {
   render(<DindingKarya karya={[]} />)
-  expect(screen.getByText(/belum memasang karya/i)).toBeInTheDocument()
+  expect(screen.getByText(/belum mengunggah karya/i)).toBeInTheDocument()
 })
 
 it('durasi kosong tidak menampilkan angka', () => {

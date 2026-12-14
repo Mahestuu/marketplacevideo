@@ -6,9 +6,9 @@ import type { Service } from '@/types'
 import { useLayanan } from '@/lib/data'
 
 const statistik = [
-  { nilai: 'Terverifikasi', label: 'Pembuat jasa terverifikasi' },
-  { nilai: 'Tertulis', label: 'Penawaran tertulis, bukan tebakan' },
-  { nilai: 'Tersimpan', label: 'Percakapan tersimpan sebagai bukti' },
+  { nilai: 'Terverifikasi', label: 'Identitas editor dicek admin' },
+  { nilai: 'Tertulis', label: 'Harga dan tenggat disepakati di awal' },
+  { nilai: 'Tersimpan', label: 'Chat jadi bukti kalau ada masalah' },
 ]
 
 /* ---------- empat modul bukti yang ditambatkan ---------- */
@@ -17,17 +17,17 @@ function ModulPerbandingan() {
   return (
     <div className="kaca kartu-angkat p-3.5">
       <p className="mb-2.5 text-[10px] font-semibold tracking-[0.06em] text-teks-samar uppercase">
-        Tanpa vs dengan penawaran
+        Kalau tanpa penawaran
       </p>
       <div className="flex flex-col gap-2 text-[11px]">
         <div className="flex items-start gap-2 rounded-lg bg-teks/[0.04] px-2.5 py-1.5">
           <span aria-hidden className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-teks-samar" />
-          <span className="text-teks-kedua">Harga “kira-kira”, revisi tak jelas</span>
+          <span className="text-teks-kedua">Harga masih kira-kira, revisi tidak jelas</span>
         </div>
         <div className="flex items-start gap-2 rounded-lg bg-emerald/10 px-2.5 py-1.5 ring-1 ring-emerald/25 ring-inset">
           <span aria-hidden className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald" />
           <span className="font-medium text-teks">
-            Harga, tenggat, dan revisi tertulis semua
+            Harga, tenggat, dan revisi sudah tertulis
           </span>
         </div>
       </div>
@@ -50,8 +50,8 @@ function ModulTerverifikasi() {
         <ShieldCheck size={18} className="relative text-cyan-teks" aria-hidden />
       </span>
       <div>
-        <p className="text-[11px] font-semibold text-teks">Penyedia terverifikasi</p>
-        <p className="mono text-[10px] text-teks-samar">identitas & rekening dicek</p>
+        <p className="text-[11px] font-semibold text-teks">Editor terverifikasi</p>
+        <p className="mono text-[10px] text-teks-samar">identitas dan rekening diperiksa</p>
       </div>
     </div>
   )
@@ -61,20 +61,20 @@ function ModulAlur() {
   return (
     <div className="kaca kartu-angkat p-3.5">
       <p className="mb-2.5 text-[10px] font-semibold tracking-[0.06em] text-teks-samar uppercase">
-        Alur yang terekam
+        Urutan yang tercatat
       </p>
       <ol className="flex flex-col gap-1.5 text-[11px]">
         <li className="flex items-center gap-2">
           <span aria-hidden className="h-1.5 w-1.5 shrink-0 rounded-full bg-purple" />
-          <span className="text-teks-kedua">Brief dan penawaran tertulis</span>
+          <span className="text-teks-kedua">Brief dikirim, penawaran disepakati</span>
         </li>
         <li className="flex items-center gap-2">
           <span aria-hidden className="h-1.5 w-1.5 shrink-0 rounded-full bg-amber" />
-          <span className="text-teks-kedua">Bukti transfer dikonfirmasi</span>
+          <span className="text-teks-kedua">Transfer dikonfirmasi editor</span>
         </li>
         <li className="flex items-center gap-2">
           <span aria-hidden className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald" />
-          <span className="text-teks-kedua">Hasil dikirim dan disetujui</span>
+          <span className="text-teks-kedua">Hasil dikirim lalu disetujui</span>
         </li>
       </ol>
     </div>
@@ -92,8 +92,8 @@ function ModulHub() {
         <Sparkles size={17} className="relative text-purple-teks" aria-hidden />
       </span>
       <div>
-        <p className="text-[11px] font-semibold text-teks">Siap kerja</p>
-        <p className="mono text-[10px] text-teks-samar">slot minggu ini terbuka</p>
+        <p className="text-[11px] font-semibold text-teks">Siap mulai</p>
+        <p className="mono text-[10px] text-teks-samar">menerima order baru</p>
       </div>
     </div>
   )
@@ -114,7 +114,7 @@ function PanelPenawaran({ contoh }: { contoh: Service | undefined }) {
           </span>
         </div>
         <p className="text-[11px] leading-relaxed text-slate-400">
-          Penawaran pertama akan tampil di sini begitu ada pembuat jasa yang menawarkan jasanya.
+          Belum ada penawaran. Begitu ada editor yang mengirim, penawarannya muncul di sini.
         </p>
       </div>
     )
@@ -191,21 +191,21 @@ export function Hero() {
           </span>
 
           <h1 className="mt-4 text-[clamp(1.75rem,6.5vw,3.25rem)] leading-[1.08] font-extrabold tracking-[-0.035em] text-balance text-teks">
-            Temukan editor video yang bisa dipercaya
+            Cari editor video yang hasil kerjanya bisa Anda lihat dulu
           </h1>
 
           <p className="mx-auto mt-4 max-w-md text-pretty text-[15px] leading-relaxed text-teks-kedua">
-            Sepakati harga lewat penawaran tertulis sebelum kerja dimulai. Semua
-            percakapan tersimpan kalau ada yang meleset.
+            Harga, tenggat, dan revisi disepakati tertulis sebelum kerja mulai.
+            Kalau ada yang meleset, percakapannya masih ada.
           </p>
 
           <div className="mt-6 flex flex-col items-stretch justify-center gap-2.5 sm:flex-row sm:items-center">
             <ButtonLink to="/kategori">
               <Play size={15} aria-hidden />
-              Cari pembuat video
+              Lihat editor
             </ButtonLink>
             <ButtonLink to="/daftar?peran=penyedia" varian="kedua">
-              Tawarkan jasa Anda
+              Pasang jasa Anda
             </ButtonLink>
           </div>
 
@@ -244,9 +244,10 @@ export function Hero() {
       </div>
 
       <p className="mt-12 text-center text-xs text-teks-samar">
-        Uang mengalir langsung ke editor. Yang dipegang platform cuma jejaknya.{' '}
+        Uang dikirim langsung ke editor. Platform menyimpan catatan
+        kesepakatannya.{' '}
         <Link to="/ketentuan" className="underline hover:text-teks-kedua">
-          Baca aturannya
+          Lihat ketentuan
         </Link>
       </p>
     </section>

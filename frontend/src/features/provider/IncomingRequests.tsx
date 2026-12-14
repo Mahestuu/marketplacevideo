@@ -23,8 +23,8 @@ export function IncomingRequests({ data }: Props) {
   if (daftar.length === 0) {
     return (
       <EmptyState
-        judul="Tidak ada permintaan masuk"
-        keterangan="Order baru muncul di sini setelah pelanggan menerima penawaran Anda."
+        judul="Belum ada permintaan baru"
+        keterangan="Order baru muncul di sini begitu pelanggan menyetujui penawaran Anda."
       />
     )
   }
@@ -54,7 +54,7 @@ export function IncomingRequests({ data }: Props) {
               {telat && (
                 <span className="inline-flex items-center gap-1 rounded-full bg-amber/12 px-2 py-0.5 text-[10px] font-semibold text-amber-teks ring-1 ring-amber/35 ring-inset">
                   <AlertTriangle size={10} aria-hidden />
-                  Lewat batas konfirmasi
+                  Sudah lewat batas konfirmasi
                 </span>
               )}
             </div>

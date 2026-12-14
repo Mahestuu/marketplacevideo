@@ -90,7 +90,7 @@ export const router = createBrowserRouter([
         element: (
           <PlaceholderPage
             judul="Lupa kata sandi"
-            keterangan="Pemulihan kata sandi lewat surel belum tersedia. Hubungi dukungan untuk membuka akun yang terkunci."
+            keterangan="Reset kata sandi lewat email belum tersedia. Untuk akun yang terkunci, hubungi dukungan."
           />
         ),
       },
@@ -103,7 +103,7 @@ export const router = createBrowserRouter([
         element: (
           <PlaceholderPage
             judul="Kebijakan privasi"
-            keterangan="Apa yang disimpan, berapa lama, dan siapa yang bisa melihatnya. Percakapan disimpan sebagai bukti sengketa."
+            keterangan="Data apa yang disimpan, berapa lama, dan siapa yang bisa membukanya. Percakapan disimpan sebagai bukti kalau ada sengketa."
           />
         ),
       },

@@ -175,7 +175,7 @@ export function DisputeList({ data }: Props) {
                   value={alasanPutusan}
                   onChange={(e) => setAlasanPutusan(e.target.value)}
                   rows={3}
-                  placeholder="Sebut bukti yang dipakai. Keputusan ini dibaca ulang saat banding."
+                  placeholder="Sebutkan bukti mana yang jadi dasar. Keputusan ini akan dibaca lagi kalau ada banding."
                   className="mt-1 w-full rounded-lg border border-kaca-garis bg-kaca px-2.5 py-2 text-[12px] text-teks outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-utama"
                 />
 
@@ -190,7 +190,7 @@ export function DisputeList({ data }: Props) {
                   onClick={() => {
                     if (alasanPutusan.trim().length < 20) {
                       setGalatPutusan(
-                        'Tulis alasan minimal 20 karakter. Keputusan tanpa alasan tidak bisa diperiksa ulang.',
+                        'Tulis minimal 20 karakter. Keputusan tanpa alasan tidak bisa ditinjau ulang.',
                       )
                       return
                     }

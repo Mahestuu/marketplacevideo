@@ -1,17 +1,17 @@
 import { Check, X } from 'lucide-react'
 
 const caraLama = [
-  'Portofolio tidak bisa dicek, siapa pun bisa mengaku',
-  'Harga ditebak di DM, revisi jadi bahan debat',
-  'Tidak ada tempat mengadu kalau pekerjaan berhenti',
-  'Bukti percakapan hilang bersama chat-nya',
+  'Editor tidak punya contoh kerja yang bisa dibuka',
+  'Angka disepakati di chat pribadi, lalu berubah',
+  'Revisi tidak dihitung, jadi berdebat tanpa ujung',
+  'Tidak ada yang bisa ditunjukkan kalau hasilnya meleset',
 ]
 
 const diSini = [
-  'Portofolio terbaca, identitas dan rekening penyedia dicek',
-  'Penawaran tertulis: harga, tenggat, revisi, cakupan',
-  'Jalur lapor resmi dengan keputusan yang tercatat',
-  'Percakapan tersimpan dan bisa dirujuk saat sengketa',
+  'Karya dan layanan terbuka untuk diperiksa siapa pun',
+  'Penawaran tertulis mengunci angka, tenggat, dan revisi',
+  'Sengketa diputus admin dengan alasan tertulis',
+  'Percakapan tersimpan dan bisa dibuka ulang kapan saja',
 ]
 
 export function TrustSection() {
@@ -19,10 +19,10 @@ export function TrustSection() {
     <section id="kenapa" className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
       <div className="mb-10 max-w-xl">
         <p className="mb-2 text-[11px] font-semibold tracking-[0.06em] text-teks-samar uppercase">
-          Kenapa di sini
+          Pembandingnya
         </p>
         <h2 className="text-[clamp(1.35rem,4vw,2rem)] leading-tight font-extrabold tracking-[-0.02em] text-balance text-teks">
-          Yang berubah ketika ada yang mencatat
+          Bedanya dengan pesan lewat chat pribadi
         </h2>
       </div>
 
@@ -30,7 +30,7 @@ export function TrustSection() {
         {/* cara lama — permukaan pudar */}
         <div className="rounded-[var(--radius)] border border-dashed border-teks/15 bg-teks/[0.02] p-5">
           <p className="mb-4 text-[11px] font-semibold tracking-[0.06em] text-teks-samar uppercase">
-            Cara lama
+            Lewat chat pribadi
           </p>
           <ul className="flex flex-col gap-3">
             {caraLama.map((t) => (
@@ -51,7 +51,7 @@ export function TrustSection() {
             className="pointer-events-none absolute -top-16 -right-16 h-40 w-40 rounded-full bg-emerald/8 blur-2xl"
           />
           <p className="mb-4 text-[11px] font-semibold tracking-[0.06em] text-emerald-teks uppercase">
-            Di sini
+            Di EVICOMP
           </p>
           <ul className="relative flex flex-col gap-3">
             {diSini.map((t) => (
@@ -68,10 +68,9 @@ export function TrustSection() {
 
       {/* baris jujur — wajib */}
       <p className="mt-6 mb-2 flex flex-wrap items-center gap-2 rounded-xl border border-amber/25 bg-amber/[0.06] px-4 py-3.5 text-[12px] leading-relaxed text-teks-kedua">
-        <span className="font-semibold text-amber-teks">Satu hal yang perlu Anda tahu:</span>
-        platform ini tidak menahan uang Anda. Pembayaran masuk langsung ke pembuat jasa.
-        Yang dijaga di sini buktinya: penawaran tertulis, jejak status, dan percakapan
-        yang bisa dirujuk.
+        <span className="font-semibold text-amber-teks">Uangnya tidak lewat kami.</span>{' '}
+        Anda transfer langsung ke editor. Yang kami simpan catatannya: penawaran,
+        riwayat status, dan percakapan yang bisa dibuka lagi kalau ada masalah.
       </p>
     </section>
   )

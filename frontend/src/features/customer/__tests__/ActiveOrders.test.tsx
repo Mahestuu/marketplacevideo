@@ -14,7 +14,7 @@ describe('ActiveOrders', () => {
 
   it('menampilkan keadaan kosong untuk customer baru', () => {
     renderTertutup(<ActiveOrders data={[]} />)
-    expect(screen.getByText('Belum ada order berjalan')).toBeInTheDocument()
+    expect(screen.getByText('Belum ada order yang berjalan')).toBeInTheDocument()
   })
 
   it('menautkan tiap baris ke halaman order lewat kode', () => {

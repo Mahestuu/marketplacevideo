@@ -11,8 +11,8 @@ import { Button } from '@/components/ui/Button'
 const syarat = [
   'Kartu identitas yang masih berlaku (KTP atau paspor)',
   'Nomor rekening atas nama sendiri, bukan nama orang lain',
-  'Tautan portofolio yang bisa dibuka publik minimal tiga karya',
-  'Riwayat kerja: alat yang dipakai dan pengalaman yang bisa diverifikasi',
+  'Tautan portofolio publik berisi minimal tiga karya',
+  'Pengalaman kerja: alat yang Anda pakai dan riwayat yang bisa dicek',
 ]
 
 export function ProviderVerificationPage() {
@@ -65,7 +65,7 @@ export function ProviderVerificationPage() {
             id: 'v-2',
             waktu: profil.submittedAt,
             judul: 'Pengajuan verifikasi dikirim',
-            keterangan: 'Dokumen diterima sistem dan menunggu pemeriksaan admin.',
+            keterangan: 'Dokumen sudah masuk dan menunggu ditinjau admin.',
             status: 'menunggu' as const,
           },
         ]
@@ -76,7 +76,7 @@ export function ProviderVerificationPage() {
             id: 'v-3',
             waktu: profil.verifiedAt,
             judul: 'Verifikasi disetujui',
-            keterangan: 'Diperiksa admin. Penawaran Anda bisa diterima pelanggan.',
+            keterangan: 'Sudah ditinjau admin. Penawaran Anda sekarang bisa diterima pelanggan.',
             status: 'disetujui' as const,
           },
         ]
@@ -91,8 +91,8 @@ export function ProviderVerificationPage() {
             <div className="min-w-0">
               <h2 className="text-[15px] font-bold text-teks">Status verifikasi</h2>
               <p className="mt-0.5 max-w-lg text-[11.5px] leading-relaxed text-teks-kedua">
-                Verifikasi menggantikan jaminan uang. Platform tidak menahan pembayaran, jadi
-                identitas dan rekening Anda yang diperiksa.
+                Karena platform tidak menahan uang, yang diperiksa adalah identitas dan
+                rekening Anda. Itu pengganti jaminan.
               </p>
             </div>
             <StatusBadge kind="verifikasi" value={verifikasi} />
@@ -140,8 +140,8 @@ export function ProviderVerificationPage() {
           </dl>
 
           <p className="mt-2.5 text-[10.5px] leading-relaxed text-teks-samar">
-            Rekening dikunci selama ada order aktif. Perubahan rekening saat order berjalan
-            ditolak sistem.
+            Rekening tidak bisa diubah selama ada order aktif. Sistem menolak perubahan
+            di tengah pekerjaan.
           </p>
         </Card>
 
@@ -195,7 +195,7 @@ export function ProviderVerificationPage() {
                     Foto KTP
                   </label>
                   <p className="mt-0.5 text-[10.5px] text-teks-samar">
-                    Hanya admin yang bisa membuka berkas ini. JPG atau PNG, maks 5 MB.
+                    Berkas ini cuma bisa dibuka admin. Format JPG atau PNG, maksimal 5 MB.
                   </p>
                   <input
                     id="ktp"
@@ -215,7 +215,7 @@ export function ProviderVerificationPage() {
                     Tautan portofolio
                   </label>
                   <p className="mt-0.5 text-[10.5px] text-teks-samar">
-                    Tiga karya minimal, bisa dibuka tanpa login.
+                    Minimal tiga karya, dan tautannya bisa dibuka tanpa login.
                   </p>
                   <input
                     id="tautan-portofolio"
@@ -278,10 +278,10 @@ export function ProviderVerificationPage() {
             ) : (
               <p className="text-[11.5px] leading-relaxed text-teks-kedua">
                 {verifikasi === 'menunggu'
-                  ? 'Pengajuan Anda sedang diperiksa admin. Anda akan melihat hasilnya di halaman ini.'
+                  ? 'Pengajuan Anda sedang ditinjau admin. Hasilnya muncul di halaman ini.'
                   : verifikasi === 'disetujui'
                     ? 'Akun Anda sudah terverifikasi. Penawaran Anda bisa diterima pelanggan.'
-                    : 'Ajukan ulang setelah memperbaiki dokumen yang ditolak.'}
+                    : 'Perbaiki dokumen yang ditolak, lalu ajukan lagi.'}
               </p>
             )}
           </Card>

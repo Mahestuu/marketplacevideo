@@ -38,13 +38,13 @@ export function EarningsCard({ data, total: dariServer }: Props) {
       className="rounded-xl border border-kaca-garis bg-kaca/60 p-3.5 backdrop-blur-md"
     >
       <div className="mb-2 flex items-center justify-between gap-2">
-        <p className="text-[11px] font-medium text-teks-kedua">Pendapatan tercatat</p>
+        <p className="text-[11px] font-medium text-teks-kedua">Pemasukan</p>
         <Wallet size={14} aria-hidden className="shrink-0 text-emerald-teks" />
       </div>
 
       {total === 0 ? (
         <p className="text-[12.5px] leading-snug font-semibold text-teks-kedua">
-          Belum ada pendapatan tercatat
+          Belum ada pemasukan
         </p>
       ) : (
         <p className="mono text-2xl leading-none font-bold text-teks">{formatRupiah(total)}</p>

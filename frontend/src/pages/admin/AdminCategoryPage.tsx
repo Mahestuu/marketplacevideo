@@ -18,7 +18,7 @@ export function AdminCategoryPage() {
       <div className="flex flex-col gap-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <p className="max-w-xl text-[12.5px] leading-relaxed text-teks-kedua">
-            Kategori dua tingkat. Yang dipakai di beranda hanya tingkat induk.
+            Kategori terdiri dari dua tingkat. Beranda cuma menampilkan yang induk.
           </p>
           <Button
             varian="kedua"

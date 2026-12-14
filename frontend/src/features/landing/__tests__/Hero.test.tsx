@@ -12,17 +12,17 @@ describe('Hero', () => {
   it('menyatakan janji utama dalam satu kalimat', () => {
     renderTertutup(<Hero />)
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
-      'Temukan editor video yang bisa dipercaya',
+      'Cari editor video yang hasil kerjanya bisa Anda lihat dulu',
     )
   })
 
   it('menawarkan dua jalan keluar: cari jasa dan tawarkan jasa', () => {
     renderTertutup(<Hero />)
-    expect(screen.getByRole('link', { name: 'Cari pembuat video' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'Lihat editor' })).toHaveAttribute(
       'href',
       '/kategori',
     )
-    expect(screen.getByRole('link', { name: 'Tawarkan jasa Anda' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'Pasang jasa Anda' })).toHaveAttribute(
       'href',
       '/daftar?peran=penyedia',
     )

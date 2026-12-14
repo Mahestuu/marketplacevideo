@@ -16,20 +16,20 @@ export function FinalCta() {
 
       <div className="relative mx-auto max-w-xl text-center">
         <h2 className="text-[clamp(1.5rem,5vw,2.25rem)] leading-[1.15] font-extrabold tracking-[-0.03em] text-balance text-teks">
-          Video berikutnya dimulai dengan penawaran yang jelas
+          Butuh editor untuk video berikutnya
         </h2>
         <p className="mx-auto mt-3 max-w-md text-[13px] leading-relaxed text-pretty text-teks-kedua">
-          Mencari dan membandingkan gratis. Anda hanya membayar pembuat jasa,
-          dan semuanya tercatat sejak penawaran pertama.
+          Tidak ada biaya untuk melihat-lihat. Uang Anda masuk ke editor, bukan
+          ke rekening platform, dan percakapannya tetap ada kalau perlu dibuka lagi.
         </p>
 
         <div className="mt-7 flex flex-col items-stretch justify-center gap-2.5 sm:flex-row sm:items-center">
           <ButtonLink to="/kategori">
-            Cari pembuat video
+            Mulai cari editor
             <ArrowRight size={15} aria-hidden />
           </ButtonLink>
           <ButtonLink to="/daftar" varian="kedua">
-            Buat akun gratis
+            Daftar dulu
           </ButtonLink>
         </div>
       </div>

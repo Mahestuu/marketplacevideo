@@ -10,8 +10,8 @@ export function AdminVerificationPage() {
     <ShellSesi judul="Verifikasi pembuat jasa" hanya={['admin', 'super_admin']}>
       <div className="flex flex-col gap-4">
         <p className="max-w-2xl text-[12.5px] leading-relaxed text-teks-kedua">
-          Setiap pembuat jasa diperiksa sebelum penawarannya boleh diterima. Verifikasi
-          diperiksa ulang saat penawaran diterima, bukan hanya saat pengajuan.
+          Editor diperiksa sebelum penawarannya bisa diterima pelanggan. Statusnya dicek lagi
+          tiap kali penawaran diterima, bukan cuma waktu pengajuan.
         </p>
 
         <Card className="p-4">
@@ -25,7 +25,7 @@ export function AdminVerificationPage() {
         </Card>
 
         <p className="text-[11px] text-teks-samar">
-          Setiap keputusan menulis jejak audit: siapa memutuskan, kapan, dan alasannya.
+          Tiap keputusan meninggalkan jejak audit: siapa yang memutuskan, kapan, dan alasannya.
         </p>
       </div>
     </ShellSesi>

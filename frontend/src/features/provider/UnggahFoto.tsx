@@ -64,7 +64,7 @@ export function UnggahFoto({ onUnggah, urlSekarang, sedangKirim, label = 'Foto s
           >
             {tampil ? 'Ganti foto' : 'Pilih foto'}
           </Button>
-          <p className="text-[11px] text-teks-samar">JPG, PNG, atau WebP. Maks 2 MB. Dipotong 16:9.</p>
+          <p className="text-[11px] text-teks-samar">JPG, PNG, atau WebP, maksimal 2 MB. Rasio dipotong 16:9.</p>
         </div>
       </div>
 

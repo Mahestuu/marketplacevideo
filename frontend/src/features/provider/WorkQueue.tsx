@@ -25,8 +25,8 @@ export function WorkQueue({ data }: Props) {
   if (daftar.length === 0) {
     return (
       <EmptyState
-        judul="Tidak ada pekerjaan berjalan"
-        keterangan="Order yang sudah dikonfirmasi pembayarannya muncul di sini."
+        judul="Belum ada yang dikerjakan"
+        keterangan="Order yang pembayarannya sudah Anda konfirmasi tampil di sini."
       />
     )
   }

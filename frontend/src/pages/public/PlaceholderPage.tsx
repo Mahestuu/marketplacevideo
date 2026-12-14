@@ -14,7 +14,7 @@ export function PlaceholderPage({ judul, keterangan }: Props) {
       </h1>
       <p className="mt-2 text-sm text-pretty text-teks-kedua">{keterangan}</p>
       <ButtonLink to="/" varian="kedua" ukuran="sm" className="mt-6">
-        Kembali ke beranda
+        Balik ke beranda
       </ButtonLink>
     </div>
   )

@@ -53,10 +53,10 @@ export function ProfilEditorPage() {
       <div className="mx-auto w-full max-w-3xl px-4 py-16">
         <EmptyState
           judul="Editor tidak ditemukan"
-          keterangan="Alamat profil ini mungkin salah, atau editornya sudah tidak aktif."
+          keterangan="Alamatnya mungkin salah, atau editornya sudah tidak aktif lagi."
           aksi={
             <Link to="/kategori" className="text-sm font-semibold text-utama-teks underline">
-              Jelajahi editor lain
+              Lihat editor lain
             </Link>
           }
         />
@@ -91,7 +91,7 @@ export function ProfilEditorPage() {
             {profil.terverifikasi ? (
               <Badge tone="info">Terverifikasi</Badge>
             ) : (
-              <Badge tone="netral">Belum terverifikasi</Badge>
+              <Badge tone="netral">Belum diverifikasi</Badge>
             )}
           </div>
 
@@ -148,7 +148,7 @@ export function ProfilEditorPage() {
 
           {sayaSendiri ? (
             <p className="max-w-[18rem] text-[11.5px] leading-relaxed text-teks-samar">
-              Ini profil publik Anda. Percakapan dibuka dari sisi pelanggan.
+              Ini profil publik Anda sendiri. Untuk mencoba chat, buka dari akun pelanggan.
             </p>
           ) : (
             <>
@@ -160,12 +160,12 @@ export function ProfilEditorPage() {
                     {
                       onSuccess: (hasil) => pindah(`/pesan/${hasil.code}`),
                       onError: (e) =>
-                        setGalat(e instanceof Error ? e.message : 'Percakapan gagal dibuka.'),
+                        setGalat(e instanceof Error ? e.message : 'Chat gagal dibuka.'),
                     },
                   )
                 }
                 disabled={mulai.isPending || !pengguna}
-                title={pengguna ? undefined : 'Masuk dulu untuk memulai percakapan'}
+                title={pengguna ? undefined : 'Masuk dulu untuk mulai chat'}
                 className="inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-xl bg-utama px-4 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto dark:bg-cyan dark:text-slate-950"
               >
                 <MessageSquare size={15} aria-hidden />

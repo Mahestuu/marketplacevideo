@@ -23,7 +23,7 @@ export function RegisterPage() {
           Buat akun
         </h1>
         <p className="mt-1.5 mb-5 text-sm text-teks-kedua">
-          Satu akun untuk memesan dan menawarkan jasa.
+          Satu akun, satu peran. Pilih mau memesan atau menawarkan jasa, dan itu tidak bisa diubah belakangan.
         </p>
 
         <Tabs

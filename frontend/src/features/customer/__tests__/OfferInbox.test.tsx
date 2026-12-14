@@ -86,6 +86,6 @@ describe('OfferInbox', () => {
 
   it('tanpa penawaran menampilkan keadaan kosong, bukan daftar palsu', () => {
     renderInbox([])
-    expect(screen.getByText(/Tidak ada penawaran menunggu jawaban/i)).toBeInTheDocument()
+    expect(screen.getByText(/Tidak ada penawaran yang menunggu/i)).toBeInTheDocument()
   })
 })

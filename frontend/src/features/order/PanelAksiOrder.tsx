@@ -102,8 +102,8 @@ export function PanelAksiOrder({ order, sisi }: Props) {
         <p className="flex items-start gap-1.5 rounded-lg bg-amber/10 px-3 py-2 text-[11.5px] leading-relaxed text-amber-teks">
           <AlertTriangle size={13} aria-hidden className="mt-[2px] shrink-0" />
           <span>
-            Order ini sedang disengketakan. Tidak ada yang bisa bergerak sampai admin memutuskan.
-            percakapan tetap terbuka.
+            Order ini sedang disengketakan. Semua tombol terkunci sampai admin memberi
+            keputusan. Chat tetap bisa dipakai.
           </span>
         </p>
       )}
@@ -161,7 +161,7 @@ export function PanelAksiOrder({ order, sisi }: Props) {
                     className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-lg border border-dashed border-kaca-garis text-[12px] text-teks-kedua"
                   >
                     <Upload size={13} aria-hidden />
-                    {berkas ? berkas.name : 'Pilih foto bukti (maks 5 MB)'}
+                    {berkas ? berkas.name : 'Pilih foto bukti, maksimal 5 MB'}
                   </button>
                 </div>
 
@@ -221,7 +221,7 @@ export function PanelAksiOrder({ order, sisi }: Props) {
       {sisi === 'penyedia' && order.status === 'menunggu_konfirmasi' && (
         <>
           <p className="rounded-lg bg-amber/10 px-3 py-2 text-[11.5px] leading-relaxed text-amber-teks">
-            Periksa mutasi rekening Anda dulu. Konfirmasi hanya bila dana benar-benar masuk.
+            Buka mutasi rekening dulu. Tekan konfirmasi hanya kalau dananya memang sudah masuk.
           </p>
 
           {mode !== 'tolak' ? (
@@ -249,7 +249,7 @@ export function PanelAksiOrder({ order, sisi }: Props) {
               <Textarea
                 label="Alasan penolakan"
                 rows={2}
-                placeholder="Dana belum masuk / nominal tidak sesuai"
+                placeholder="Dana belum masuk atau nominalnya beda"
                 value={alasan}
                 onChange={(e) => setAlasan(e.target.value)}
               />
@@ -293,7 +293,7 @@ export function PanelAksiOrder({ order, sisi }: Props) {
               placeholder="https://drive.google.com/…"
               value={tautan}
               onChange={(e) => setTautan(e.target.value)}
-              petunjuk="Tautan harus bisa dibuka pelanggan tanpa meminta izin."
+              petunjuk="Pastikan tautannya bisa dibuka pelanggan tanpa harus minta akses."
             />
             <Textarea
               label="Catatan"
@@ -362,7 +362,7 @@ export function PanelAksiOrder({ order, sisi }: Props) {
               <Textarea
                 label="Apa yang perlu diperbaiki"
                 rows={3}
-                placeholder="Sebutkan bagian dan waktu kejadiannya."
+                placeholder="Sebutkan bagian mana dan kapan kejadiannya."
                 value={alasan}
                 onChange={(e) => setAlasan(e.target.value)}
               />
@@ -408,7 +408,7 @@ export function PanelAksiOrder({ order, sisi }: Props) {
           ) : (
             <div className="flex flex-col gap-2.5 rounded-xl border border-kaca-garis bg-kaca/60 p-3">
               <div className="flex flex-col gap-1">
-                <p className="text-[11.5px] font-semibold text-teks">Nilai hasil kerjanya</p>
+                <p className="text-[11.5px] font-semibold text-teks">Beri penilaian</p>
                 <div className="flex gap-1">
                   {[1, 2, 3, 4, 5].map((n) => (
                     <button
@@ -460,7 +460,7 @@ export function PanelAksiOrder({ order, sisi }: Props) {
               </div>
 
               <p className="text-[10.5px] text-teks-samar">
-                Ulasan hanya bisa dikirim dalam 7 hari setelah order selesai.
+                Ulasan bisa dikirim paling lambat 7 hari setelah order selesai.
               </p>
             </div>
           )}
@@ -488,8 +488,8 @@ export function PanelAksiOrder({ order, sisi }: Props) {
             <div>
               <p className="text-[12px] font-semibold text-teks">Buka sengketa</p>
               <p className="mt-0.5 text-[11px] leading-relaxed text-teks-kedua">
-                Order dibekukan sampai admin memutuskan. Tidak bisa selesai, tidak bisa batal.
-                Percakapan tetap terbuka; damai bisa dinegosiasikan di sana.
+                Order dibekukan sampai admin memutuskan: tidak bisa diselesaikan dan tidak
+                bisa dibatalkan. Kalau mau berdamai, bicarakan di chat.
               </p>
 
               <label
@@ -522,7 +522,7 @@ export function PanelAksiOrder({ order, sisi }: Props) {
                 value={isiSengketa}
                 onChange={(e) => setIsiSengketa(e.target.value)}
                 rows={3}
-                placeholder="Sebut urutan kejadiannya. Admin memutuskan dari tulisan ini."
+                placeholder="Tulis kejadiannya berurutan. Admin akan membaca ini saat memutuskan."
                 className="mt-1 w-full rounded-lg border border-kaca-garis bg-kaca px-2.5 py-2 text-[12px] text-teks outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-utama"
               />
 
@@ -538,7 +538,7 @@ export function PanelAksiOrder({ order, sisi }: Props) {
                   onClick={() => {
                     if (isiSengketa.trim().length < 20) {
                       setGalat(
-                        'Jelaskan minimal 20 karakter. Admin memutuskan dari tulisan ini.',
+                        'Tulis minimal 20 karakter. Admin membaca ini sebagai dasar keputusan.',
                       )
                       return
                     }
@@ -578,12 +578,12 @@ export function PanelAksiOrder({ order, sisi }: Props) {
           {order.status === 'selesai' ? (
             <>
               <CheckCircle2 size={12} aria-hidden className="text-emerald-teks" />
-              Order selesai. Kesepakatan dan hasilnya tersimpan sebagai jejak.
+              Order rampung. Kesepakatan dan hasilnya tersimpan.
             </>
           ) : (
             <>
               <XCircle size={12} aria-hidden className="text-teks-samar" />
-              Order dibatalkan sebelum ada pembayaran.
+              Order dibatalkan sebelum ada uang yang dikirim.
             </>
           )}
         </p>

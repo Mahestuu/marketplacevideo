@@ -34,7 +34,7 @@ export function FormPenawaran({ onKirim, sedangKirim, onBatal }: Props) {
     const angka = Number(harga.replace(/\D/g, ''))
 
     if (!Number.isFinite(angka) || angka < 10000) {
-      setGalat('Harga minimal Rp10.000.')
+      setGalat('Harga paling rendah Rp10.000.')
       return
     }
 
@@ -65,7 +65,7 @@ export function FormPenawaran({ onKirim, sedangKirim, onBatal }: Props) {
         value={harga}
         onChange={(e) => setHarga(e.target.value)}
         galat={galat ?? undefined}
-        petunjuk="Harga final yang mengikat bila diterima."
+        petunjuk="Kalau diterima, angka ini yang berlaku."
       />
 
       <div className="grid gap-2.5 sm:grid-cols-3">
@@ -115,7 +115,7 @@ export function FormPenawaran({ onKirim, sedangKirim, onBatal }: Props) {
       </div>
 
       <p className="text-[10.5px] leading-relaxed text-teks-kedua">
-        Penawaran berlaku 7 hari. Mengirim penawaran baru menggantikan yang masih terbuka.
+        Penawaran berlaku 7 hari. Kirim penawaran baru dan yang lama otomatis diganti.
       </p>
     </div>
   )

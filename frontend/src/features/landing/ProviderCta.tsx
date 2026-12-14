@@ -4,18 +4,18 @@ import { ButtonLink } from '@/components/ui/ButtonLink'
 const keuntungan = [
   {
     Ikon: FolderOpen,
-    judul: 'Portofolio permanen',
-    isi: 'Karya Anda menempel di profil, tidak tenggelam di unggahan lama. Setiap layanan punya halamannya sendiri.',
+    judul: 'Profil yang tidak tenggelam',
+    isi: 'Karya Anda menetap di profil. Tiap layanan punya halaman sendiri yang bisa dibagikan ke siapa saja.',
   },
   {
     Ikon: History,
-    judul: 'Rekam jejak yang bekerja untuk Anda',
-    isi: 'Order selesai, rating, dan sengketa yang dimenangkan terlihat oleh calon pemesan. Kerja bagus menumpuk jadi reputasi.',
+    judul: 'Reputasi yang terbaca',
+    isi: 'Jumlah order selesai, ulasan, dan sengketa yang Anda menangkan tampil di profil. Makin lama bekerja, makin gampang orang percaya.',
   },
   {
     Ikon: BadgeCheck,
-    judul: 'Penawaran yang bisa dirujuk',
-    isi: 'Penawaran tertulis melindungi Anda juga: cakupan kerja jelas, revisi dihitung, permintaan di luar itu jadi order baru.',
+    judul: 'Batas kerja yang jelas',
+    isi: 'Penawaran tertulis juga melindungi Anda. Cakupan kerja tertulis, revisi dihitung, permintaan di luar itu jadi order baru.',
   },
 ]
 
@@ -31,18 +31,18 @@ export function ProviderCta() {
         <div className="relative grid gap-8 lg:grid-cols-[1fr_1.15fr] lg:items-center">
           <div>
             <p className="mb-2 text-[11px] font-semibold tracking-[0.06em] text-purple-teks uppercase">
-              Untuk pembuat jasa
+              Untuk editor
             </p>
             <h2 className="text-[clamp(1.35rem,4vw,2rem)] leading-tight font-extrabold tracking-[-0.02em] text-balance text-teks">
-              Kerja Anda layak punya bukti, bukan cuma tangkapan layar
+              Punya ruang untuk menunjukkan hasil kerja
             </h2>
             <p className="mt-3 max-w-md text-[13px] leading-relaxed text-pretty text-teks-kedua">
-              Daftar gratis. Verifikasi identitas sekali, lalu tiap order yang selesai
-              menambah rekam jejak untuk calon pemesan berikutnya.
+              Daftar tidak dipungut biaya. Kirim identitas sekali untuk verifikasi,
+              lalu setiap order yang rampung menambah catatan di profil Anda.
             </p>
 
             <ButtonLink to="/daftar?peran=penyedia" className="mt-5">
-              Tawarkan jasa Anda
+              Buka profil editor
               <ArrowRight size={15} aria-hidden />
             </ButtonLink>
           </div>

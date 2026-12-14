@@ -6,23 +6,23 @@ const kolom = [
   {
     judul: 'Pasar',
     tautan: [
-      { label: 'Jelajahi kategori', href: '/kategori' },
-      { label: 'Cara kerja', href: '/#cara-kerja' },
-      { label: 'Kenapa di sini', href: '/#kenapa' },
+      { label: 'Semua kategori', href: '/kategori' },
+      { label: 'Alurnya', href: '/#cara-kerja' },
+      { label: 'Bedanya', href: '/#kenapa' },
     ],
   },
   {
-    judul: 'Untuk pembuat jasa',
+    judul: 'Untuk editor',
     tautan: [
-      { label: 'Tawarkan jasa', href: '/daftar?peran=penyedia' },
-      { label: 'Verifikasi penyedia', href: '/#verifikasi' },
+      { label: 'Pasang jasa', href: '/daftar?peran=penyedia' },
+      { label: 'Soal verifikasi', href: '/ketentuan#verifikasi' },
       { label: 'Aturan penawaran', href: '/ketentuan#penawaran' },
     ],
   },
   {
     judul: 'Bantuan',
     tautan: [
-      { label: 'Cara menyelesaikan sengketa', href: '/ketentuan#sengketa' },
+      { label: 'Penyelesaian sengketa', href: '/ketentuan#sengketa' },
       { label: 'Ketentuan layanan', href: '/ketentuan' },
       { label: 'Kebijakan privasi', href: '/privasi' },
     ],

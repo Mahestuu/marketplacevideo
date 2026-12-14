@@ -43,8 +43,9 @@ export function AdminSettingsPage() {
     <ShellSesi judul="Pengaturan" hanya={['admin', 'super_admin']}>
       <div className="flex flex-col gap-4">
         <p className="max-w-2xl text-[12.5px] leading-relaxed text-teks-kedua">
-          Setiap perubahan menulis baris audit: siapa mengubah, kapan, dari nilai apa ke nilai apa.
-          Tanpa jejak, nilai yang berubah tidak bisa dipertanggungjawabkan saat sengketa diperiksa.
+          Tiap perubahan tercatat di audit: siapa yang mengubah, kapan, dan dari nilai apa ke
+          nilai apa. Tanpa catatan itu, perubahan nilai tidak bisa dipertanggungjawabkan saat
+          sengketa diperiksa.
         </p>
 
         {pesan && (
@@ -67,7 +68,7 @@ export function AdminSettingsPage() {
             </p>
           ) : baris.length === 0 ? (
             <p className="py-4 text-[12px] text-teks-kedua">
-              Belum ada pengaturan tersimpan. Nilai bawaan dipakai sampai baris pertama dibuat.
+              Belum ada pengaturan yang disimpan. Nilai bawaan tetap dipakai sampai baris pertama dibuat.
             </p>
           ) : (
             <ul className="flex flex-col divide-y divide-kaca-garis">
@@ -115,7 +116,7 @@ export function AdminSettingsPage() {
 
           {audit.length === 0 ? (
             <p className="py-4 text-[12px] text-teks-kedua">
-              Belum ada tindakan tercatat. Verifikasi, keputusan sengketa, dan penangguhan akan
+              Belum ada tindakan yang tercatat. Verifikasi, keputusan sengketa, dan penangguhan
               muncul di sini.
             </p>
           ) : (

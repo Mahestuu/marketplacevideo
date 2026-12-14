@@ -30,7 +30,7 @@ export function CustomerDashboardPage() {
             Halo, {namaDepan}
           </h2>
           <p className="mt-0.5 text-[12px] text-teks-kedua">
-            Ini yang sedang berjalan sekarang.
+            Yang sedang berjalan sekarang.
           </p>
         </div>
 

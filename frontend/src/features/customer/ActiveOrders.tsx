@@ -23,16 +23,16 @@ export function ActiveOrders({ data, sisi = 'pelanggan' }: Props) {
   if (daftar.length === 0) {
     return (
       <EmptyState
-        judul="Belum ada order berjalan"
+        judul="Belum ada order yang berjalan"
         keterangan={
           sisi === 'pelanggan'
-            ? 'Order muncul di sini setelah penawaran diterima dan order dibuat.'
-            : 'Order masuk muncul di sini setelah pelanggan menerima penawaran Anda.'
+            ? 'Order baru tampil di sini setelah Anda menyetujui penawaran.'
+            : 'Begitu pelanggan menyetujui penawaran Anda, ordernya muncul di sini.'
         }
         aksi={
           sisi === 'pelanggan' ? (
             <ButtonLink to="/kategori" varian="kedua" ukuran="sm">
-              Cari pembuat video
+              Cari editor
             </ButtonLink>
           ) : undefined
         }

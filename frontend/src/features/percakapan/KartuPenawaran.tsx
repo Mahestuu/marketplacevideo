@@ -15,7 +15,7 @@ interface Props {
 
 const LABEL: Record<Offer['status'], string> = {
   terkirim: 'Menunggu jawaban Anda',
-  digantikan: 'Digantikan versi lebih baru',
+  digantikan: 'Sudah diganti penawaran baru',
   diterima: 'Diterima',
   ditolak: 'Ditolak',
   ditutup: 'Ditutup',

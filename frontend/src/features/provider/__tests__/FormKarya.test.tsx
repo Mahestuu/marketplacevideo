@@ -25,7 +25,7 @@ it('menolak tautan yang bukan url', async () => {
   await userEvent.type(screen.getByLabelText(/tautan video/i), 'bukan-url')
   await userEvent.click(screen.getByRole('button', { name: /simpan/i }))
   expect(kirim).not.toHaveBeenCalled()
-  expect(screen.getByText(/alamat yang sah/i)).toBeInTheDocument()
+  expect(screen.getByText(/harus alamat yang valid/i)).toBeInTheDocument()
 })
 
 it('menolak karya tanpa kategori', async () => {

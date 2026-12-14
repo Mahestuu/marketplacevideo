@@ -29,7 +29,7 @@ export function KategoriIndukPage() {
           {isLoading ? 'Memuat…' : (data?.name ?? 'Kategori tidak ditemukan')}
         </h1>
         <p className="mt-2 max-w-2xl text-[15px] text-teks-kedua">
-          Pilih jenis konten dulu. Format video bisa disaring di halaman berikutnya.
+          Pilih satu jenis konten. Di dalamnya Anda bisa menyaring editor berdasarkan format video.
         </p>
       </header>
 
@@ -43,8 +43,8 @@ export function KategoriIndukPage() {
 
       {isError && (
         <EmptyState
-          judul="Kategori tidak ditemukan"
-          keterangan="Alamat ini mungkin salah, atau kategorinya sudah tidak aktif."
+          judul="Kategori ini tidak ada"
+          keterangan="Alamatnya mungkin salah ketik, atau kategorinya sudah ditutup."
           aksi={
             <Link to="/kategori" className="text-sm font-semibold text-utama-teks underline">
               Kembali ke semua kategori
@@ -55,8 +55,8 @@ export function KategoriIndukPage() {
 
       {data && (data.children?.length ?? 0) === 0 && (
         <EmptyState
-          judul="Belum ada subkategori"
-          keterangan="Kategori ini belum dipecah jadi jenis konten yang lebih spesifik."
+          judul="Belum dipecah jadi subkategori"
+          keterangan="Kategori ini masih satu kelompok besar. Belum ada pembagian yang lebih rinci."
           aksi={
             <Link to="/kategori" className="text-sm font-semibold text-utama-teks underline">
               Kembali ke semua kategori

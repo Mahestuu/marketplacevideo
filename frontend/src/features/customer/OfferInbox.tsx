@@ -33,8 +33,8 @@ export function OfferInbox({ data }: Props) {
   if (daftar.length === 0) {
     return (
       <EmptyState
-        judul="Tidak ada penawaran menunggu jawaban"
-        keterangan="Penawaran yang dikirim pembuat jasa akan muncul di sini untuk Anda putuskan."
+        judul="Tidak ada penawaran yang menunggu"
+        keterangan="Penawaran dari editor tampil di sini. Anda yang memutuskan mau lanjut atau tidak."
       />
     )
   }
@@ -50,7 +50,7 @@ export function OfferInbox({ data }: Props) {
         navigate(`/order/${hasil.orderCode}`)
       }
     } catch (e) {
-      setGalat(e instanceof Error ? e.message : 'Penawaran gagal diterima.')
+      setGalat(e instanceof Error ? e.message : 'Gagal menerima penawaran.')
     } finally {
       setSedang(null)
     }

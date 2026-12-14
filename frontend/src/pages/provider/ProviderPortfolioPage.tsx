@@ -93,8 +93,8 @@ export function ProviderPortfolioPage() {
       <div className="flex flex-col gap-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <p className="max-w-xl text-[12.5px] leading-relaxed text-teks-kedua">
-            Karya adalah alasan pelanggan memesan. Pasang tautan hasil kerja terbaik Anda, bukan
-            semuanya, cukup yang paling mewakili.
+            Pelanggan memesan karena melihat karya. Pasang tautan hasil terbaik Anda,
+            tidak perlu semuanya, cukup yang paling mewakili.
           </p>
           <Button ukuran="sm" onClick={() => setFormTerbuka((v) => !v)}>
             <Plus size={13} aria-hidden />
@@ -124,10 +124,10 @@ export function ProviderPortfolioPage() {
         {!isLoading && daftar.length === 0 && (
           <EmptyState
             judul="Belum ada karya"
-            keterangan="Katalog hanya menampilkan editor yang punya minimal satu karya atau layanan."
+            keterangan="Editor baru muncul di katalog kalau sudah punya setidaknya satu karya atau layanan."
             aksi={
               <Button ukuran="sm" onClick={() => setFormTerbuka(true)}>
-                Tambah karya pertama
+                Tambah karya
               </Button>
             }
           />

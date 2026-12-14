@@ -48,7 +48,7 @@ export function FormLayananBaru({ kategori, onSelesai, onBatal }: Props) {
 
     if (judul.trim().length < 4) return setGalat('Judul minimal 4 karakter.')
     if (!kategoriId) return setGalat('Pilih kategori lebih dulu.')
-    if (deskripsi.trim().length < 20) return setGalat('Deskripsi minimal 20 karakter.')
+    if (deskripsi.trim().length < 20) return setGalat('Deskripsi minimal 20 karakter')
     if (!Number.isFinite(angka) || angka < 1000) return setGalat('Harga mulai minimal Rp1.000.')
 
     setGalat(null)
@@ -77,8 +77,8 @@ export function FormLayananBaru({ kategori, onSelesai, onBatal }: Props) {
     return (
       <div className="rounded-2xl border border-amber/35 bg-amber/[0.07] p-3.5">
         <p className="text-[12.5px] text-teks-kedua">
-          Belum ada kategori tingkat dua. Minta admin menambahkan subkategori dulu: layanan
-          menempel di subkategori, bukan di kategori induk.
+          Subkategorinya belum ada. Minta admin membuat subkategori dulu, karena layanan
+          menempel di situ, bukan di kategori induk.
         </p>
         <Button varian="halus" ukuran="sm" className="mt-2.5" onClick={onBatal}>
           Tutup
@@ -113,7 +113,7 @@ export function FormLayananBaru({ kategori, onSelesai, onBatal }: Props) {
         label="Deskripsi"
         value={deskripsi}
         onChange={(e) => setDeskripsi(e.target.value)}
-        placeholder="Apa yang Anda kerjakan, apa yang tidak termasuk, dan apa yang diterima pembeli."
+        placeholder="Tulis apa yang Anda kerjakan, apa yang tidak masuk hitungan, dan apa yang pelanggan dapat."
         rows={4}
         maxLength={2000}
       />
@@ -125,7 +125,7 @@ export function FormLayananBaru({ kategori, onSelesai, onBatal }: Props) {
           onChange={(e) => setHarga(e.target.value)}
           inputMode="numeric"
           placeholder="850000"
-          petunjuk="Jangkar, bukan harga mati"
+          petunjuk="Harga pembuka"
         />
         <Input
           label="Pengerjaan (hari)"

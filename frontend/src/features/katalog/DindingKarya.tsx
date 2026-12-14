@@ -30,9 +30,9 @@ export function DindingKarya({ karya, className }: Props) {
           className,
         )}
       >
-        <p className="text-[15px] font-semibold text-teks">Editor ini belum memasang karya.</p>
+        <p className="text-[15px] font-semibold text-teks">Editor ini belum mengunggah karya.</p>
         <p className="mt-1 text-sm text-teks-kedua">
-          Karya adalah cara editor menunjukkan hasil kerjanya. Tanpa karya, sulit menilai.
+          Tanpa contoh karya, calon pelanggan tidak punya bahan untuk menilai.
         </p>
       </div>
     )

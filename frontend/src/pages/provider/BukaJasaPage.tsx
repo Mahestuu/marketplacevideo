@@ -80,9 +80,9 @@ export function BukaJasaPage() {
     <ShellSesi judul="Buka jasa" hanya={['user', 'admin', 'super_admin']}>
       {sudahPunya ? (
         <Card className="p-5">
-          <p className="text-[15px] font-semibold text-teks">Anda sudah membuka jasa.</p>
+          <p className="text-[15px] font-semibold text-teks">Anda sudah punya profil editor.</p>
           <p className="mt-1 text-sm text-teks-kedua">
-            Profil editor hanya bisa dibuat sekali. Kelola karya dan layanan dari menu penyedia.
+            Profil editor cuma bisa dibuat sekali. Karya dan layanan diatur dari menu editor.
           </p>
         </Card>
       ) : !pembuatJasa ? (
@@ -102,14 +102,14 @@ export function BukaJasaPage() {
             href="/daftar?peran=penyedia"
             className="mt-3 inline-flex min-h-10 items-center rounded-xl bg-utama px-4 text-sm font-semibold text-white dark:bg-cyan dark:text-slate-950"
           >
-            Daftar sebagai pembuat jasa
+            Buka profil editor
           </a>
         </Card>
       ) : (
         <div className="max-w-xl">
           <p className="mb-4 text-[13px] leading-relaxed text-teks-kedua">
-            Setelah profil dibuat, Anda bisa memasang karya dan layanan. Verifikasi dilakukan
-            terpisah. Karya dan layanan tetap tampil sebelum diverifikasi.
+            Setelah profil jadi, Anda bisa memasang karya dan layanan. Verifikasi diurus
+            terpisah, dan karya tetap tampil walau Anda belum diverifikasi.
           </p>
 
           <Card className="p-4">
@@ -152,7 +152,7 @@ export function BukaJasaPage() {
               <Textarea
                 label="Bio"
                 rows={4}
-                petunjuk="Apa yang Anda kerjakan, untuk siapa, dan apa yang membuat Anda berbeda."
+                petunjuk="Ceritakan apa yang Anda kerjakan, untuk siapa, dan apa yang bikin Anda beda."
                 galat={errors.bio?.message}
                 {...register('bio')}
               />

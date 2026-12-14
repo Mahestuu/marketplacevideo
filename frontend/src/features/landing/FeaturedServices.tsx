@@ -12,10 +12,10 @@ export function FeaturedServices() {
       <div className="mb-8 flex flex-wrap items-end justify-between gap-3">
         <div>
           <p className="mb-2 text-[11px] font-semibold tracking-[0.06em] text-teks-samar uppercase">
-            Layanan
+            Jasa
           </p>
           <h2 className="text-[clamp(1.35rem,4vw,2rem)] leading-tight font-extrabold tracking-[-0.02em] text-balance text-teks">
-            Yang sedang ditawarkan
+            Jasa yang baru masuk
           </h2>
         </div>
         <Link
@@ -43,7 +43,7 @@ export function FeaturedServices() {
         </div>
       ) : layanan.length === 0 ? (
         <p className="text-sm text-teks-kedua">
-          Belum ada layanan aktif. Pembuat jasa yang sudah terverifikasi bisa menambahkannya.
+          Belum ada editor yang memasang jasa. Begitu ada, daftarnya muncul di bagian ini.
         </p>
       ) : (
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">

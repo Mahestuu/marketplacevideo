@@ -24,24 +24,24 @@ interface Bagian {
 const BAGIAN: Bagian[] = [
   {
     id: 'peran',
-    judul: 'Peran platform',
+    judul: 'Apa yang EVICOMP lakukan',
     Ikon: ShieldCheck,
     butir: [
-      `${appName} mempertemukan orang yang butuh video dengan editor yang mengerjakannya. Platform tidak mempekerjakan editor dan tidak memproduksi video.`,
-      'Platform tidak menahan uang Anda. Tidak ada escrow, tidak ada saldo, tidak ada dompet digital. Pembayaran mengalir langsung dari pelanggan ke rekening editor.',
-      'Yang disimpan platform cuma jejaknya: penawaran tertulis, percakapan, bukti transfer, penyerahan hasil, dan riwayat status order. Jejak inilah yang dipakai kalau terjadi sengketa.',
-      'Setiap kesepakatan mengikat dua pihak yang membuatnya. Platform bukan pihak dalam kesepakatan itu.',
+      `${appName} cuma mempertemukan dua orang: yang butuh video dan yang bisa mengerjakannya. Kami tidak mempekerjakan editor dan tidak membuat video.`,
+      'Kami tidak memegang uang Anda. Tidak ada escrow, tidak ada saldo, tidak ada dompet digital. Transfer berjalan langsung dari pelanggan ke rekening editor.',
+      'Yang tersimpan di server kami: penawaran tertulis, percakapan, bukti transfer, kiriman hasil, dan riwayat status order. Ini yang dibuka kalau ada sengketa.',
+      'Kesepakatan mengikat pelanggan dan editor yang membuatnya. Kami bukan pihak di dalamnya.',
     ],
   },
   {
     id: 'verifikasi',
-    judul: 'Verifikasi editor',
+    judul: 'Status verifikasi editor',
     Ikon: FileCheck2,
     butir: [
-      'Editor boleh memasang layanan dan portofolio tanpa menunggu verifikasi. Karya dan jasanya tetap tampil di katalog, dengan lencana abu-abu yang menyatakan status sebenarnya.',
-      'Verifikasi adalah syarat untuk mengirim penawaran (yaitu berkomitmen pada harga dan tenggat), bukan syarat untuk mengobrol atau memasang karya.',
-      'Verifikasi diperiksa ulang setiap kali penawaran diterima. Editor yang statusnya dicabut tidak bisa membentuk order baru dari penawaran lama.',
-      'Verifikasi bukan jaminan hasil kerja. Ia pernyataan bahwa identitas dan rekam jejak editor sudah diperiksa admin.',
+      'Editor boleh memasang karya dan layanan kapan saja, tanpa menunggu verifikasi. Lencana abu-abu menunjukkan status yang sebenarnya.',
+      'Verifikasi baru diperlukan saat editor mengirim penawaran, karena penawaran berarti mengikat harga dan tenggat. Untuk chat dan memasang karya, belum perlu.',
+      'Status dicek ulang tiap kali sebuah penawaran diterima. Editor yang verifikasinya dicabut tidak bisa membentuk order baru dari penawaran lamanya.',
+      'Verifikasi bukan jaminan hasil kerja. Ia hanya catatan bahwa identitas dan rekam jejak editor sudah diperiksa admin.',
     ],
   },
   {
@@ -49,12 +49,12 @@ const BAGIAN: Bagian[] = [
     judul: 'Penawaran dan harga',
     Ikon: Anchor,
     butir: [
-      'Harga tidak dipatok di halaman layanan. Angka di sana adalah harga pembuka, bukan harga final. Harga final lahir dari penawaran tertulis di dalam percakapan.',
-      'Penawaran memuat nominal, jumlah hari kerja, jumlah revisi, dan rincian cakupan. Semua itu tersimpan sebagai salinan tetap saat order terbentuk dan tidak berubah setelahnya.',
-      'Penawaran berlaku 7 hari. Setelah lewat, penawaran tidak bisa diterima dan ditandai kedaluwarsa. Barisnya tidak dihapus karena riwayat harga yang pernah ditawarkan adalah bagian dari rekam jejak.',
-      'Mengirim penawaran baru di percakapan yang sama menggantikan penawaran yang masih terbuka. Penawaran lama ditandai "digantikan", bukan dihapus, dan rantai penggantiannya tercatat.',
-      'Satu penawaran menghasilkan satu order. Menerima penawaran yang sama dua kali tidak membentuk dua order.',
-      'Pekerjaan di luar cakupan penawaran semestinya dibuat sebagai order baru, bukan ditambahkan diam-diam ke order yang sedang berjalan.',
+      'Angka di halaman layanan cuma harga pembuka. Harga yang berlaku lahir dari penawaran tertulis di percakapan.',
+      'Isi penawaran: nominal, jumlah hari kerja, jumlah revisi, dan rincian cakupan. Salinannya dikunci saat order terbentuk dan tidak berubah sesudahnya.',
+      'Penawaran berlaku 7 hari. Lewat dari itu, penawaran kedaluwarsa dan tidak bisa diterima. Barisnya tetap disimpan karena riwayat harga termasuk rekam jejak.',
+      'Penawaran baru di percakapan yang sama menggantikan yang masih terbuka. Yang lama ditandai "digantikan", tidak dihapus, dan urutannya tetap terlihat.',
+      'Satu penawaran berbuah satu order. Menerima dua kali tidak melahirkan order kedua.',
+      'Permintaan di luar cakupan sebaiknya jadi order baru, bukan diselipkan ke order yang sedang jalan.',
     ],
   },
   {
@@ -62,13 +62,13 @@ const BAGIAN: Bagian[] = [
     judul: 'Pembayaran',
     Ikon: Banknote,
     butir: [
-      'Pelanggan mentransfer langsung ke rekening editor, lalu mengunggah bukti transfer di halaman order. Bukti memuat nominal, bank pengirim, dan nama pengirim.',
-      'Bukti transfer disimpan di penyimpanan privat. Hanya pelanggan, editor, dan admin yang bisa membukanya. Berkasnya tidak pernah punya alamat publik.',
-      'Editor memeriksa mutasi rekeningnya sendiri lalu menekan konfirmasi. Konfirmasi adalah pernyataan editor bahwa dana benar-benar masuk, bukan pernyataan platform.',
-      'Order masuk tahap pengerjaan hanya setelah total pembayaran terkonfirmasi menutup harga penawaran. Transfer terpecah diperbolehkan: unggahan berikutnya menambah, bukan menimpa.',
-      'Editor boleh menolak pembayaran dengan alasan tertulis. Order kembali ke tahap menunggu pembayaran dan bukti yang ditolak tidak ikut terhitung.',
-      'Tenggat pengerjaan dihitung dari saat pembayaran dikonfirmasi, bukan dari saat penawaran diterima. Uang yang telat masuk tidak memakan waktu kerja editor.',
-      'Pelanggan hanya bisa membatalkan order selama belum ada bukti transfer diunggah. Setelah uang keluar, jalurnya percakapan atau sengketa, bukan tombol batal.',
+      'Pelanggan transfer langsung ke rekening editor, lalu mengunggah bukti di halaman order: nominal, bank pengirim, nama pengirim.',
+      'Bukti transfer masuk penyimpanan privat. Yang bisa membukanya cuma pelanggan, editor, dan admin. Tidak ada tautan publik untuk berkas ini.',
+      'Editor mencocokkan sendiri dengan mutasi rekeningnya, lalu menekan konfirmasi. Konfirmasi adalah pernyataan editor, bukan pernyataan kami.',
+      'Pengerjaan dimulai setelah total pembayaran terkonfirmasi menutup harga penawaran. Transfer bisa dicicil: unggahan berikutnya menambah, bukan menimpa.',
+      'Editor boleh menolak pembayaran asal menulis alasannya. Order kembali menunggu pembayaran, dan bukti yang ditolak tidak dihitung.',
+      'Tenggat dihitung dari pembayaran yang dikonfirmasi, bukan dari penawaran yang disetujui. Uang yang telat masuk tidak memakan waktu editor.',
+      'Order hanya bisa dibatalkan pelanggan selama belum ada bukti transfer yang diunggah. Sesudah uang keluar, jalurnya percakapan atau sengketa.',
     ],
   },
   {
@@ -76,12 +76,12 @@ const BAGIAN: Bagian[] = [
     judul: 'Penyerahan hasil dan revisi',
     Ikon: RefreshCw,
     butir: [
-      'Editor mengirim hasil sebagai tautan yang bisa dibuka pelanggan tanpa meminta izin akses. Setiap pengiriman punya nomor versi yang naik dan tidak pernah dipakai ulang.',
-      'Jumlah revisi dibatasi oleh penawaran yang disepakati. Hitungannya naik saat pelanggan meminta revisi, bukan saat editor mengirim ulang: yang dibatasi adalah berapa kali pelanggan boleh meminta.',
-      'Setiap permintaan revisi wajib menyebutkan apa yang perlu diperbaiki. Permintaan tanpa alasan tidak bisa dikirim.',
-      'Tenggat bergeser setiap kali revisi diminta. Tanpa ini, order tampil terlambat karena prosedur yang sah, dan penanda terlambat kehilangan arti.',
-      'Pelanggan menyetujui hasil untuk menutup order. Persetujuan mengisi tanggal selesai, dan tanggal itulah yang dipakai untuk batas waktu ulasan serta sengketa.',
-      'Order yang tertahan di tahap menunggu tinjauan selama 14 hari tanpa tanggapan pelanggan akan selesai otomatis. Perubahannya tercatat sebagai tindakan sistem, bukan tindakan senyap.',
+      'Hasil dikirim sebagai tautan yang bisa dibuka pelanggan tanpa minta izin akses. Tiap kiriman punya nomor versi yang naik dan tidak pernah dipakai ulang.',
+      'Jumlah revisi mengikuti penawaran. Penghitungnya bertambah saat pelanggan meminta revisi, bukan saat editor mengirim ulang. Yang dibatasi adalah permintaan pelanggan.',
+      'Permintaan revisi harus menyebut apa yang perlu diperbaiki. Tanpa keterangan, permintaan tidak bisa dikirim.',
+      'Setiap revisi menggeser tenggat. Kalau tidak, order tampak terlambat hanya karena prosedur yang sah, dan penanda terlambat jadi tidak berarti.',
+      'Pelanggan menutup order dengan menyetujui hasil. Persetujuan mengisi tanggal selesai, dan tanggal itu yang dipakai untuk batas ulasan serta sengketa.',
+      'Order yang diam di tahap menunggu tinjauan selama 14 hari tanpa tanggapan pelanggan ditutup otomatis oleh sistem. Perubahannya tercatat sebagai tindakan sistem.',
     ],
   },
   {
@@ -89,12 +89,12 @@ const BAGIAN: Bagian[] = [
     judul: 'Sengketa',
     Ikon: Gavel,
     butir: [
-      'Sengketa bisa diajukan atas order yang sedang berjalan maupun yang sudah selesai. Untuk order selesai, batasnya 7 hari sejak tanggal selesai.',
-      'Sengketa membekukan order: statusnya berhenti bergerak sampai admin memutuskan. Percakapan tetap terbuka; yang dibekukan adalah transaksi, bukan komunikasi.',
-      'Admin memutuskan berdasarkan jejak yang tersimpan: penawaran, percakapan, bukti transfer, riwayat penyerahan, dan riwayat status. Karena itu semua jejak itu tidak bisa dihapus oleh pihak mana pun.',
-      'Keputusan admin bisa memenangkan pelanggan, memenangkan editor, atau meminta keduanya menyelesaikan sendiri. Keputusan ditulis beserta alasannya dan tidak bisa diubah tanpa jejak audit baru.',
-      'Order yang dimenangkan pelanggan tidak dihitung sebagai pendapatan editor. Angka pendapatan hanya menghitung pembayaran terkonfirmasi pada order yang tidak batal dan tidak dimenangkan pelanggan.',
-      'Platform tidak bisa mengembalikan uang. Platform tidak pernah memegang uang. Yang bisa dilakukan platform adalah mencatat siapa berutang apa kepada siapa, dan menangguhkan akun yang terbukti menyalahgunakan kepercayaan.',
+      'Sengketa bisa dibuka untuk order yang masih berjalan atau yang sudah selesai. Untuk yang sudah selesai, batasnya 7 hari sejak tanggal selesai.',
+      'Sengketa menghentikan transaksi: status order beku sampai admin memutuskan. Percakapan tidak ikut beku.',
+      'Admin memutuskan dari jejak yang ada: penawaran, percakapan, bukti transfer, riwayat kiriman, riwayat status. Karena itu tidak ada pihak yang bisa menghapus jejak itu.',
+      'Putusan bisa memihak pelanggan, memihak editor, atau meminta keduanya berdamai sendiri. Putusan ditulis dengan alasan, dan setiap perubahannya meninggalkan jejak audit baru.',
+      'Order yang dimenangkan pelanggan tidak masuk hitungan pendapatan editor. Pendapatan hanya menghitung pembayaran terkonfirmasi pada order yang tidak batal dan tidak dimenangkan pelanggan.',
+      'Kami tidak bisa mengembalikan uang karena tidak pernah memegangnya. Yang bisa kami lakukan: mencatat siapa berutang apa, dan menangguhkan akun yang terbukti menyalahgunakan kepercayaan.',
     ],
   },
   {
@@ -102,10 +102,10 @@ const BAGIAN: Bagian[] = [
     judul: 'Ulasan dan peringkat',
     Ikon: Star,
     butir: [
-      'Hanya pelanggan yang ordernya selesai yang bisa memberi ulasan, dan hanya dalam 7 hari sejak tanggal selesai. Satu order memberi satu ulasan.',
-      'Ulasan tidak bisa diubah setelah dikirim. Yang bisa dilakukan editor adalah membalas sekali, dan balasan itu tampil di bawah ulasan.',
-      'Peringkat di profil editor dihitung ulang dari seluruh ulasan yang ada, bukan ditambah ke angka lama. Ulasan yang dihapus admin karena melanggar aturan ikut mengubah peringkat.',
-      'Editor yang belum punya ulasan menampilkan lencana "Baru", bukan bintang nol. Belum ada bukti bukan berarti buruk.',
+      'Ulasan hanya dari pelanggan yang ordernya selesai, dan hanya dalam 7 hari sejak tanggal selesai. Satu order, satu ulasan.',
+      'Ulasan tidak bisa disunting setelah dikirim. Editor hanya bisa membalas satu kali, dan balasannya tampil di bawah ulasan.',
+      'Peringkat di profil dihitung ulang dari semua ulasan yang ada, bukan ditambahkan ke angka sebelumnya. Ulasan yang dihapus admin karena melanggar aturan ikut mengubah peringkat.',
+      'Editor tanpa ulasan menampilkan lencana "Baru", bukan nol bintang. Belum ada bukti bukan berarti buruk.',
     ],
   },
   {
@@ -113,11 +113,11 @@ const BAGIAN: Bagian[] = [
     judul: 'Data dan penyimpanan',
     Ikon: ShieldCheck,
     butir: [
-      'Percakapan disimpan sebagai bukti. Platform tidak memblokir nomor telepon atau tautan luar di dalam chat. Memblokir cuma membuat orang pindah ke saluran lain, dan percakapan yang pindah menghilangkan satu-satunya bukti kalau terjadi sengketa.',
-      'Percakapan tanpa pesan selama 60 hari dan tanpa order aktif diarsipkan. Arsip bukan kunci: pesan baru dari pihak mana pun membukanya kembali.',
-      'Rekening bank editor dikunci selama ada order aktif. Alasannya sederhana: order berjalan dengan rekening yang berpindah-pindah tidak bisa dipakai sebagai bukti pembayaran.',
-      'Berkas yang diunggah (foto profil, sampul karya, bukti transfer) disimpan di server. Bukti transfer dan berkas sengketa ada di penyimpanan privat, bukan di folder yang bisa dibuka lewat tautan.',
-      `Permintaan terkait data pribadi bisa dikirim ke ${supportEmail}.`,
+      'Percakapan disimpan sebagai bukti. Kami tidak memblokir nomor telepon atau tautan luar di chat: memblokir cuma memindahkan orang ke saluran lain, dan percakapan yang pindah menghapus satu-satunya bukti saat sengketa.',
+      'Percakapan yang menganggur 60 hari tanpa order aktif diarsipkan. Arsip bukan gembok: pesan baru dari siapa pun membukanya lagi.',
+      'Rekening bank editor tidak bisa diubah selama ada order aktif, karena order berjalan dengan rekening yang berpindah tidak bisa dipakai sebagai bukti pembayaran.',
+      'Berkas unggahan (foto profil, sampul karya, bukti transfer) disimpan di server. Bukti transfer dan lampiran sengketa ada di penyimpanan privat, tidak di folder yang bisa dibuka lewat tautan.',
+      `Permintaan soal data pribadi kirim ke ${supportEmail}.`,
     ],
   },
   {
@@ -125,10 +125,10 @@ const BAGIAN: Bagian[] = [
     judul: 'Yang tidak boleh dilakukan',
     Ikon: Gavel,
     butir: [
-      'Mengunggah karya orang lain sebagai portofolio sendiri. Portofolio adalah dasar seluruh kepercayaan di situs ini; memalsukannya merusak satu-satunya hal yang membuat editor baru bisa dipercaya.',
-      'Mengunggah bukti transfer yang bukan milik sendiri, atau mengubah nominal bukti sebelum diunggah.',
-      'Mengirim penawaran lalu menaikkan harga setelah order terbentuk. Harga yang disepakati adalah salinan tetap; mengubahnya sama dengan mengubah kesepakatan tanpa persetujuan.',
-      'Meminta pelanggan membayar di luar order yang tercatat, lalu mengerjakan pekerjaan yang tidak punya jejak di platform. Pekerjaan seperti itu tidak bisa disengketakan dan tidak dilindungi apa pun.',
+      'Mengunggah karya orang lain sebagai portofolio sendiri. Portofolio adalah dasar kepercayaan di situs ini; memalsukannya merusak satu-satunya alasan editor baru bisa dipercaya.',
+      'Mengunggah bukti transfer milik orang lain, atau mengubah nominalnya sebelum diunggah.',
+      'Menaikkan harga setelah order terbentuk. Harga yang disepakati adalah salinan tetap; mengubahnya sama dengan mengubah kesepakatan tanpa persetujuan.',
+      'Meminta pembayaran di luar order lalu mengerjakan pekerjaan yang tidak tercatat. Pekerjaan begitu tidak bisa disengketakan dan tidak dilindungi apa pun.',
       'Membuat beberapa akun untuk mengelabui ulasan, verifikasi, atau batas penawaran.',
     ],
   },
@@ -137,9 +137,9 @@ const BAGIAN: Bagian[] = [
     judul: 'Penangguhan akun',
     Ikon: ShieldCheck,
     butir: [
-      'Penangguhan dilakukan sebagai satu tindakan utuh: layanan disembunyikan, order yang berjalan dibekukan, dan alasan penangguhan ditulis di jejak audit.',
-      'Akun ditangguhkan bisa membaca tapi tidak bisa bertindak. Order yang sudah berjalan diselesaikan lewat sengketa, bukan ditinggalkan.',
-      'Penangguhan bukan penghapusan. Riwayat order, percakapan, dan ulasan tetap ada karena pihak lain dalam transaksi itu masih membutuhkannya sebagai bukti.',
+      'Penangguhan dijalankan sekaligus: layanan disembunyikan, order berjalan dibekukan, dan alasannya ditulis di jejak audit.',
+      'Akun yang ditangguhkan masih bisa membaca, tapi tidak bisa bertindak. Order yang sudah berjalan diselesaikan lewat sengketa, bukan ditinggalkan.',
+      'Penangguhan bukan penghapusan. Riwayat order, percakapan, dan ulasan tetap ada karena pihak lain di transaksi itu masih memerlukannya sebagai bukti.',
     ],
   },
 ]
@@ -155,9 +155,9 @@ export function KetentuanPage() {
           Ketentuan layanan
         </h1>
         <p className="mt-3 text-[15px] leading-relaxed text-pretty text-teks-kedua">
-          Aturan di halaman ini bukan tempelan. Setiap butirnya perilaku yang benar-benar
-          ditegakkan situs: batas waktu, hitungan revisi, dan pembekuan order berjalan persis
-          seperti yang tertulis di sini.
+          Setiap butir di halaman ini adalah aturan yang berjalan di kode: penawaran 7 hari,
+          revisi dihitung saat diminta, ulasan 7 hari setelah selesai, auto-selesai 14 hari,
+          sengketa membekukan order. Kalau aturan di backend berubah, halaman ini ikut diubah.
         </p>
       </header>
 
@@ -221,12 +221,12 @@ export function KetentuanPage() {
           <Card className="p-4 sm:p-5">
             <h2 className="text-[15px] font-bold text-teks">Pertanyaan</h2>
             <p className="mt-2 text-[13.5px] leading-relaxed text-teks-kedua">
-              Kalau ada bagian yang belum jelas, atau Anda menemukan perilaku situs yang tidak
-              sesuai dengan halaman ini, tulis ke{' '}
+              Ada bagian yang belum jelas, atau perilaku situs tidak cocok dengan halaman ini.
+              Tulis ke{' '}
               <a href={`mailto:${supportEmail}`} className="font-semibold text-utama-teks underline">
                 {supportEmail}
               </a>
-              . Perbedaan antara ketentuan dan perilaku nyata dianggap cacat situs, bukan tafsir.
+              . Kalau ketentuan dan perilaku nyata berbeda, itu cacat situs, bukan soal tafsir.
             </p>
             <p className="mt-3 text-[12px] leading-relaxed text-teks-samar">
               Lihat juga{' '}

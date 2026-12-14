@@ -48,8 +48,8 @@ export function LoginForm({ onSuccess }: Props) {
       // 422 membawa galat per kolom; selain itu satu kalimat saja.
       setGalatServer(
         err.status === 422
-          ? (err.errors?.email?.[0] ?? 'Email atau kata sandi tidak cocok.')
-          : err.message || 'Gagal masuk. Periksa sambungan Anda.',
+          ? (err.errors?.email?.[0] ?? 'Email dan kata sandinya tidak cocok.')
+          : err.message || 'Gagal masuk. Cek koneksi lalu coba lagi.',
       )
     }
   }
@@ -113,7 +113,7 @@ export function LoginForm({ onSuccess }: Props) {
       </Button>
 
       <p className="text-center text-xs text-teks-samar">
-        Percakapan dan penawaran di platform ini tersimpan sebagai bukti.
+        Semua penawaran dan chat di sini tersimpan. Kalau ada sengketa, itu yang dibuka admin.
       </p>
     </form>
   )

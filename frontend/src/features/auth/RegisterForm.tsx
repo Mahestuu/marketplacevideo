@@ -18,7 +18,7 @@ const skema = z
     passwordConfirmation: z.string().min(1, 'Ulangi kata sandi Anda'),
     setuju: z
       .boolean()
-      .refine((v) => v === true, { message: 'Anda harus menyetujui ketentuan' }),
+      .refine((v) => v === true, { message: 'Centang persetujuan ketentuan dulu' }),
   })
   .refine((v) => v.password === v.passwordConfirmation, {
     message: 'Kata sandi tidak sama',
@@ -62,7 +62,7 @@ export function RegisterForm({ peran = 'customer', onSuccess }: Props) {
       const err = e as ApiError
       // 422 membawa galat per kolom; ambil yang pertama agar tidak menumpuk.
       const pertama = err.errors ? Object.values(err.errors)[0]?.[0] : null
-      setGalatServer(pertama ?? err.message ?? 'Gagal mendaftar. Coba lagi.')
+      setGalatServer(pertama ?? err.message ?? 'Pendaftaran gagal. Coba sekali lagi.')
     }
   }
 
@@ -142,7 +142,7 @@ export function RegisterForm({ peran = 'customer', onSuccess }: Props) {
       )}
 
       <Button type="submit" disabled={isSubmitting} className="mt-1 w-full">
-        {isSubmitting ? 'Membuat akun…' : peran === 'penyedia' ? 'Daftar sebagai penyedia' : 'Buat akun'}
+        {isSubmitting ? 'Membuat akun…' : peran === 'penyedia' ? 'Daftar sebagai editor' : 'Buat akun'}
       </Button>
     </form>
   )

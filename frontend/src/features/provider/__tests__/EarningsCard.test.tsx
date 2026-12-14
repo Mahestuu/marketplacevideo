@@ -16,6 +16,6 @@ describe('EarningsCard', () => {
 
   it('menampilkan kalimat, bukan Rp 0, saat belum ada pendapatan', () => {
     render(<EarningsCard data={[]} />)
-    expect(screen.getByText('Belum ada pendapatan tercatat')).toBeInTheDocument()
+    expect(screen.getByText('Belum ada pemasukan')).toBeInTheDocument()
   })
 })

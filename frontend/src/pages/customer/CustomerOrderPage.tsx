@@ -92,8 +92,8 @@ export function CustomerOrderPage() {
           </dl>
 
           <p className="mt-2.5 text-[10.5px] leading-relaxed text-teks-samar">
-            Platform tidak menahan uang. Pembayaran mengalir langsung ke pembuat jasa; yang
-            dijaga di sini adalah kesepakatan dan jejaknya.
+            Platform tidak menahan uang. Anda transfer langsung ke editor, dan yang dijaga
+            di sini cuma catatan kesepakatannya.
           </p>
         </Card>
 
@@ -117,7 +117,7 @@ export function CustomerOrderPage() {
 
               {hasil.length === 0 ? (
                 <p className="text-[11.5px] text-teks-samar">
-                  Belum ada berkas dikirim. Hasil muncul di sini setelah pembuat jasa mengunggah.
+                  Belum ada hasil yang dikirim. Begitu editor mengunggah, berkasnya muncul di sini.
                 </p>
               ) : (
                 <ul className="flex flex-col gap-2">
@@ -160,7 +160,7 @@ export function CustomerOrderPage() {
                 Percakapan
               </h3>
               <p className="mb-2.5 text-[11.5px] text-teks-kedua">
-                Semua kesepakatan dan perubahan tercatat di percakapan ini.
+                Semua perubahan dan kesepakatan tercatat di percakapan ini.
               </p>
               {order.conversationCode ? (
                 <Link
@@ -171,7 +171,7 @@ export function CustomerOrderPage() {
                 </Link>
               ) : (
                 <p className="text-[11px] text-teks-samar">
-                  Order ini tidak tertaut ke percakapan.
+                  Order ini tidak terhubung ke percakapan mana pun.
                 </p>
               )}
             </Card>

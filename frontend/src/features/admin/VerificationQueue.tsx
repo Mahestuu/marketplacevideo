@@ -32,7 +32,7 @@ export function VerificationQueue({ data, batas }: Props) {
     return (
       <EmptyState
         judul="Tidak ada pengajuan menunggu"
-        keterangan="Semua pengajuan verifikasi sudah diperiksa. Antrean baru akan muncul di sini."
+        keterangan="Semua pengajuan sudah ditinjau. Pengajuan baru muncul di sini."
       />
     )
   }
@@ -110,7 +110,7 @@ export function VerificationQueue({ data, batas }: Props) {
                   onClick={() => {
                     if (alasan.trim().length < 10) {
                       setGalat(
-                        'Tulis alasan minimal 10 karakter. Editor berhak tahu apa yang perlu diperbaiki.',
+                        'Tulis minimal 10 karakter. Editor berhak tahu bagian mana yang harus diperbaiki.',
                       )
                       return
                     }

@@ -60,7 +60,7 @@ export function KategoriAnakPage() {
       <header className="mb-6">
         <h1 className="text-2xl font-semibold text-teks md:text-3xl">{sub?.name ?? anak}</h1>
         <p className="mt-2 max-w-2xl text-[15px] text-teks-kedua">
-          Editor yang pernah mengerjakan jenis video ini. Buka profilnya untuk lihat hasil kerja.
+          Editor yang biasa menggarap jenis video ini. Buka profilnya untuk melihat contoh hasil kerja.
         </p>
       </header>
 
@@ -93,19 +93,19 @@ export function KategoriAnakPage() {
 
       {isError && (
         <EmptyState
-          judul="Daftar editor gagal dimuat"
-          keterangan="Server tidak menjawab. Coba muat ulang halaman ini."
+          judul="Editor gagal dimuat"
+          keterangan="Server tidak merespons. Muat ulang halaman untuk mencoba lagi."
         />
       )}
 
       {editor && editor.length === 0 && (
         <EmptyState
           ikon={<SearchX size={28} aria-hidden />}
-          judul="Belum ada editor di kategori ini"
+          judul="Belum ada editor di sini"
           keterangan={
             tab === 'semua'
-              ? 'Kategori ini masih kosong. Kalau Anda editor, ini kesempatan jadi yang pertama.'
-              : 'Tidak ada editor dengan format ini. Coba tab Semua.'
+              ? 'Belum ada yang menawarkan jasa untuk jenis video ini. Kalau Anda editor, Anda bisa jadi yang pertama.'
+              : 'Tidak ada editor yang memasang format ini. Ganti ke tab Semua untuk melihat yang lain.'
           }
           aksi={
             tab === 'semua' ? (

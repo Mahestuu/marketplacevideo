@@ -23,7 +23,7 @@ export function LoginPage() {
           Masuk
         </h1>
         <p className="mt-1.5 mb-5 text-sm text-teks-kedua">
-          Lanjutkan percakapan dan order Anda.
+          Masuk untuk lanjut ke order dan chat Anda.
         </p>
 
         {gagal === 'belum-diatur' && (
@@ -31,7 +31,7 @@ export function LoginPage() {
             role="alert"
             className="mb-4 rounded-lg border border-amber/30 bg-amber/[0.07] px-3 py-2 text-[11.5px] text-amber-teks"
           >
-            Masuk dengan Google belum diatur di server ini. Pakai email dan kata sandi dulu.
+            Login pakai Google belum aktif di server ini. Sementara pakai email dan kata sandi.
           </p>
         )}
 
@@ -52,7 +52,7 @@ export function LoginPage() {
       <p className="mt-4 text-center text-xs text-teks-samar">
         Ingin menawarkan jasa?{' '}
         <Link to="/daftar?peran=penyedia" className="text-teks-kedua hover:underline">
-          Daftar sebagai penyedia
+          Daftar sebagai editor
         </Link>
       </p>
     </div>

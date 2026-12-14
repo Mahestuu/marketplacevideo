@@ -32,15 +32,15 @@ export function ProviderDashboardPage() {
           kelas: 'border-emerald/30 bg-emerald/[0.07]',
           warnaIkon: 'text-emerald-teks',
           judul: 'Akun Anda terverifikasi',
-          isi: 'Penawaran Anda bisa diterima pelanggan. Verifikasi diperiksa ulang setiap kali penawaran diterima.',
+          isi: 'Penawaran Anda boleh diterima pelanggan. Status verifikasi dicek lagi tiap kali ada yang menerima.',
         }
       : verifikasi === 'menunggu'
         ? {
             Ikon: Clock,
             kelas: 'border-cyan/30 bg-cyan/[0.07]',
             warnaIkon: 'text-cyan-teks',
-            judul: 'Pengajuan verifikasi sedang diperiksa',
-            isi: 'Anda belum bisa menerima order sampai pengajuan ini disetujui admin.',
+            judul: 'Pengajuan verifikasi sedang ditinjau',
+            isi: 'Anda belum bisa menerima order sebelum pengajuan ini disetujui admin.',
           }
         : verifikasi === 'ditolak'
           ? {
@@ -48,14 +48,14 @@ export function ProviderDashboardPage() {
               kelas: 'border-red-500/30 bg-red-500/[0.07]',
               warnaIkon: 'text-red-600 dark:text-red-400',
               judul: 'Pengajuan verifikasi ditolak',
-              isi: 'Periksa kembali dokumen yang Anda kirim, lalu ajukan ulang.',
+              isi: 'Cek lagi dokumen yang dikirim, lalu ajukan ulang.',
             }
           : {
               Ikon: AlertTriangle,
               kelas: 'border-amber/30 bg-amber/[0.07]',
               warnaIkon: 'text-amber-teks',
-              judul: 'Anda belum mengajukan verifikasi',
-              isi: 'Tanpa verifikasi, penawaran Anda tidak bisa diterima pelanggan.',
+              judul: 'Verifikasi belum diajukan',
+              isi: 'Tanpa verifikasi, pelanggan belum bisa menerima penawaran Anda.',
             }
 
   return (
@@ -99,13 +99,13 @@ export function ProviderDashboardPage() {
             </div>
             <IncomingRequests data={order} />
             <p className="mt-3 border-t border-kaca-garis pt-2.5 text-[10.5px] leading-relaxed text-teks-samar">
-              Kalau tidak dikonfirmasi dalam 3×24 jam, pelanggan bisa mengeskalasi ke admin.
+              Kalau tidak dikonfirmasi dalam 3×24 jam, pelanggan boleh naikkan ke admin.
             </p>
           </Card>
 
           <Card className="p-4">
             <div className="mb-3 flex items-center justify-between gap-3">
-              <h2 className="text-[13px] font-bold text-teks">Pekerjaan berjalan</h2>
+              <h2 className="text-[13px] font-bold text-teks">Sedang dikerjakan</h2>
               <Link
                 to="/penyedia/layanan"
                 className="text-[11px] font-semibold text-utama dark:text-cyan"

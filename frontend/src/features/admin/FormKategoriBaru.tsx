@@ -76,7 +76,7 @@ export function FormKategoriBaru({ induk, onSelesai, onBatal }: Props) {
         value={ikon}
         onChange={(e) => setIkon(e.target.value)}
         placeholder="Sparkles"
-        petunjuk="Nama ikon lucide, dipakai di beranda"
+        petunjuk="Nama ikon lucide untuk beranda"
         maxLength={40}
       />
 

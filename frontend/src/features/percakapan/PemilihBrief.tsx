@@ -27,7 +27,7 @@ export function PemilihBrief({ onKirim, sedangKirim, onBatal }: Props) {
 
   function kirim() {
     if (platform.trim() === '') {
-      setGalat('Platform tujuan wajib diisi.')
+      setGalat('Platform tujuannya wajib diisi.')
       return
     }
 
@@ -89,7 +89,7 @@ export function PemilihBrief({ onKirim, sedangKirim, onBatal }: Props) {
       <Textarea
         label="Catatan"
         rows={2}
-        placeholder="Hal lain yang perlu editor tahu."
+        placeholder="Catatan tambahan untuk editor."
         value={catatan}
         onChange={(e) => setCatatan(e.target.value)}
       />

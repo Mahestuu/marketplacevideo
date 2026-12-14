@@ -28,8 +28,8 @@ export function PercakapanIndexPage() {
     <ShellSesi judul="Pesan">
       <div className="flex flex-col gap-3">
         <p className="text-[12.5px] leading-relaxed text-teks-kedua">
-          Satu percakapan per orang, bukan per layanan. Penawaran yang disepakati di sini
-          menjadi order.
+          Satu orang, satu percakapan. Dari sinilah penawaran yang disepakati berubah
+          jadi order.
         </p>
 
         {isLoading && (
@@ -43,7 +43,7 @@ export function PercakapanIndexPage() {
         {!isLoading && urut.length === 0 && (
           <EmptyState
             judul="Belum ada percakapan"
-            keterangan="Buka profil editor atau halaman layanan, lalu tekan Mulai percakapan."
+            keterangan="Buka profil editor atau halaman layanannya, lalu tekan Mulai percakapan."
             aksi={
               <Link to="/kategori" className="text-sm font-semibold text-utama-teks underline">
                 Jelajahi editor
@@ -89,7 +89,7 @@ export function PercakapanIndexPage() {
 
         <p className="flex items-center gap-1.5 text-[10.5px] text-teks-samar">
           <MessageSquare size={10} aria-hidden />
-          Pesan baru muncul otomatis setiap 5 detik selama tab ini terbuka.
+          Pesan baru muncul sendiri tiap 5 detik selama tab ini terbuka.
         </p>
       </div>
     </ShellSesi>

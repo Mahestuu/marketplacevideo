@@ -47,11 +47,11 @@ export function LayananDetailPage() {
     return (
       <div className="mx-auto w-full max-w-3xl px-4 py-16">
         <EmptyState
-          judul="Layanan tidak ditemukan"
-          keterangan="Alamat ini mungkin salah, atau layanannya sudah disembunyikan editor."
+          judul="Layanan ini tidak ada"
+          keterangan="Alamatnya mungkin salah, atau editornya sudah menurunkan layanan ini dari katalog."
           aksi={
             <Link to="/kategori" className="text-sm font-semibold text-utama-teks underline">
-              Jelajahi editor lain
+              Lihat editor lain
             </Link>
           }
         />
@@ -130,7 +130,7 @@ export function LayananDetailPage() {
               mulai <span className="mono text-lg font-semibold text-teks">{rupiah(layanan.priceFrom)}</span>
             </p>
             <p className="mt-1 text-[12px] text-teks-samar">
-              Harga final disepakati lewat penawaran di percakapan.
+              Angka final dibahas lewat penawaran di chat.
             </p>
 
             <div className="mt-4 flex flex-col gap-2 border-t border-kaca-garis pt-3 text-[13px] text-teks-kedua">
@@ -146,7 +146,7 @@ export function LayananDetailPage() {
 
             {sayaSendiri ? (
               <p className="mt-4 text-[11.5px] leading-relaxed text-teks-samar">
-                Ini layanan Anda. Percakapan dibuka dari sisi pelanggan.
+                Ini layanan milik Anda sendiri. Untuk mencoba chat, buka dari akun pelanggan.
               </p>
             ) : (
               <>
@@ -164,12 +164,12 @@ export function LayananDetailPage() {
                             state: { draft: hasil.draft },
                           }),
                         onError: (e) =>
-                          setGalat(e instanceof Error ? e.message : 'Percakapan gagal dibuka.'),
+                          setGalat(e instanceof Error ? e.message : 'Chat gagal dibuka.'),
                       },
                     )
                   }
                   disabled={mulai.isPending || !pengguna}
-                  title={pengguna ? undefined : 'Masuk dulu untuk memulai percakapan'}
+                  title={pengguna ? undefined : 'Masuk dulu untuk mulai chat'}
                   className="mt-4 inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-xl bg-utama px-4 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-60 dark:bg-cyan dark:text-slate-950"
                 >
                   <MessageSquare size={15} aria-hidden />
