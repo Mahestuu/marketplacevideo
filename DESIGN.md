@@ -149,3 +149,9 @@ Satu baris per keputusan, sesuai R-31.
 - **"Terima" penawaran langsung membentuk order.** Dasbor pelanggan memakai jalur API yang sama dengan halaman percakapan (`POST /offers/{kode}/accept`), lalu mengantar ke `/order/{kodeBaru}`. Dua jalur berbeda untuk aksi yang sama adalah cara paling cepat membuat perilaku bercabang.
 - **Formulir layanan dan kategori hidup di halaman yang membutuhkannya.** Keduanya dibuka sebaris di atas daftar, bukan halaman terpisah: menambah layanan adalah pekerjaan yang dilakukan sambil melihat layanan yang sudah ada.
 - **Layanan menempel di subkategori.** Formulir layanan hanya menawarkan kategori tingkat dua. Kalau belum ada subkategori, formulir bilang begitu dan menyuruh minta admin — bukan diam-diam gagal saat disimpan.
+
+## Yang belum jadi tidak ditampilkan
+
+- **Tombol Google disembunyikan, bukan dinonaktifkan.** Ia pernah tampil dengan label "Segera" dan `disabled`, padahal OAuth belum pernah dikonfigurasi di server mana pun. Tombol yang terlihat tapi tidak bisa ditekan adalah janji yang tidak ditepati — orang menekannya, tidak terjadi apa-apa, lalu menyimpulkan situsnya rusak. Sekarang `GoogleButton` mengembalikan `null` bila `VITE_GOOGLE_ENABLED` bukan `'true'`, dan pemisah "atau" di formulir masuk/daftar ikut hilang supaya tidak menggantung.
+- **Aturan umumnya:** fitur yang belum bisa dipakai tidak dirender sama sekali. Bukan `disabled`, bukan label "segera", bukan komentar gelombang. Kalau nanti kredensialnya diisi, tombolnya muncul sendiri tanpa perubahan kode.
+- **Data contoh hanya hidup di `DemoSeeder`.** Database lokal ikut dibersihkan dengan aturan yang sama seperti produksi: akun `@contoh.id` beserta layanan, portofolio, order, penawaran, pesan, dan pembayarannya dibuang; akun staf, akun uji milik operator, kategori, dan pengaturan disimpan. Katalog kosong lebih jujur daripada katalog berisi nama yang tidak pernah ada.

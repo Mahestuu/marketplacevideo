@@ -6,24 +6,25 @@ interface Props {
 }
 
 /**
- * Tombol Google. Nonaktif selama kredensial OAuth belum diisi di server
- * (GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET kosong). Backend-nya sudah ada di
- * Gelombang 2 — yang kurang hanya kuncinya, jadi tombol ini menunggu
- * konfigurasi, bukan menunggu kode.
+ * Tombol Google hanya muncul bila kredensial OAuth sudah diisi di server
+ * (GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET) dan VITE_GOOGLE_ENABLED=true.
+ *
+ * Kalau belum, komponen ini tidak merender apa pun. Tombol mati berlabel
+ * "segera" tetap terlihat seperti janji yang tidak ditepati — lebih baik tidak
+ * ada sama sekali daripada ada tapi tidak bisa ditekan.
  */
 export function GoogleButton({ className }: Props) {
+  if (!googleEnabled) return null
+
   return (
     <button
       type="button"
-      disabled={!googleEnabled}
-      aria-label={googleEnabled ? 'Masuk dengan Google' : 'Masuk dengan Google, segera hadir'}
-      title={googleEnabled ? undefined : 'Segera hadir'}
+      aria-label="Masuk dengan Google"
       className={cn(
         'inline-flex h-11 w-full items-center justify-center gap-2.5 rounded-full',
         'border border-teks/15 bg-teks/[0.04] text-sm font-semibold text-teks',
         'backdrop-blur-md transition-colors duration-200',
         'hover:border-utama/50 hover:bg-teks/[0.07]',
-        'disabled:cursor-not-allowed disabled:text-teks-kedua',
         className,
       )}
     >
@@ -46,11 +47,6 @@ export function GoogleButton({ className }: Props) {
         />
       </svg>
       Masuk dengan Google
-      {!googleEnabled && (
-        <span className="rounded-full bg-teks/10 px-1.5 py-0.5 text-[10px] font-semibold tracking-wide text-teks-kedua uppercase">
-          Segera
-        </span>
-      )}
     </button>
   )
 }

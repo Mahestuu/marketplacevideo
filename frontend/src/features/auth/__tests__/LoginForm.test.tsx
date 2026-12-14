@@ -22,11 +22,12 @@ describe('LoginForm', () => {
     expect(await screen.findByText('Format email tidak sah')).toBeInTheDocument()
   })
 
-  it('menyediakan tombol Masuk dengan Google', () => {
+  it('tidak menawarkan Google selama OAuth belum dikonfigurasi', () => {
     renderForm()
-    expect(
-      screen.getByRole('button', { name: /Masuk dengan Google/ }),
-    ).toBeInTheDocument()
+    // Tombol mati berlabel "Segera" adalah janji yang tidak bisa ditepati.
+    // Selama kredensial kosong, tombolnya tidak ada sama sekali.
+    expect(screen.queryByRole('button', { name: /Masuk dengan Google/ })).toBeNull()
+    expect(screen.queryByText(/segera/i)).toBeNull()
   })
 
   it('menyediakan jalan keluar saat kata sandi lupa', () => {

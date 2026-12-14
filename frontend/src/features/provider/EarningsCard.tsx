@@ -18,10 +18,13 @@ interface Props {
 /**
  * Pendapatan = pembayaran terkonfirmasi pada order yang tidak dibatalkan.
  *
- * Order yang dimenangkan pelanggan belum bisa disaring di sini: keputusan
- * sengketa hidup di entitas terpisah. Penyaringan itu wajib dilakukan server
- * saat Gelombang 5, karena kalau tidak, uang yang dikembalikan tetap terhitung
- * sebagai pendapatan.
+ * Angka dari server (`ringkas.earnings`) selalu diutamakan. Server hanya
+ * menghitung pembayaran terkonfirmasi pada order yang statusnya bukan
+ * `dibatalkan` — dan sengketa yang dimenangkan pelanggan memindahkan order ke
+ * `dibatalkan` lewat MesinOrder, jadi uang yang dikembalikan tidak terhitung.
+ *
+ * Hitungan lokal di bawah ini hanya jaring pengaman bila server tidak
+ * mengirim angka; ia tidak bisa melihat keputusan sengketa.
  */
 export function EarningsCard({ data, total: dariServer }: Props) {
   const daftar = data ?? []
