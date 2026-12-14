@@ -5,11 +5,13 @@ import { useKategori } from '@/lib/data'
 import { Card } from '@/components/ui/Card'
 import { Button } from '@/components/ui/Button'
 import { Badge } from '@/components/ui/Badge'
+import { FormKategoriBaru } from '@/features/admin/FormKategoriBaru'
 
 export function AdminCategoryPage() {
   const { data = [], isLoading } = useKategori()
   const induk = data
   const [terbuka, setTerbuka] = useState<number | null>(null)
+  const [bukaForm, setBukaForm] = useState(false)
 
   return (
     <ShellSesi judul="Kategori" hanya={['admin', 'super_admin']}>
@@ -18,12 +20,24 @@ export function AdminCategoryPage() {
           <p className="max-w-xl text-[12.5px] leading-relaxed text-teks-kedua">
             Kategori dua tingkat. Yang dipakai di beranda hanya tingkat induk.
           </p>
-          {/* GELOMBANG 5: form kategori belum tersambung */}
-          <Button varian="kedua" ukuran="sm" disabled aria-label="Tambah kategori, belum aktif">
+          <Button
+            varian="kedua"
+            ukuran="sm"
+            onClick={() => setBukaForm((v) => !v)}
+            aria-expanded={bukaForm}
+          >
             <Plus size={13} aria-hidden />
             Kategori baru
           </Button>
         </div>
+
+        {bukaForm && (
+          <FormKategoriBaru
+            induk={induk}
+            onSelesai={() => setBukaForm(false)}
+            onBatal={() => setBukaForm(false)}
+          />
+        )}
 
         {isLoading ? (
           <p className="py-6 text-center text-[12px] text-teks-samar" role="status">

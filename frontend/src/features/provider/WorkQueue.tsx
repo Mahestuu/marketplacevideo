@@ -1,3 +1,4 @@
+import { Link } from 'react-router'
 import { Clock, Upload } from 'lucide-react'
 import type { Order } from '@/types'
 import { StatusBadge } from '@/components/ui/StatusBadge'
@@ -75,16 +76,16 @@ export function WorkQueue({ data }: Props) {
                 {formatRupiah(o.price)}
               </span>
 
-              {/* GELOMBANG 4: unggah hasil kerja belum tersambung */}
-              <button
-                type="button"
-                disabled
-                aria-label={`Kirim hasil order ${o.code}, belum aktif`}
-                className="ml-auto inline-flex h-10 items-center gap-1 rounded-lg border border-kaca-garis px-3 text-[11px] font-semibold text-teks disabled:cursor-not-allowed disabled:opacity-60"
+              {/* Unggahan hasil dikerjakan di halaman order; di sana berkas dan
+                  catatan revisi diurus dalam satu alur. */}
+              <Link
+                to={`/order/${o.code}`}
+                aria-label={`Kirim hasil order ${o.code}`}
+                className="ml-auto inline-flex h-10 items-center gap-1 rounded-lg border border-kaca-garis px-3 text-[11px] font-semibold text-teks transition-colors hover:border-utama/40"
               >
                 <Upload size={11} aria-hidden />
                 Kirim hasil
-              </button>
+              </Link>
             </div>
           </li>
         )

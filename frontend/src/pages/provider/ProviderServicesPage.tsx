@@ -1,18 +1,22 @@
+import { useState } from 'react'
 import { Link } from 'react-router'
 import { Eye, Plus, Star } from 'lucide-react'
 import { ShellSesi } from '@/components/layout/ShellSesi'
-import { useLayanan, useRingkasanPenyedia } from '@/lib/data'
+import { useKategori, useLayanan, useRingkasanPenyedia } from '@/lib/data'
 import { useSesi } from '@/lib/sesi'
 import { Card } from '@/components/ui/Card'
 import { StatusBadge } from '@/components/ui/StatusBadge'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { Button } from '@/components/ui/Button'
+import { FormLayananBaru } from '@/features/provider/FormLayananBaru'
 import { formatRupiah, formatTanggal } from '@/lib/format'
 
 export function ProviderServicesPage() {
   const { pengguna } = useSesi()
   const { data: layanan = [], isLoading } = useLayanan({ provider: pengguna?.id })
   const { data: ringkas } = useRingkasanPenyedia()
+  const { data: kategori = [] } = useKategori()
+  const [bukaForm, setBukaForm] = useState(false)
 
   return (
     <ShellSesi judul="Layanan saya" hanya={['user', 'admin', 'super_admin']} perluProfilJasa>
@@ -22,12 +26,24 @@ export function ProviderServicesPage() {
             Harga di sini hanya jangkar. Angka final tetap disepakati lewat penawaran di
             percakapan.
           </p>
-          {/* GELOMBANG 3: form layanan baru belum tersambung */}
-          <Button varian="kedua" ukuran="sm" disabled aria-label="Layanan baru, belum aktif">
+          <Button
+            varian="kedua"
+            ukuran="sm"
+            onClick={() => setBukaForm((v) => !v)}
+            aria-expanded={bukaForm}
+          >
             <Plus size={13} aria-hidden />
             Layanan baru
           </Button>
         </div>
+
+        {bukaForm && (
+          <FormLayananBaru
+            kategori={kategori}
+            onSelesai={() => setBukaForm(false)}
+            onBatal={() => setBukaForm(false)}
+          />
+        )}
 
         <Card className="overflow-hidden p-0">
           {isLoading ? (

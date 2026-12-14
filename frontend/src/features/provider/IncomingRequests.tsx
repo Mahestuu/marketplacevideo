@@ -1,3 +1,4 @@
+import { Link } from 'react-router'
 import { AlertTriangle, Check, X } from 'lucide-react'
 import type { Order } from '@/types'
 import { StatusBadge } from '@/components/ui/StatusBadge'
@@ -63,26 +64,26 @@ export function IncomingRequests({ data }: Props) {
                 {formatRupiah(o.price)}
               </span>
 
-              {/* GELOMBANG 4: konfirmasi pembayaran belum tersambung */}
+              {/* Aksi dikerjakan di halaman order: di sana bukti transfer bisa
+                  diperiksa lebih dulu. Tombol di dasbor hanya membuka jalannya —
+                  sebelumnya tombol ini mati dan tidak memberi tahu apa pun. */}
               <div className="ml-auto flex gap-1.5">
-                <button
-                  type="button"
-                  disabled
-                  aria-label={`Konfirmasi pembayaran order ${o.code}, belum aktif`}
-                  className="inline-flex h-10 items-center gap-1 rounded-lg border border-emerald/35 px-3 text-[11px] font-semibold text-emerald-teks disabled:cursor-not-allowed disabled:opacity-60"
+                <Link
+                  to={`/order/${o.code}`}
+                  aria-label={`Konfirmasi pembayaran order ${o.code}`}
+                  className="inline-flex h-10 items-center gap-1 rounded-lg border border-emerald/35 px-3 text-[11px] font-semibold text-emerald-teks transition-colors hover:bg-emerald/10"
                 >
                   <Check size={12} aria-hidden />
                   Konfirmasi
-                </button>
-                <button
-                  type="button"
-                  disabled
-                  aria-label={`Tolak order ${o.code}, belum aktif`}
-                  className="inline-flex h-10 items-center gap-1 rounded-lg border border-red-500/30 px-3 text-[11px] font-semibold text-red-600 disabled:cursor-not-allowed disabled:opacity-60 dark:text-red-400"
+                </Link>
+                <Link
+                  to={`/order/${o.code}`}
+                  aria-label={`Tolak order ${o.code}`}
+                  className="inline-flex h-10 items-center gap-1 rounded-lg border border-red-500/30 px-3 text-[11px] font-semibold text-red-600 transition-colors hover:bg-red-500/10 dark:text-red-400"
                 >
                   <X size={12} aria-hidden />
                   Tolak
-                </button>
+                </Link>
               </div>
             </div>
           </li>
