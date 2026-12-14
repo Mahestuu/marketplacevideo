@@ -181,3 +181,43 @@ curl -s https://shortvideo.web.id/api/v1/health     # {"status":"ok","database":
 curl -sI https://shortvideo.web.id/ | head -1       # HTTP/1.1 200 OK
 curl -so /dev/null -w '%{http_code}' https://shortvideo.web.id/dashboard  # 302
 ```
+
+## Kebijakan data: produksi vs demo
+
+Database produksi tidak boleh berisi data karangan. Situs sudah dipakai
+pendaftar sungguhan, dan satu editor palsu di katalog berarti satu janji yang
+tidak bisa ditepati.
+
+**`DatabaseSeeder`** (dipakai `db:seed` biasa) hanya menanam yang bukan data
+orang:
+
+- 2 akun staf (`sari@` super admin, `dimas@` admin) — **tanpa sandi**; sandi
+  diisi operator lewat `php artisan staf:sandi`
+- 15 kategori (5 induk + 10 anak)
+- 6 pengaturan sistem
+
+**`DemoSeeder`** (lokal saja) menanam akun `@contoh.id`, layanan, portofolio,
+order, penawaran, pesan, pembayaran, dan sengketa palsu:
+
+```bash
+php artisan db:seed --class=DemoSeeder   # JANGAN di produksi
+```
+
+Tes `SeederProduksiTest` mengunci aturan ini: jumlah pengguna harus 2, tidak
+boleh ada `@contoh.id`, tidak boleh ada layanan/order, dan staf tidak boleh
+punya sandi tertanam.
+
+### Membersihkan database yang sudah terlanjur terisi
+
+Yang dipertahankan: akun staf, akun pendaftar asli, profil jasa mereka,
+portofolio mereka, percakapan antar-akun asli, pohon kategori, pengaturan.
+
+Yang dibuang: akun `@contoh.id` beserta profil, layanan, portofolio, order,
+penawaran, pesan, pembayaran, sengketa, dan percakapan yang salah satu sisinya
+akun contoh.
+
+Cadangkan dulu:
+
+```bash
+mysqldump videomarket | gzip > ~/backup/sebelum-bersih-$(date +%F-%H%M).sql.gz
+```
