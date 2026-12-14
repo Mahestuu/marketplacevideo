@@ -102,7 +102,7 @@ export function PanelAksiOrder({ order, sisi }: Props) {
         <p className="flex items-start gap-1.5 rounded-lg bg-amber/10 px-3 py-2 text-[11.5px] leading-relaxed text-amber-teks">
           <AlertTriangle size={13} aria-hidden className="mt-[2px] shrink-0" />
           <span>
-            Order ini sedang disengketakan. Tidak ada yang bisa bergerak sampai admin memutuskan —
+            Order ini sedang disengketakan. Tidak ada yang bisa bergerak sampai admin memutuskan.
             percakapan tetap terbuka.
           </span>
         </p>
@@ -488,7 +488,7 @@ export function PanelAksiOrder({ order, sisi }: Props) {
             <div>
               <p className="text-[12px] font-semibold text-teks">Buka sengketa</p>
               <p className="mt-0.5 text-[11px] leading-relaxed text-teks-kedua">
-                Order dibekukan sampai admin memutuskan — tidak bisa selesai, tidak bisa batal.
+                Order dibekukan sampai admin memutuskan. Tidak bisa selesai, tidak bisa batal.
                 Percakapan tetap terbuka; damai bisa dinegosiasikan di sana.
               </p>
 
@@ -538,7 +538,7 @@ export function PanelAksiOrder({ order, sisi }: Props) {
                   onClick={() => {
                     if (isiSengketa.trim().length < 20) {
                       setGalat(
-                        'Jelaskan minimal 20 karakter — admin memutuskan dari tulisan ini.',
+                        'Jelaskan minimal 20 karakter. Admin memutuskan dari tulisan ini.',
                       )
                       return
                     }

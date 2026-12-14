@@ -110,7 +110,7 @@ export function VerificationQueue({ data, batas }: Props) {
                   onClick={() => {
                     if (alasan.trim().length < 10) {
                       setGalat(
-                        'Tulis alasan minimal 10 karakter — editor berhak tahu apa yang perlu diperbaiki.',
+                        'Tulis alasan minimal 10 karakter. Editor berhak tahu apa yang perlu diperbaiki.',
                       )
                       return
                     }

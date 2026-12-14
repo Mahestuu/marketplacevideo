@@ -174,7 +174,7 @@ export function AdminUserPage() {
                 type="button"
                 onClick={() => {
                   if (alasan.trim().length < 20) {
-                    setGalat('Tulis alasan minimal 20 karakter — pemilik akun berhak tahu.')
+                    setGalat('Tulis alasan minimal 20 karakter. Pemilik akun berhak tahu.')
                     return
                   }
                   setGalat(null)

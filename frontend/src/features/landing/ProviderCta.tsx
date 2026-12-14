@@ -5,7 +5,7 @@ const keuntungan = [
   {
     Ikon: FolderOpen,
     judul: 'Portofolio permanen',
-    isi: 'Karya Anda menempel di profil, bukan tenggelam di unggahan lama. Setiap layanan punya halamannya sendiri.',
+    isi: 'Karya Anda menempel di profil, tidak tenggelam di unggahan lama. Setiap layanan punya halamannya sendiri.',
   },
   {
     Ikon: History,
@@ -15,7 +15,7 @@ const keuntungan = [
   {
     Ikon: BadgeCheck,
     judul: 'Penawaran yang bisa dirujuk',
-    isi: 'Penawaran tertulis melindungi Anda juga: cakupan kerja jelas, revisi dihitung, dan permintaan di luar itu jadi order baru.',
+    isi: 'Penawaran tertulis melindungi Anda juga: cakupan kerja jelas, revisi dihitung, permintaan di luar itu jadi order baru.',
   },
 ]
 
@@ -37,8 +37,8 @@ export function ProviderCta() {
               Kerja Anda layak punya bukti, bukan cuma tangkapan layar
             </h2>
             <p className="mt-3 max-w-md text-[13px] leading-relaxed text-pretty text-teks-kedua">
-              Daftar gratis. Verifikasi identitas sekali, lalu setiap order yang selesai
-              menambah rekam jejak yang bisa Anda tunjukkan ke calon pemesan berikutnya.
+              Daftar gratis. Verifikasi identitas sekali, lalu tiap order yang selesai
+              menambah rekam jejak untuk calon pemesan berikutnya.
             </p>
 
             <ButtonLink to="/daftar?peran=penyedia" className="mt-5">

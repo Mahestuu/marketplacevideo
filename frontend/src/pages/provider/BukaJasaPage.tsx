@@ -96,7 +96,7 @@ export function BukaJasaPage() {
           <p className="mt-1 text-sm leading-relaxed text-teks-kedua">
             Jasa hanya bisa dibuka dari akun yang mendaftar lewat tab{' '}
             <span className="font-semibold text-teks">Saya pembuat jasa</span>. Daftar akun baru
-            dengan email lain untuk mulai menawarkan jasa — akun ini tetap bisa dipakai memesan.
+            dengan email lain untuk mulai menawarkan jasa. Akun ini tetap bisa dipakai memesan.
           </p>
           <a
             href="/daftar?peran=penyedia"
@@ -109,7 +109,7 @@ export function BukaJasaPage() {
         <div className="max-w-xl">
           <p className="mb-4 text-[13px] leading-relaxed text-teks-kedua">
             Setelah profil dibuat, Anda bisa memasang karya dan layanan. Verifikasi dilakukan
-            terpisah — karya dan layanan tetap tampil sebelum diverifikasi.
+            terpisah. Karya dan layanan tetap tampil sebelum diverifikasi.
           </p>
 
           <Card className="p-4">

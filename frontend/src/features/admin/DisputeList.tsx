@@ -138,7 +138,7 @@ export function DisputeList({ data }: Props) {
             )}
 
             {/* Keputusan admin: tiga pilihan, satu alasan. `damai` membiarkan
-                order di statusnya — kedua pihak sepakat menyelesaikan sendiri,
+                order di statusnya: kedua pihak sepakat menyelesaikan sendiri,
                 jadi tidak ada yang perlu dipindahkan. */}
             {dipilih.status !== 'ditutup' && (
               <div className="rounded-lg border border-kaca-garis p-3">
@@ -190,7 +190,7 @@ export function DisputeList({ data }: Props) {
                   onClick={() => {
                     if (alasanPutusan.trim().length < 20) {
                       setGalatPutusan(
-                        'Tulis alasan minimal 20 karakter — keputusan tanpa alasan tidak bisa diperiksa ulang.',
+                        'Tulis alasan minimal 20 karakter. Keputusan tanpa alasan tidak bisa diperiksa ulang.',
                       )
                       return
                     }

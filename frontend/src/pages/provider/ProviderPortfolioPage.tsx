@@ -38,7 +38,7 @@ export function ProviderPortfolioPage() {
   const opsiKategori = (kategori ?? []).flatMap((induk) =>
     (induk.children ?? []).map((anak) => ({
       value: String(anak.id),
-      label: `${induk.name} — ${anak.name}`,
+      label: `${induk.name} · ${anak.name}`,
     })),
   )
 
@@ -93,7 +93,7 @@ export function ProviderPortfolioPage() {
       <div className="flex flex-col gap-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <p className="max-w-xl text-[12.5px] leading-relaxed text-teks-kedua">
-            Karya adalah alasan customer memesan. Pasang tautan hasil kerja terbaik Anda — bukan
+            Karya adalah alasan pelanggan memesan. Pasang tautan hasil kerja terbaik Anda, bukan
             semuanya, cukup yang paling mewakili.
           </p>
           <Button ukuran="sm" onClick={() => setFormTerbuka((v) => !v)}>

@@ -5,14 +5,14 @@ const langkah = [
     nomor: '01',
     judul: 'Cari dan bandingkan',
     Ikon: Search,
-    isi: 'Telusuri kategori, buka portofolio, dan lihat rekam jejak tiap pembuat jasa — berapa order selesai, berapa sengketa yang kalah.',
-    catatan: 'Terlihat sebelum Anda membayar apa pun.',
+    isi: 'Telusuri kategori, buka portofolio, lihat berapa order yang sudah selesai dan berapa sengketa yang kalah.',
+    catatan: 'Semua terlihat sebelum Anda membayar.',
   },
   {
     nomor: '02',
     judul: 'Sepakati lewat penawaran',
     Ikon: FileText,
-    isi: 'Kirim brief, terima penawaran tertulis berisi harga, tenggat, jumlah revisi, dan cakupan kerja. Setujui, dan isinya terkunci jadi rujukan.',
+    isi: 'Kirim brief, terima penawaran berisi harga, tenggat, jumlah revisi, dan cakupan kerja. Setelah disetujui, isinya terkunci jadi rujukan.',
     catatan: 'Tercatat: harga, tenggat, revisi, cakupan.',
   },
   {

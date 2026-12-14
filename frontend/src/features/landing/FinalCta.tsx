@@ -19,7 +19,7 @@ export function FinalCta() {
           Video berikutnya dimulai dengan penawaran yang jelas
         </h2>
         <p className="mx-auto mt-3 max-w-md text-[13px] leading-relaxed text-pretty text-teks-kedua">
-          Gratis untuk mencari dan membandingkan. Anda hanya membayar pembuat jasa,
+          Mencari dan membandingkan gratis. Anda hanya membayar pembuat jasa,
           dan semuanya tercatat sejak penawaran pertama.
         </p>
 

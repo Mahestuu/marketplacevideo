@@ -20,8 +20,8 @@ export function KategoriIndexPage() {
       <header className="mb-8">
         <h1 className="text-2xl font-semibold text-teks md:text-3xl">Jelajahi kategori</h1>
         <p className="mt-2 max-w-2xl text-[15px] text-teks-kedua">
-          Pilih jenis video yang Anda butuhkan. Setiap kategori berisi editor yang sudah
-          mengerjakan hal serupa.
+          Pilih jenis video yang Anda butuhkan. Tiap kategori berisi editor yang sudah
+          pernah mengerjakan hal serupa.
         </p>
       </header>
 
@@ -85,7 +85,7 @@ export function KategoriIndexPage() {
         <div>
           <p className="text-[15px] font-semibold text-teks">Anda editor?</p>
           <p className="mt-1 text-sm text-teks-kedua">
-            Pasang karya dan layanan supaya customer bisa menemukan Anda.
+            Pasang karya dan layanan supaya calon pelanggan bisa menemukan Anda.
           </p>
         </div>
         {/* Niat akun dicatat saat mendaftar, jadi ajakan ini mengantar ke

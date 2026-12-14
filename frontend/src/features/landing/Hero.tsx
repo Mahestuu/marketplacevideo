@@ -27,7 +27,7 @@ function ModulPerbandingan() {
         <div className="flex items-start gap-2 rounded-lg bg-emerald/10 px-2.5 py-1.5 ring-1 ring-emerald/25 ring-inset">
           <span aria-hidden className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald" />
           <span className="font-medium text-teks">
-            Harga, tenggat, revisi — semua tertulis
+            Harga, tenggat, dan revisi tertulis semua
           </span>
         </div>
       </div>
@@ -195,8 +195,8 @@ export function Hero() {
           </h1>
 
           <p className="mx-auto mt-4 max-w-md text-pretty text-[15px] leading-relaxed text-teks-kedua">
-            Sepakati harga lewat penawaran tertulis sebelum kerja dimulai, dan
-            simpan seluruh percakapan sebagai bukti bila ada yang meleset.
+            Sepakati harga lewat penawaran tertulis sebelum kerja dimulai. Semua
+            percakapan tersimpan kalau ada yang meleset.
           </p>
 
           <div className="mt-6 flex flex-col items-stretch justify-center gap-2.5 sm:flex-row sm:items-center">
@@ -244,9 +244,9 @@ export function Hero() {
       </div>
 
       <p className="mt-12 text-center text-xs text-teks-samar">
-        Platform tidak memegang uang Anda. Platform memegang buktinya.{' '}
+        Uang mengalir langsung ke editor. Yang dipegang platform cuma jejaknya.{' '}
         <Link to="/ketentuan" className="underline hover:text-teks-kedua">
-          Baca caranya
+          Baca aturannya
         </Link>
       </p>
     </section>

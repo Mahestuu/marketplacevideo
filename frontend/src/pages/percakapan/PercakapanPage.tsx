@@ -216,7 +216,7 @@ export function PercakapanPage() {
             {!terverifikasi && (
               <p className="text-[11px] leading-relaxed text-teks-samar">
                 Penawaran terbuka setelah akun terverifikasi admin. Percakapan tetap bisa
-                berjalan — Anda masih bisa menjelaskan kemampuan dan mengirim contoh karya.
+                berjalan. Anda masih bisa menjelaskan kemampuan dan mengirim contoh karya.
               </p>
             )}
           </div>

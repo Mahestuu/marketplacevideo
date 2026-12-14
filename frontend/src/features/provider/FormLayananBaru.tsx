@@ -77,7 +77,7 @@ export function FormLayananBaru({ kategori, onSelesai, onBatal }: Props) {
     return (
       <div className="rounded-2xl border border-amber/35 bg-amber/[0.07] p-3.5">
         <p className="text-[12.5px] text-teks-kedua">
-          Belum ada kategori tingkat dua. Minta admin menambahkan subkategori dulu — layanan
+          Belum ada kategori tingkat dua. Minta admin menambahkan subkategori dulu: layanan
           menempel di subkategori, bukan di kategori induk.
         </p>
         <Button varian="halus" ukuran="sm" className="mt-2.5" onClick={onBatal}>

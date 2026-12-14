@@ -60,7 +60,7 @@ export function KategoriAnakPage() {
       <header className="mb-6">
         <h1 className="text-2xl font-semibold text-teks md:text-3xl">{sub?.name ?? anak}</h1>
         <p className="mt-2 max-w-2xl text-[15px] text-teks-kedua">
-          Editor yang sudah mengerjakan jenis video ini. Buka profil untuk melihat hasil kerjanya.
+          Editor yang pernah mengerjakan jenis video ini. Buka profilnya untuk lihat hasil kerja.
         </p>
       </header>
 
@@ -105,7 +105,7 @@ export function KategoriAnakPage() {
           keterangan={
             tab === 'semua'
               ? 'Kategori ini masih kosong. Kalau Anda editor, ini kesempatan jadi yang pertama.'
-              : 'Tidak ada editor dengan format ini. Coba tab Semua untuk melihat semuanya.'
+              : 'Tidak ada editor dengan format ini. Coba tab Semua.'
           }
           aksi={
             tab === 'semua' ? (
