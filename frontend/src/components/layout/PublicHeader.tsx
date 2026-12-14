@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link, NavLink, useNavigate } from 'react-router'
 import { Menu, X, Clapperboard, LogOut } from 'lucide-react'
-import { appName } from '@/config/app'
+import { appName, appTagline } from '@/config/app'
 import { ThemeToggle } from '@/components/ui/ThemeToggle'
 import { ButtonLink } from '@/components/ui/ButtonLink'
 import { cn } from '@/lib/cn'
@@ -36,8 +36,11 @@ export function PublicHeader() {
           <span className="grid h-7 w-7 place-items-center rounded-lg bg-utama text-white dark:bg-cyan dark:text-slate-950">
             <Clapperboard size={15} aria-hidden />
           </span>
-          <span className="hidden text-sm font-bold tracking-[-0.01em] sm:inline">
-            {appName}
+          <span className="hidden flex-col leading-none sm:flex">
+            <span className="text-sm font-bold tracking-[-0.01em]">{appName}</span>
+            <span className="mt-1 text-[9.5px] font-medium tracking-[0.04em] text-teks-samar uppercase">
+              {appTagline}
+            </span>
           </span>
         </Link>
 

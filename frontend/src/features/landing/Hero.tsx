@@ -187,11 +187,11 @@ export function Hero() {
         <div className="order-1 text-center xl:order-2">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-kaca-garis bg-kaca/70 px-3 py-1 text-[11px] font-semibold tracking-[0.04em] text-teks-kedua backdrop-blur-md">
             <Clapperboard size={12} aria-hidden className="text-utama dark:text-cyan" />
-            Pasar jasa video pendek
+            EVICOMP · Editing Video Composite
           </span>
 
           <h1 className="mt-4 text-[clamp(1.75rem,6.5vw,3.25rem)] leading-[1.08] font-extrabold tracking-[-0.035em] text-balance text-teks">
-            Temukan pembuat short video yang bisa dipercaya
+            Temukan editor video yang bisa dipercaya
           </h1>
 
           <p className="mx-auto mt-4 max-w-md text-pretty text-[15px] leading-relaxed text-teks-kedua">

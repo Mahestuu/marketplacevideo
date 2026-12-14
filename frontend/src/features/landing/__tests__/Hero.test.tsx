@@ -12,7 +12,7 @@ describe('Hero', () => {
   it('menyatakan janji utama dalam satu kalimat', () => {
     renderTertutup(<Hero />)
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
-      'Temukan pembuat short video yang bisa dipercaya',
+      'Temukan editor video yang bisa dipercaya',
     )
   })
 

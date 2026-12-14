@@ -1,6 +1,6 @@
-# Marketplace Short Video — Dokumen Desain
+# EVICOMP — Editing Video Composite — Dokumen Desain
 
-**Nama kerja:** Marketplace Short Video
+**Nama kerja:** EVICOMP — Editing Video Composite
 **Tanggal:** 13 November 2026
 **Status:** **disetujui Operator** — 13 November 2026
 **Ditulis oleh:** Lian
@@ -943,7 +943,7 @@ Gelombang 5 yang membuat alasannya hidup.
 
 ## 15. Yang diserahkan ke pembangun
 
-- Nama domain dan merek final. "Marketplace Short Video" adalah nama kerja.
+- Nama domain dan merek final. "EVICOMP — Editing Video Composite" adalah nama kerja.
 - Isi kategori awal — desain ini mengasumsikan lima induk dua tingkat, isinya
   ditentukan saat seeder dibuat.
 - Metode verifikasi yang dipakai lebih dulu: unggah KTP, atau cukup tautan

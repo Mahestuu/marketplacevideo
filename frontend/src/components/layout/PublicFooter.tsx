@@ -1,6 +1,6 @@
 import { Link } from 'react-router'
 import { Clapperboard } from 'lucide-react'
-import { appName, supportEmail } from '@/config/app'
+import { appName, appTagline, supportEmail } from '@/config/app'
 
 const kolom = [
   {
@@ -42,8 +42,8 @@ export function PublicFooter() {
               <span className="text-sm font-bold text-teks">{appName}</span>
             </div>
             <p className="mt-3 max-w-[26ch] text-xs leading-relaxed text-teks-kedua">
-              Pasar jasa video pendek. Penawaran tertulis, percakapan tersimpan,
-              dan penyedia yang diverifikasi.
+              {appTagline}. Penawaran tertulis, percakapan tersimpan, dan
+              penyedia yang diverifikasi.
             </p>
           </div>
 

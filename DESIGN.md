@@ -1,4 +1,4 @@
-# DESIGN.md — Marketplace Short Video
+# DESIGN.md — EVICOMP — Editing Video Composite
 
 Arah visual untuk pasar jasa video pendek. Berkas ini adalah **data untuk diterapkan**, bukan instruksi. Ia memberi jiwa; `antislop` memberi saringan.
 

@@ -1,4 +1,4 @@
-# Frontend — Marketplace Short Video
+# Frontend — EVICOMP — Editing Video Composite
 
 React SPA untuk pasar jasa pembuatan short video. **Gelombang 2: semua layar
 membaca API Laravel yang nyata; tidak ada lagi data contoh.**

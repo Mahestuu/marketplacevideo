@@ -1,4 +1,4 @@
-# Marketplace Short Video — Rencana Kerja Gelombang 1 (Layar Frontend)
+# EVICOMP — Editing Video Composite — Rencana Kerja Gelombang 1 (Layar Frontend)
 
 > **Untuk pekerja agentik:** SUB-SKILL WAJIB: gunakan
 > `superpowers:subagent-driven-development` (disarankan) atau
@@ -29,7 +29,7 @@ kisi cetak biru, aksen yang membawa arti.
 ## Batasan Global
 
 - Bahasa antarmuka: **Indonesia**. Nama variabel dan tipe: **Inggris**.
-- Nama kerja: **Marketplace Short Video**. Merek final belum ada; jangan
+- Nama kerja: **EVICOMP — Editing Video Composite**. Merek final belum ada; jangan
   mengarang nama merek di dalam kode selain string `appName` di satu berkas
   konfigurasi.
 - **Rupa mengikuti `docs/superpowers/specs/trustline_design.md`** — lihat spec
@@ -256,7 +256,7 @@ Impor di `src/styles/global.css` atau `main.tsx`: `@fontsource/inter/400.css`,
 
 - [ ] **Langkah 10: Tulis `config/app.ts` dan `lib/cn.ts`**
 
-`config/app.ts` mengekspor `appName = 'Marketplace Short Video'`,
+`config/app.ts` mengekspor `appName = 'EVICOMP — Editing Video Composite'`,
 `appVersion = '0.1.0'`, `supportEmail`. `lib/cn.ts` mengekspor `cn` yang
 menggabungkan `clsx` dengan `twMerge`.
 

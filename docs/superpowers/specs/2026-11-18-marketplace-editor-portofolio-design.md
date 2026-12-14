@@ -1,6 +1,6 @@
 # Marketplace Editor — Dokumen Desain
 
-**Nama kerja:** Marketplace Short Video (nama merek final belum ditentukan)
+**Nama kerja:** EVICOMP — Editing Video Composite (nama merek final belum ditentukan)
 **Tanggal:** 18 November 2026
 **Status:** menunggu persetujuan Operator
 **Ditulis oleh:** Lian

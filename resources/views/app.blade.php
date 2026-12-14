@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Pasar jasa video pendek: temukan pembuat short video yang bisa dipercaya, sepakati harga lewat penawaran tertulis, dan awasi pekerjaan sampai selesai."
+      content="EVICOMP — Editing Video Composite. Pasar jasa video: temukan editor yang bisa dipercaya, sepakati harga lewat penawaran tertulis, dan awasi pekerjaan sampai selesai."
     />
-    <title>Marketplace Short Video</title>
+    <title>EVICOMP — Editing Video Composite</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
     {{-- Tema dipasang sebelum React hidup, supaya tidak ada kedip putih. --}}
