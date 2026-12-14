@@ -7,7 +7,6 @@ import { Link } from 'react-router'
 import { Button } from '@/components/ui/Button'
 import { Input } from '@/components/ui/Input'
 import { GoogleButton } from './GoogleButton'
-import { googleEnabled } from '@/config/app'
 import { useSesi } from '@/lib/sesi'
 import type { ApiError } from '@/lib/api'
 
@@ -70,13 +69,12 @@ export function RegisterForm({ peran = 'customer', onSuccess }: Props) {
   return (
     <form onSubmit={handleSubmit(kirim)} className="flex flex-col gap-4" noValidate>
       <GoogleButton />
-      {googleEnabled && (
-        <div className="flex items-center gap-3">
-          <span className="h-px flex-1 bg-kaca-garis" />
-          <span className="text-xs text-teks-samar">atau</span>
-          <span className="h-px flex-1 bg-kaca-garis" />
-        </div>
-      )}
+
+      <div className="flex items-center gap-3">
+        <span className="h-px flex-1 bg-kaca-garis" />
+        <span className="text-xs text-teks-samar">atau</span>
+        <span className="h-px flex-1 bg-kaca-garis" />
+      </div>
 
       <Input
         label="Nama"

@@ -150,8 +150,10 @@ Satu baris per keputusan, sesuai R-31.
 - **Formulir layanan dan kategori hidup di halaman yang membutuhkannya.** Keduanya dibuka sebaris di atas daftar, bukan halaman terpisah: menambah layanan adalah pekerjaan yang dilakukan sambil melihat layanan yang sudah ada.
 - **Layanan menempel di subkategori.** Formulir layanan hanya menawarkan kategori tingkat dua. Kalau belum ada subkategori, formulir bilang begitu dan menyuruh minta admin — bukan diam-diam gagal saat disimpan.
 
-## Yang belum jadi tidak ditampilkan
+## Tombol Google — tampil sebagai penanda, bukan aksi
 
-- **Tombol Google disembunyikan, bukan dinonaktifkan.** Ia pernah tampil dengan label "Segera" dan `disabled`, padahal OAuth belum pernah dikonfigurasi di server mana pun. Tombol yang terlihat tapi tidak bisa ditekan adalah janji yang tidak ditepati — orang menekannya, tidak terjadi apa-apa, lalu menyimpulkan situsnya rusak. Sekarang `GoogleButton` mengembalikan `null` bila `VITE_GOOGLE_ENABLED` bukan `'true'`, dan pemisah "atau" di formulir masuk/daftar ikut hilang supaya tidak menggantung.
-- **Aturan umumnya:** fitur yang belum bisa dipakai tidak dirender sama sekali. Bukan `disabled`, bukan label "segera", bukan komentar gelombang. Kalau nanti kredensialnya diisi, tombolnya muncul sendiri tanpa perubahan kode.
+- **Tombol Google selalu tampil, dengan label "Segera" dan `disabled`.** Ini keputusan Operator: opsi login Google diperlihatkan sejak awal supaya orang tahu fitur itu akan ada, walaupun OAuth-nya belum dikonfigurasi di server. Label "Segera" membuat statusnya terbaca sebelum tombol ditekan, jadi tidak ada orang yang menekannya lalu menyimpulkan situsnya rusak.
+- **Satu variabel mengubah statusnya.** Bila `VITE_GOOGLE_ENABLED=true` saat build, label "Segera" hilang, `disabled` lepas, dan `aria-label` berubah jadi "Masuk dengan Google". Tidak ada perubahan kode yang dibutuhkan — backend OAuth-nya sudah siap sejak Gelombang 2.
+- **Pemisah "atau" selalu ada** di formulir masuk dan daftar, karena tombolnya selalu ada.
+- **Aturan yang tetap berlaku:** tombol yang API-nya sudah siap tapi sengaja dimatikan harus punya alasan yang terbaca pengguna. "Segera" adalah alasan itu. Tanpa label, tombol mati hanya terlihat seperti cacat.
 - **Data contoh hanya hidup di `DemoSeeder`.** Database lokal ikut dibersihkan dengan aturan yang sama seperti produksi: akun `@contoh.id` beserta layanan, portofolio, order, penawaran, pesan, dan pembayarannya dibuang; akun staf, akun uji milik operator, kategori, dan pengaturan disimpan. Katalog kosong lebih jujur daripada katalog berisi nama yang tidak pernah ada.
