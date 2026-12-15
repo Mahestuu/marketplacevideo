@@ -42,8 +42,8 @@ export function PublicFooter() {
               <span className="text-sm font-bold text-teks">{appName}</span>
             </div>
             <p className="mt-3 max-w-[26ch] text-xs leading-relaxed text-teks-kedua">
-              {appTagline}. Penawaran tertulis, percakapan tersimpan, dan
-              penyedia yang diverifikasi.
+              {appTagline}. Harga dan tenggat ditulis di penawaran, chat
+              tersimpan, editor diperiksa admin.
             </p>
           </div>
 
@@ -70,8 +70,7 @@ export function PublicFooter() {
 
         <div className="mt-10 flex flex-col gap-3 border-t border-kaca-garis pt-6 text-xs text-teks-samar sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © {new Date().getFullYear()} {appName}. Platform tidak memegang uang;
-            platform memegang bukti.
+            © {new Date().getFullYear()} {appName}. Uang lewat langsung ke editor.
           </p>
           <a href={`mailto:${supportEmail}`} className="hover:text-teks">
             {supportEmail}

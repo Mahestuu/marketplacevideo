@@ -15,7 +15,7 @@ export function FeaturedServices() {
             Jasa
           </p>
           <h2 className="text-[clamp(1.35rem,4vw,2rem)] leading-tight font-extrabold tracking-[-0.02em] text-balance text-teks">
-            Jasa yang baru masuk
+            Jasa yang ada sekarang
           </h2>
         </div>
         <Link
@@ -43,7 +43,7 @@ export function FeaturedServices() {
         </div>
       ) : layanan.length === 0 ? (
         <p className="text-sm text-teks-kedua">
-          Belum ada editor yang memasang jasa. Begitu ada, daftarnya muncul di bagian ini.
+          Belum ada editor yang memasang jasa di sini.
         </p>
       ) : (
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">

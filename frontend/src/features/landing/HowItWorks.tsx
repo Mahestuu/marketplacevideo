@@ -3,24 +3,24 @@ import { FileText, MessagesSquare, Search } from 'lucide-react'
 const langkah = [
   {
     nomor: '01',
-    judul: 'Lihat dulu hasil kerjanya',
+    judul: 'Lihat hasil kerjanya',
     Ikon: Search,
-    isi: 'Setiap editor memasang contoh karya dan daftar layanan. Rekam jejaknya terbuka: order yang pernah selesai, ulasan yang masuk, sengketa yang kalah.',
-    catatan: 'Terbaca sebelum Anda mengeluarkan uang.',
+    isi: 'Buka profil editor, lihat contoh karya dan layanan yang dia pasang. Jumlah order selesai dan ulasan juga kelihatan.',
+    catatan: 'Semua kebaca sebelum Anda bayar.',
   },
   {
     nomor: '02',
-    judul: 'Minta penawaran, lalu setujui',
+    judul: 'Minta penawaran',
     Ikon: FileText,
-    isi: 'Ceritakan kebutuhan Anda lewat chat. Editor membalas dengan angka, tenggat, jumlah revisi, dan apa saja yang dikerjakan. Kalau cocok, Anda setujui, dan isinya jadi rujukan resmi.',
-    catatan: 'Terkunci: harga, tenggat, revisi, cakupan.',
+    isi: 'Ceritakan kebutuhan Anda di chat. Editor balas dengan harga, tenggat, jumlah revisi, dan apa yang dikerjakan. Cocok, tinggal setujui.',
+    catatan: 'Isinya terkunci setelah disetujui.',
   },
   {
     nomor: '03',
-    judul: 'Pantau sampai video diterima',
+    judul: 'Tunggu dan terima hasilnya',
     Ikon: MessagesSquare,
-    isi: 'Status order bergerak di halaman yang sama. Hasil dikirim sebagai tautan, revisi dihitung, dan kalau ada yang tidak beres Anda bisa membuka sengketa.',
-    catatan: 'Setiap langkah meninggalkan jejak.',
+    isi: 'Hasil dikirim sebagai tautan. Revisi dihitung, tenggat ikut mundur kalau Anda minta revisi. Kalau ada masalah, buka sengketa.',
+    catatan: 'Riwayatnya tersimpan semua.',
   },
 ]
 
@@ -29,10 +29,10 @@ export function HowItWorks() {
     <section id="cara-kerja" className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
       <div className="mb-10 max-w-xl">
         <p className="mb-2 text-[11px] font-semibold tracking-[0.06em] text-teks-samar uppercase">
-          Alurnya
+          Cara pesan
         </p>
         <h2 className="text-[clamp(1.35rem,4vw,2rem)] leading-tight font-extrabold tracking-[-0.02em] text-balance text-teks">
-          Dari cari editor sampai video jadi
+          Tiga langkah, dari cari sampai terima video
         </h2>
       </div>
 

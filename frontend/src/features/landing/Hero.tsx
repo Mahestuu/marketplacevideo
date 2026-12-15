@@ -6,9 +6,9 @@ import type { Service } from '@/types'
 import { useLayanan } from '@/lib/data'
 
 const statistik = [
-  { nilai: 'Terverifikasi', label: 'Identitas editor dicek admin' },
-  { nilai: 'Tertulis', label: 'Harga dan tenggat disepakati di awal' },
-  { nilai: 'Tersimpan', label: 'Chat jadi bukti kalau ada masalah' },
+  { nilai: 'Editor', label: 'diperiksa admin sebelum boleh menawar' },
+  { nilai: 'Harga', label: 'dan tenggat ditulis di penawaran' },
+  { nilai: 'Chat', label: 'tersimpan kalau nanti ada masalah' },
 ]
 
 /* ---------- empat modul bukti yang ditambatkan ---------- */
@@ -17,7 +17,7 @@ function ModulPerbandingan() {
   return (
     <div className="kaca kartu-angkat p-3.5">
       <p className="mb-2.5 text-[10px] font-semibold tracking-[0.06em] text-teks-samar uppercase">
-        Kalau tanpa penawaran
+        Tanpa penawaran
       </p>
       <div className="flex flex-col gap-2 text-[11px]">
         <div className="flex items-start gap-2 rounded-lg bg-teks/[0.04] px-2.5 py-1.5">
@@ -27,7 +27,7 @@ function ModulPerbandingan() {
         <div className="flex items-start gap-2 rounded-lg bg-emerald/10 px-2.5 py-1.5 ring-1 ring-emerald/25 ring-inset">
           <span aria-hidden className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald" />
           <span className="font-medium text-teks">
-            Harga, tenggat, dan revisi sudah tertulis
+            Harga, tenggat, revisi sudah tertulis
           </span>
         </div>
       </div>
@@ -51,7 +51,7 @@ function ModulTerverifikasi() {
       </span>
       <div>
         <p className="text-[11px] font-semibold text-teks">Editor terverifikasi</p>
-        <p className="mono text-[10px] text-teks-samar">identitas dan rekening diperiksa</p>
+        <p className="mono text-[10px] text-teks-samar">KTP dan rekening dicek admin</p>
       </div>
     </div>
   )
@@ -61,20 +61,20 @@ function ModulAlur() {
   return (
     <div className="kaca kartu-angkat p-3.5">
       <p className="mb-2.5 text-[10px] font-semibold tracking-[0.06em] text-teks-samar uppercase">
-        Urutan yang tercatat
+        Alur order
       </p>
       <ol className="flex flex-col gap-1.5 text-[11px]">
         <li className="flex items-center gap-2">
           <span aria-hidden className="h-1.5 w-1.5 shrink-0 rounded-full bg-purple" />
-          <span className="text-teks-kedua">Brief dikirim, penawaran disepakati</span>
+          <span className="text-teks-kedua">Kirim brief, setujui penawaran</span>
         </li>
         <li className="flex items-center gap-2">
           <span aria-hidden className="h-1.5 w-1.5 shrink-0 rounded-full bg-amber" />
-          <span className="text-teks-kedua">Transfer dikonfirmasi editor</span>
+          <span className="text-teks-kedua">Transfer, editor konfirmasi</span>
         </li>
         <li className="flex items-center gap-2">
           <span aria-hidden className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald" />
-          <span className="text-teks-kedua">Hasil dikirim lalu disetujui</span>
+          <span className="text-teks-kedua">Hasil dikirim, Anda setujui</span>
         </li>
       </ol>
     </div>
@@ -92,8 +92,8 @@ function ModulHub() {
         <Sparkles size={17} className="relative text-purple-teks" aria-hidden />
       </span>
       <div>
-        <p className="text-[11px] font-semibold text-teks">Siap mulai</p>
-        <p className="mono text-[10px] text-teks-samar">menerima order baru</p>
+        <p className="text-[11px] font-semibold text-teks">Bisa mulai</p>
+        <p className="mono text-[10px] text-teks-samar">terbuka untuk order baru</p>
       </div>
     </div>
   )
@@ -191,12 +191,12 @@ export function Hero() {
           </span>
 
           <h1 className="mt-4 text-[clamp(1.75rem,6.5vw,3.25rem)] leading-[1.08] font-extrabold tracking-[-0.035em] text-balance text-teks">
-            Cari editor video yang hasil kerjanya bisa Anda lihat dulu
+            Cari editor video. Lihat dulu hasil kerjanya.
           </h1>
 
           <p className="mx-auto mt-4 max-w-md text-pretty text-[15px] leading-relaxed text-teks-kedua">
-            Harga, tenggat, dan revisi disepakati tertulis sebelum kerja mulai.
-            Kalau ada yang meleset, percakapannya masih ada.
+            Harga, tenggat, dan jumlah revisi ditulis di penawaran sebelum kerja mulai.
+            Kalau nanti ada yang meleset, chat-nya masih ada.
           </p>
 
           <div className="mt-6 flex flex-col items-stretch justify-center gap-2.5 sm:flex-row sm:items-center">
@@ -244,10 +244,10 @@ export function Hero() {
       </div>
 
       <p className="mt-12 text-center text-xs text-teks-samar">
-        Uang dikirim langsung ke editor. Platform menyimpan catatan
+        Anda transfer langsung ke editornya. Kami cuma menyimpan catatan
         kesepakatannya.{' '}
         <Link to="/ketentuan" className="underline hover:text-teks-kedua">
-          Lihat ketentuan
+          Lihat aturannya
         </Link>
       </p>
     </section>

@@ -5,8 +5,8 @@ import { TrustSection } from '../TrustSection'
 describe('TrustSection', () => {
   it('membandingkan cara lama dengan cara di sini', () => {
     render(<TrustSection />)
-    expect(screen.getByText('Lewat chat pribadi')).toBeInTheDocument()
-    expect(screen.getByText('Di EVICOMP')).toBeInTheDocument()
+    expect(screen.getByText('Tanpa penawaran')).toBeInTheDocument()
+    expect(screen.getByText('Dengan penawaran')).toBeInTheDocument()
   })
 
   it('mengakui uang tidak ditahan platform', () => {

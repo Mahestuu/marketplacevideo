@@ -39,7 +39,7 @@ export function CategoryStrip() {
             Kategori
           </p>
           <h2 className="text-[clamp(1.35rem,4vw,2rem)] leading-tight font-extrabold tracking-[-0.02em] text-balance text-teks">
-            Pilih jenis video yang mau dikerjakan
+            Mau bikin video apa
           </h2>
         </div>
         <Link

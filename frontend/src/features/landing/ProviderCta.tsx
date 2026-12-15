@@ -4,18 +4,18 @@ import { ButtonLink } from '@/components/ui/ButtonLink'
 const keuntungan = [
   {
     Ikon: FolderOpen,
-    judul: 'Profil yang tidak tenggelam',
-    isi: 'Karya Anda menetap di profil. Tiap layanan punya halaman sendiri yang bisa dibagikan ke siapa saja.',
+    judul: 'Karya tidak hilang',
+    isi: 'Karya menempel di profil, tidak tenggelam di unggahan. Tiap layanan punya halaman sendiri yang bisa dibagikan.',
   },
   {
     Ikon: History,
-    judul: 'Reputasi yang terbaca',
-    isi: 'Jumlah order selesai, ulasan, dan sengketa yang Anda menangkan tampil di profil. Makin lama bekerja, makin gampang orang percaya.',
+    judul: 'Order selesai kelihatan',
+    isi: 'Jumlah order selesai dan ulasan tampil di profil. Makin lama kerja, makin gampang orang percaya.',
   },
   {
     Ikon: BadgeCheck,
-    judul: 'Batas kerja yang jelas',
-    isi: 'Penawaran tertulis juga melindungi Anda. Cakupan kerja tertulis, revisi dihitung, permintaan di luar itu jadi order baru.',
+    judul: 'Batas kerjanya jelas',
+    isi: 'Cakupan kerja ditulis, revisi dihitung. Permintaan di luar itu jadi order baru, bukan tambahan diam-diam.',
   },
 ]
 
@@ -31,14 +31,14 @@ export function ProviderCta() {
         <div className="relative grid gap-8 lg:grid-cols-[1fr_1.15fr] lg:items-center">
           <div>
             <p className="mb-2 text-[11px] font-semibold tracking-[0.06em] text-purple-teks uppercase">
-              Untuk editor
+              Buat editor
             </p>
             <h2 className="text-[clamp(1.35rem,4vw,2rem)] leading-tight font-extrabold tracking-[-0.02em] text-balance text-teks">
-              Punya ruang untuk menunjukkan hasil kerja
+              Punya tempat buat pasang hasil kerja
             </h2>
             <p className="mt-3 max-w-md text-[13px] leading-relaxed text-pretty text-teks-kedua">
-              Daftar tidak dipungut biaya. Kirim identitas sekali untuk verifikasi,
-              lalu setiap order yang rampung menambah catatan di profil Anda.
+              Daftar gratis. Kirim identitas sekali untuk verifikasi. Tiap order
+              yang selesai nambah catatan di profil Anda.
             </p>
 
             <ButtonLink to="/daftar?peran=penyedia" className="mt-5">
