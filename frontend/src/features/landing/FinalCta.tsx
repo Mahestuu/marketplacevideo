@@ -19,8 +19,8 @@ export function FinalCta() {
           Butuh editor buat video berikutnya
         </h2>
         <p className="mx-auto mt-3 max-w-md text-[13px] leading-relaxed text-pretty text-teks-kedua">
-          Lihat-lihat gratis. Uang Anda masuk ke editor, bukan ke kami. Chat-nya
-          tetap ada kalau perlu dibuka lagi.
+          Daftar gratis. Begitu ada penawaran yang cocok, tinggal Anda setujui,
+          lalu pekerjaan mulai dihitung.
         </p>
 
         <div className="mt-7 flex flex-col items-stretch justify-center gap-2.5 sm:flex-row sm:items-center">

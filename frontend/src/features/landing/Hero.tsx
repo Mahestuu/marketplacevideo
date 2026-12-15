@@ -1,15 +1,9 @@
 import { Link } from 'react-router'
-import { BadgeCheck, Clapperboard, Play, ShieldCheck, Sparkles } from 'lucide-react'
+import { Clapperboard, Play, ShieldCheck, Sparkles } from 'lucide-react'
 import { ButtonLink } from '@/components/ui/ButtonLink'
 import { formatRupiah } from '@/lib/format'
 import type { Service } from '@/types'
 import { useLayanan } from '@/lib/data'
-
-const statistik = [
-  { nilai: 'Editor', label: 'diperiksa admin sebelum boleh menawar' },
-  { nilai: 'Harga', label: 'dan tenggat ditulis di penawaran' },
-  { nilai: 'Chat', label: 'tersimpan kalau nanti ada masalah' },
-]
 
 /* ---------- empat modul bukti yang ditambatkan ---------- */
 
@@ -17,19 +11,16 @@ function ModulPerbandingan() {
   return (
     <div className="kaca kartu-angkat p-3.5">
       <p className="mb-2.5 text-[10px] font-semibold tracking-[0.06em] text-teks-samar uppercase">
-        Tanpa penawaran
+        Chat tanpa penawaran
       </p>
-      <div className="flex flex-col gap-2 text-[11px]">
-        <div className="flex items-start gap-2 rounded-lg bg-teks/[0.04] px-2.5 py-1.5">
-          <span aria-hidden className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-teks-samar" />
-          <span className="text-teks-kedua">Harga masih kira-kira, revisi tidak jelas</span>
-        </div>
-        <div className="flex items-start gap-2 rounded-lg bg-emerald/10 px-2.5 py-1.5 ring-1 ring-emerald/25 ring-inset">
-          <span aria-hidden className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald" />
-          <span className="font-medium text-teks">
-            Harga, tenggat, revisi sudah tertulis
-          </span>
-        </div>
+      <div className="flex flex-col gap-1.5 text-[11px]">
+        <p className="self-start rounded-lg bg-teks/[0.04] px-2.5 py-1.5 text-teks-kedua">
+          harga 150rb ya kak
+        </p>
+        <p className="self-start rounded-lg bg-teks/[0.04] px-2.5 py-1.5 text-teks-kedua">
+          oh iya tambah 50rb, revisi di luar itu
+        </p>
+        <p className="mt-1 text-[10px] text-teks-samar">Tidak ada yang tercatat.</p>
       </div>
     </div>
   )
@@ -208,25 +199,6 @@ export function Hero() {
               Pasang jasa Anda
             </ButtonLink>
           </div>
-
-          <ul className="mt-8 flex flex-col items-center gap-2.5 sm:flex-row sm:justify-center sm:gap-5">
-            {statistik.map((s) => (
-              <li
-                key={s.label}
-                data-testid="hero-stat"
-                className="flex w-full max-w-xs items-start gap-2 text-left sm:w-auto sm:max-w-none"
-              >
-                <BadgeCheck
-                  size={14}
-                  aria-hidden
-                  className="mt-0.5 shrink-0 text-emerald-teks"
-                />
-                <span className="text-[11px] leading-tight text-teks-kedua">
-                  <span className="font-semibold text-teks">{s.nilai}</span> · {s.label}
-                </span>
-              </li>
-            ))}
-          </ul>
 
           <div className="mt-8 xl:hidden">
             <PanelPenawaran contoh={contoh} />

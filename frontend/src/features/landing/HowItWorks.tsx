@@ -5,22 +5,19 @@ const langkah = [
     nomor: '01',
     judul: 'Lihat hasil kerjanya',
     Ikon: Search,
-    isi: 'Buka profil editor, lihat contoh karya dan layanan yang dia pasang. Jumlah order selesai dan ulasan juga kelihatan.',
-    catatan: 'Semua kebaca sebelum Anda bayar.',
+    isi: 'Buka profil editor, lihat contoh karya dan layanan yang dia pasang. Jumlah order selesai dan ulasan juga kelihatan, jadi Anda bisa menilai sebelum menghubungi.',
   },
   {
     nomor: '02',
     judul: 'Minta penawaran',
     Ikon: FileText,
-    isi: 'Ceritakan kebutuhan Anda di chat. Editor balas dengan harga, tenggat, jumlah revisi, dan apa yang dikerjakan. Cocok, tinggal setujui.',
-    catatan: 'Isinya terkunci setelah disetujui.',
+    isi: 'Ceritakan kebutuhan Anda di chat. Editor balas dengan harga, tenggat, jumlah revisi, dan apa yang dikerjakan. Cocok, tinggal setujui, dan isinya terkunci jadi rujukan.',
   },
   {
     nomor: '03',
     judul: 'Tunggu dan terima hasilnya',
     Ikon: MessagesSquare,
-    isi: 'Hasil dikirim sebagai tautan. Revisi dihitung, tenggat ikut mundur kalau Anda minta revisi. Kalau ada masalah, buka sengketa.',
-    catatan: 'Riwayatnya tersimpan semua.',
+    isi: 'Hasil dikirim sebagai tautan. Revisi dihitung dan tenggat ikut mundur tiap kali Anda minta revisi. Kalau ada masalah, buka sengketa dan admin yang memutuskan.',
   },
 ]
 
@@ -56,10 +53,6 @@ export function HowItWorks() {
             <h3 className="text-[15px] font-bold text-teks">{l.judul}</h3>
 
             <p className="text-[13px] leading-relaxed text-teks-kedua">{l.isi}</p>
-
-            <p className="mono mt-auto border-t border-kaca-garis pt-3 text-[10px] leading-relaxed text-teks-samar">
-              {l.catatan}
-            </p>
 
             {i < langkah.length - 1 && (
               <span

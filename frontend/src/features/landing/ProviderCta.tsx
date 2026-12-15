@@ -4,18 +4,18 @@ import { ButtonLink } from '@/components/ui/ButtonLink'
 const keuntungan = [
   {
     Ikon: FolderOpen,
-    judul: 'Karya tidak hilang',
-    isi: 'Karya menempel di profil, tidak tenggelam di unggahan. Tiap layanan punya halaman sendiri yang bisa dibagikan.',
+    judul: 'Karya tetap di profil',
+    isi: 'Tiap layanan punya halaman sendiri. Tautannya bisa Anda kirim ke calon pelanggan lewat WA atau DM.',
   },
   {
     Ikon: History,
-    judul: 'Order selesai kelihatan',
-    isi: 'Jumlah order selesai dan ulasan tampil di profil. Makin lama kerja, makin gampang orang percaya.',
+    judul: 'Order selesai dan ulasan',
+    isi: 'Angka order selesai dan ulasan muncul di profil, bisa dicek calon pelanggan sebelum menghubungi Anda.',
   },
   {
     Ikon: BadgeCheck,
     judul: 'Batas kerjanya jelas',
-    isi: 'Cakupan kerja ditulis, revisi dihitung. Permintaan di luar itu jadi order baru, bukan tambahan diam-diam.',
+    isi: 'Cakupan kerja ditulis di penawaran. Permintaan di luar itu jadi order baru, bukan tambahan diam-diam.',
   },
 ]
 

@@ -28,9 +28,10 @@ describe('Hero', () => {
     )
   })
 
-  it('menyebut tiga angka kepercayaan', () => {
+  it('menyebut status editor dan alur order', () => {
     renderTertutup(<Hero />)
-    expect(screen.getAllByTestId('hero-stat')).toHaveLength(3)
+    expect(screen.getByText('Editor terverifikasi')).toBeInTheDocument()
+    expect(screen.getByText('Alur order')).toBeInTheDocument()
   })
 
   it('mengisi panel penawaran dengan layanan dari API', () => {

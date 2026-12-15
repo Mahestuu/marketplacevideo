@@ -10,6 +10,7 @@ const diSini = [
   'Harga, tenggat, dan revisi ditulis di penawaran',
   'Chat tersimpan, bisa dibuka lagi kalau perlu',
   'Sengketa diputus admin, alasannya ditulis',
+  'Editor diperiksa admin sebelum boleh menawar',
 ]
 
 export function TrustSection() {
@@ -28,7 +29,7 @@ export function TrustSection() {
         {/* cara lama — permukaan pudar */}
         <div className="rounded-[var(--radius)] border border-dashed border-teks/15 bg-teks/[0.02] p-5">
           <p className="mb-4 text-[11px] font-semibold tracking-[0.06em] text-teks-samar uppercase">
-            Tanpa penawaran
+            Sering terjadi
           </p>
           <ul className="flex flex-col gap-3">
             {caraLama.map((t) => (
@@ -49,7 +50,7 @@ export function TrustSection() {
             className="pointer-events-none absolute -top-16 -right-16 h-40 w-40 rounded-full bg-emerald/8 blur-2xl"
           />
           <p className="mb-4 text-[11px] font-semibold tracking-[0.06em] text-emerald-teks uppercase">
-            Dengan penawaran
+            Di EVICOMP
           </p>
           <ul className="relative flex flex-col gap-3">
             {diSini.map((t) => (
@@ -66,9 +67,8 @@ export function TrustSection() {
 
       {/* baris jujur — wajib */}
       <p className="mt-6 mb-2 flex flex-wrap items-center gap-2 rounded-xl border border-amber/25 bg-amber/[0.06] px-4 py-3.5 text-[12px] leading-relaxed text-teks-kedua">
-        <span className="font-semibold text-amber-teks">Uangnya tidak lewat kami.</span>{' '}
-        Anda transfer langsung ke editor. Yang kami simpan cuma catatan penawaran,
-        riwayat status, dan percakapan.
+        Yang kami simpan cuma catatan penawaran, riwayat status, dan percakapan.
+        Kalau ada masalah, itu yang dibuka admin.
       </p>
     </section>
   )
